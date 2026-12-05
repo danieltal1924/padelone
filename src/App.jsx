@@ -270,78 +270,6 @@ const TOURNAMENTS = [
 ];
 const CLUBS = [
   {
-    name:"מרכז טניס טרו חדרה",
-    city:"חדרה",region:"שרון",
-    courts:4,indoor:false,image:"🎾",
-    location:"תמנע 4, חדרה",
-    features:["מגרשי פאדל","מרכז טניס טרו","חניה","השכרת ציוד"],
-    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
-  },
-  {
-    name:"מרכז הטניס חיפה",
-    city:"חיפה",region:"צפון",
-    courts:3,indoor:false,image:"🎾",
-    location:"צביה ויצחק 2, חיפה",
-    features:["מגרשי פאדל","מרכז הטניס","חניה"],
-    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
-  },
-  {
-    name:"מרכז הטניס מגדל העמק",
-    city:"מגדל העמק",region:"צפון",
-    courts:2,indoor:false,image:"🎾",
-    location:"רמת יזרעאל 5, מגדל העמק",
-    features:["מגרשי פאדל","מרכז הטניס","חניה"],
-    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
-  },
-  {
-    name:"מרכז הטניס באר שבע",
-    city:"באר שבע",region:"דרום",
-    courts:3,indoor:false,image:"🎾",
-    location:"יהודה הלוי, באר שבע",
-    features:["מגרשי פאדל","מרכז הטניס","חניה"],
-    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
-  },
-  {
-    name:"מרכז הטניס כוכב יאיר",
-    city:"כוכב יאיר",region:"שרון",
-    courts:3,indoor:false,image:"🎾",
-    location:"דרך המרכז 3, כוכב יאיר",
-    features:["מגרשי פאדל","מרכז הטניס","חניה"],
-    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
-  },
-  {
-    name:"פאדל לב השרון",
-    city:"צור משה",region:"שרון",
-    courts:4,indoor:false,image:"🎾",
-    location:"החלוצים 11, צור משה",
-    features:["מגרשי פאדל","חניה","השכרת ציוד"],
-    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
-  },
-  {
-    name:"R Club פאדל רמת רחל",
-    city:"ירושלים",region:"ירושלים",
-    courts:3,indoor:false,image:"🎾",
-    location:"קיבוץ רמת רחל, ירושלים",
-    features:["מגרשי פאדל","קאנטרי קלאב","חניה"],
-    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
-  },
-  {
-    name:"טרו וילסון מעלה אדומים",
-    city:"מעלה אדומים",region:"ירושלים",
-    courts:2,indoor:false,image:"🎾",
-    location:"הצור 36א, מעלה אדומים",
-    features:["מגרשי פאדל","מרכז טניס טרו","חניה"],
-    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
-  },
-  {
-    name:"PADELZ להבים",
-    city:"להבים",region:"דרום",
-    courts:4,indoor:false,image:"🎾",
-    location:"פארק שרונית, להבים",
-    features:["מגרשי פאדל","פארק שרונית","חניה"],
-    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
-  },
-  {
     name:"פאדל אינדור בני ציון",
     city:"בני ציון",region:"שרון",
     courts:3,
@@ -625,7 +553,7 @@ const CLUBS = [
     location:"מועדון הגולף קיסריה",
     basic:true,
   },
-  {
+  {indoor:true,
     name:"Padel.it קריית אתא",
     city:"קריית אתא",
     region:"צפון",
@@ -709,6 +637,69 @@ const CLUBS = [
     phone:"054-688-8000",
     location:"פרופ' משה שור 57, חולון",
     basic:true,
+  },
+  {
+    name:"מרכז טניס טרו חדרה",
+    city:"חדרה",region:"שרון",
+    courts:4,indoor:false,image:"🎾",
+    location:"תמנע 4, חדרה",
+    features:["מגרשי פאדל","מרכז טניס טרו","חניה","השכרת ציוד"],
+  },
+  {
+    name:"מרכז הטניס חיפה",
+    city:"חיפה",region:"צפון",
+    courts:3,indoor:false,image:"🎾",
+    location:"צביה ויצחק 2, חיפה",
+    features:["מגרשי פאדל","מרכז הטניס","חניה"],
+  },
+  {
+    name:"מרכז הטניס מגדל העמק",
+    city:"מגדל העמק",region:"צפון",
+    courts:2,indoor:false,image:"🎾",
+    location:"רמת יזרעאל 5, מגדל העמק",
+    features:["מגרשי פאדל","מרכז הטניס","חניה"],
+  },
+  {
+    name:"מרכז הטניס באר שבע",
+    city:"באר שבע",region:"דרום",
+    courts:3,indoor:false,image:"🎾",
+    location:"יהודה הלוי, באר שבע",
+    features:["מגרשי פאדל","מרכז הטניס","חניה"],
+  },
+  {
+    name:"מרכז הטניס כוכב יאיר",
+    city:"כוכב יאיר",region:"שרון",
+    courts:3,indoor:false,image:"🎾",
+    location:"דרך המרכז 3, כוכב יאיר",
+    features:["מגרשי פאדל","מרכז הטניס","חניה"],
+  },
+  {
+    name:"פאדל לב השרון",
+    city:"צור משה",region:"שרון",
+    courts:4,indoor:false,image:"🎾",
+    location:"החלוצים 11, צור משה",
+    features:["מגרשי פאדל","חניה","השכרת ציוד"],
+  },
+  {
+    name:"R Club פאדל רמת רחל",
+    city:"ירושלים",region:"ירושלים",
+    courts:3,indoor:false,image:"🎾",
+    location:"קיבוץ רמת רחל, ירושלים",
+    features:["מגרשי פאדל","קאנטרי קלאב","חניה"],
+  },
+  {
+    name:"טרו וילסון מעלה אדומים",
+    city:"מעלה אדומים",region:"ירושלים",
+    courts:2,indoor:false,image:"🎾",
+    location:"הצור 36א, מעלה אדומים",
+    features:["מגרשי פאדל","מרכז טניס טרו","חניה"],
+  },
+  {
+    name:"PADELZ להבים",
+    city:"להבים",region:"דרום",
+    courts:4,indoor:false,image:"🎾",
+    location:"פארק שרונית, להבים",
+    features:["מגרשי פאדל","פארק שרונית","חניה"],
   },
 ];
 const PADEX_RACKETS = [
