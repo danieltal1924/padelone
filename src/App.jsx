@@ -1371,7 +1371,7 @@ function Modal({type,onClose,lang}) {
 }
 
 // ─── APP ───────────────────────────────────────────────────────────────────────
-const NAV_IDS = ["home","tournaments","clubs","brands","marketplace","world","rankings","coachone","news"];
+const NAV_IDS = ["home","tournaments","clubs","marketplace","world","rankings","news"];
 
 // ─── ACCESSIBILITY MENU ─────────────────────────────────────────────────────
 function AccessibilityMenu(){
@@ -1744,7 +1744,7 @@ export default function PadelIsrael() {
               <button className="btn-ghost" onClick={()=>scrollTo("clubs")}>{t.btn2}</button>
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,maxWidth:480,margin:"0 auto"}}>
-              {[{label:t.btn1,icon:"🏆",id:"tournaments",silver:true},{label:t.btn2,icon:"📍",id:"clubs"},{label:t.btn3,icon:"ball",id:"marketplace"},{label:t.btn7,icon:"🎾",id:"brands"},{label:t.s_coach,icon:"🎾",id:"coachone"},{label:t.btn4,icon:"🌍",id:"world"},{label:t.btn6,icon:"📰",id:"news"}].map((b,i) => (
+              {[{label:t.btn1,icon:"🏆",id:"tournaments",silver:true},{label:t.btn2,icon:"📍",id:"clubs"},{label:t.btn3,icon:"ball",id:"marketplace"},{label:t.btn4,icon:"🌍",id:"world"},{label:t.btn6,icon:"📰",id:"news"}].map((b,i) => (
                 <button key={i} onClick={()=>scrollTo(b.id)} style={{background:b.silver?"linear-gradient(135deg,rgba(200,216,240,0.12),rgba(140,160,200,0.08))":"rgba(180,210,255,0.04)",border:b.silver?"1px solid rgba(200,216,240,0.35)":`1px solid ${BORDER}`,color:SILVER,padding:"14px 10px",borderRadius:3,fontWeight:600,fontSize:12,cursor:"pointer",fontFamily:"Heebo,sans-serif",transition:"all .2s",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}
                   onMouseEnter={e=>{e.currentTarget.style.background="rgba(180,210,255,0.1)";e.currentTarget.style.borderColor="rgba(200,216,240,0.4)";e.currentTarget.style.transform="translateY(-2px)"}}
                   onMouseLeave={e=>{e.currentTarget.style.background=b.silver?"linear-gradient(135deg,rgba(200,216,240,0.12),rgba(140,160,200,0.08))":"rgba(180,210,255,0.04)";e.currentTarget.style.borderColor=b.silver?"rgba(200,216,240,0.35)":BORDER;e.currentTarget.style.transform="translateY(0)"}}>
@@ -1914,78 +1914,6 @@ export default function PadelIsrael() {
               💬 {lang==="en"?"Contact Us":"צור קשר בוואטסאפ"}
             </button>
           </a>
-        </div>
-      </section>
-
-      {/* BRANDS */}
-      <section id="brands" style={{padding:"100px 32px",maxWidth:1200,margin:"0 auto",position:"relative",zIndex:1}}>
-        <span className="stag">BRANDS</span>
-        <h2 style={{fontSize:"clamp(26px,4vw,44px)",fontWeight:900,display:"flex",alignItems:"center",gap:14}}>{t.s_brands}</h2>
-        <div className="sline"/>
-        <p style={{color:DIM,fontSize:15,marginBottom:32,fontWeight:300}}>{t.brandsSub}</p>
-        <div style={{textAlign:"center",marginTop:48}}>
-          <Glass style={{display:"inline-block",borderRadius:3,padding:"28px 48px",border:"1px solid rgba(200,169,110,0.4)"}}>
-            <div style={{fontSize:32,marginBottom:10}}>🎾</div>
-            <h3 style={{fontWeight:700,fontSize:18,marginBottom:8}}>{t.brandAdTitle}</h3>
-            <p style={{color:DIM,fontSize:13,marginBottom:20,fontWeight:300,maxWidth:380}}>{t.brandAdSub}</p>
-            <a href="https://wa.me/972545157773?text=שלום%2C%20אני%20מעוניין%20לפרסם%20מותג%20באתר%20Padel%20One%20🎾" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}><button className="btn-silver" style={{padding:"11px 36px",letterSpacing:2}}>{t.brandAdBtn}</button></a>
-          </Glass>
-        </div>
-      </section>
-
-      {/* MARKETPLACE */}
-      <section id="marketplace" style={{padding:"100px 32px",maxWidth:1200,margin:"0 auto",position:"relative",zIndex:1}}>
-        <span className="stag">MARKETPLACE</span>
-        <h2 style={{fontSize:"clamp(26px,4vw,44px)",fontWeight:900,display:"flex",alignItems:"center",gap:14}}>
-          {t.s_marketplace} <BallSVG size={38}/>
-        </h2>
-        <div className="sline"/>
-        <p style={{color:DIM,fontSize:15,marginBottom:32,fontWeight:300}}>{t.mktSub}</p>
-        <MarketplaceSection t={t}/>
-        <div style={{textAlign:"center",marginTop:48}}>
-          <Glass style={{display:"inline-block",borderRadius:3,padding:"28px 48px",border:`1px solid ${BORDER}`}}>
-            <div style={{marginBottom:12,display:"flex",justifyContent:"center"}}><BallSVG size={36}/></div>
-            <h3 style={{fontWeight:700,fontSize:18,marginBottom:8}}>{t.sellTitle}</h3>
-            <p style={{color:DIM,fontSize:13,marginBottom:20,fontWeight:300}}>{t.sellSub}</p>
-            <a href="https://wa.me/972545157773?text=שלום%2C%20אני%20רוצה%20לפרסם%20מודעה%20ביד-2%20של%20Padel%20One%20🎾" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}><button className="btn-silver" style={{padding:"11px 36px",letterSpacing:2}}>{t.sellBtn}</button></a>
-          </Glass>
-        </div>
-      </section>
-
-      {/* TRAVEL */}
-      <section id="travel" style={{display:"none",padding:"100px 0",background:"rgba(4,8,15,0.72)",borderTop:`1px solid ${BORDER}`,position:"relative",zIndex:1}}>
-        <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px"}}>
-          <span className="stag">TRAVEL</span>
-          <h2 style={{fontSize:"clamp(26px,4vw,44px)",fontWeight:900,color:"#ffffff"}}>{t.s_travel}</h2>
-          <div className="sline"/>
-          <div style={{textAlign:"center",padding:"80px 24px"}}>
-            <div style={{fontSize:64,marginBottom:24}}>✈️</div>
-            <h3 style={{fontWeight:800,fontSize:28,marginBottom:12,color:SILVER}}>{t.comingSoon}</h3>
-            <p style={{color:DIM,fontSize:16,maxWidth:480,margin:"0 auto 16px",lineHeight:1.7,fontWeight:300}}>{t.travelSub}</p>
-            <p style={{color:DIM,fontSize:14,maxWidth:480,margin:"0 auto 32px",fontWeight:300}}>{t.travelContact}</p>
-            <a href="https://wa.me/972545157773" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
-              <button style={{background:"linear-gradient(135deg,#25d366,#128c7e)",color:"#fff",border:"none",padding:"12px 28px",borderRadius:3,fontWeight:700,fontSize:14,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1}}>{t.travelBtn}</button>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* WORLD */}
-      {/* COACHONE */}
-      <section id="coachone" style={{padding:"100px 0",background:"rgba(4,8,15,0.72)",borderTop:`1px solid ${BORDER}`,position:"relative",zIndex:1}}>
-        <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px"}}>
-          <span className="stag">COACHONE</span>
-          <h2 style={{fontSize:"clamp(26px,4vw,44px)",fontWeight:900,color:"#ffffff"}}>{t.s_coach}</h2>
-          <div className="sline"/>
-          <div style={{textAlign:"center",padding:"80px 24px"}}>
-            <div style={{fontSize:64,marginBottom:24}}>🎾</div>
-            <h3 style={{fontWeight:800,fontSize:28,marginBottom:12,color:SILVER}}>{t.coachTitle}</h3>
-            <p style={{color:DIM,fontSize:16,maxWidth:520,margin:"0 auto 16px",lineHeight:1.7,fontWeight:300}}>{t.coachSub}</p>
-            <p style={{color:DIM,fontSize:14,maxWidth:520,margin:"0 auto 32px",fontWeight:300}}>{t.coachContact}</p>
-            <a href="https://coachone-live.netlify.app" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
-              <button style={{background:"linear-gradient(135deg,#5FD3E0,#2ff0d6)",color:"#04080f",border:"none",padding:"14px 34px",borderRadius:3,fontWeight:700,fontSize:15,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1}}>{t.coachBtn}</button>
-            </a>
-          </div>
         </div>
       </section>
 
