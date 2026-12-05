@@ -298,6 +298,7 @@ const CLUBS = [
   {name:"TERO X WILSON Padel Club",city:"תל אביב",region:"מרכז",location:"שטרית 2, תל אביב",courts:6,indoor:false,image:"⚡",phone:"+972-54-219-3030",hours:"א׳–ה׳, ש׳: 06:00–01:00 | ו׳: 06:00–20:00",description:"6 מגרשים ברמה אחרת מבית MejorSet – המגרשים הרשמיים של Premier Padel.",features:["קפיטריה","נגישות","LED","חניה","חנות","מקלחות","בקרת כניסה"],verified:true,bookingType:"lazuz",bookingUrl:"https://lazuz.co.il",instagram:"https://www.instagram.com/tero_x_wilson_padel_club_tlv"},
   {
     name:"כפר המכביה – פאדל ישראל",
+    location:"פרץ ברנשטיין 7, רמת גן",
     city:"רמת גן",
     region:"מרכז",
     phone:"073-218-7130",
@@ -396,6 +397,7 @@ const CLUBS = [
   },
   {
     name:"Padel Club Ashdod",
+    location:"פארק אשדוד ים, שער 7",
     city:"אשדוד",
     region:"דרום",
     note:"בקרוב",
@@ -525,6 +527,7 @@ const CLUBS = [
   // ⬇️ מועדונים נוספים יתווספו בהמשך
   {
     name:"פאדלס – קיבוץ סער",
+    location:"קיבוץ סער",
     city:"קיבוץ סער",
     region:"צפון",
     phone:"052-811-3722",
@@ -532,6 +535,7 @@ const CLUBS = [
   },
   {
     name:"טופ פאדל נהריה",
+    location:"המעפילים 5, נהריה",
     city:"נהריה",
     region:"צפון",
     phone:"",
@@ -571,6 +575,7 @@ const CLUBS = [
   },
   {
     name:"גרין פאדל מבשרת ציון",
+    location:"המגרסות 11, מבשרת ציון",
     city:"מבשרת ציון",
     region:"ירושלים",
     phone:"",
