@@ -270,6 +270,78 @@ const TOURNAMENTS = [
 ];
 const CLUBS = [
   {
+    name:"מרכז טניס טרו חדרה",
+    city:"חדרה",region:"שרון",
+    courts:4,indoor:false,image:"🎾",
+    location:"תמנע 4, חדרה",
+    features:["מגרשי פאדל","מרכז טניס טרו","חניה","השכרת ציוד"],
+    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
+  },
+  {
+    name:"מרכז הטניס חיפה",
+    city:"חיפה",region:"צפון",
+    courts:3,indoor:false,image:"🎾",
+    location:"צביה ויצחק 2, חיפה",
+    features:["מגרשי פאדל","מרכז הטניס","חניה"],
+    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
+  },
+  {
+    name:"מרכז הטניס מגדל העמק",
+    city:"מגדל העמק",region:"צפון",
+    courts:2,indoor:false,image:"🎾",
+    location:"רמת יזרעאל 5, מגדל העמק",
+    features:["מגרשי פאדל","מרכז הטניס","חניה"],
+    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
+  },
+  {
+    name:"מרכז הטניס באר שבע",
+    city:"באר שבע",region:"דרום",
+    courts:3,indoor:false,image:"🎾",
+    location:"יהודה הלוי, באר שבע",
+    features:["מגרשי פאדל","מרכז הטניס","חניה"],
+    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
+  },
+  {
+    name:"מרכז הטניס כוכב יאיר",
+    city:"כוכב יאיר",region:"שרון",
+    courts:3,indoor:false,image:"🎾",
+    location:"דרך המרכז 3, כוכב יאיר",
+    features:["מגרשי פאדל","מרכז הטניס","חניה"],
+    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
+  },
+  {
+    name:"פאדל לב השרון",
+    city:"צור משה",region:"שרון",
+    courts:4,indoor:false,image:"🎾",
+    location:"החלוצים 11, צור משה",
+    features:["מגרשי פאדל","חניה","השכרת ציוד"],
+    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
+  },
+  {
+    name:"R Club פאדל רמת רחל",
+    city:"ירושלים",region:"ירושלים",
+    courts:3,indoor:false,image:"🎾",
+    location:"קיבוץ רמת רחל, ירושלים",
+    features:["מגרשי פאדל","קאנטרי קלאב","חניה"],
+    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
+  },
+  {
+    name:"טרו וילסון מעלה אדומים",
+    city:"מעלה אדומים",region:"ירושלים",
+    courts:2,indoor:false,image:"🎾",
+    location:"הצור 36א, מעלה אדומים",
+    features:["מגרשי פאדל","מרכז טניס טרו","חניה"],
+    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
+  },
+  {
+    name:"PADELZ להבים",
+    city:"להבים",region:"דרום",
+    courts:4,indoor:false,image:"🎾",
+    location:"פארק שרונית, להבים",
+    features:["מגרשי פאדל","פארק שרונית","חניה"],
+    bookingType:"lazuz",bookingUrl:"https://lazuz.co.il"
+  },
+  {
     name:"פאדל אינדור בני ציון",
     city:"בני ציון",region:"שרון",
     courts:3,
@@ -1492,7 +1564,7 @@ function ClubCard({c, t, DIM, SILVER, BORDER, setSelectedClub}) {
                     <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:4}}>
                       {c.verified&&<SBadge>{t.verified}</SBadge>}
                       {c.note&&<SBadge style={{color:"#88aade"}}>{c.note}</SBadge>}
-                      <span style={{color:DIM,fontSize:12}}>{c.indoor?t.indoor:t.outdoor}</span>
+                      <span style={{fontSize:11,fontWeight:700,padding:"2px 9px",borderRadius:4,background:c.indoor?"rgba(127,227,255,0.14)":"rgba(255,193,100,0.14)",color:c.indoor?"#7fe3ff":"#ffc166",border:`1px solid ${c.indoor?"rgba(127,227,255,0.4)":"rgba(255,193,100,0.4)"}`}}>{c.indoor?t.indoor:t.outdoor}</span>
                     </div>
                   </div>
                   <h3 style={{fontWeight:700,fontSize:15,marginBottom:4}}>{c.name}</h3>
@@ -1588,6 +1660,7 @@ function ClubMap3D({ clubs, onSelect, lang }){
     "פתח תקווה":[32.084,34.887], "כפר סבא":[32.175,34.907], "רעננה":[32.184,34.871],
     "רחובות":[31.894,34.809], "נשר":[32.767,35.043],
     "נס ציונה":[31.930,34.799], "סביון":[32.048,34.882], "גינוסר":[32.844,35.522],
+    "מגדל העמק":[32.670,35.240], "כוכב יאיר":[32.224,34.990], "צור משה":[32.310,34.928], "מעלה אדומים":[31.773,35.298], "להבים":[31.373,34.818],
   };
   const minLat=31.15, maxLat=33.10, minLng=34.45, maxLng=35.60;
   const seen={};
@@ -2026,7 +2099,7 @@ export default function PadelIsrael() {
             </div>
             <div>
               <h4 style={{fontWeight:700,marginBottom:16,color:SILVER,fontSize:11,letterSpacing:2.5}}>{t.fnav}</h4>
-              {[["tournaments","home"],["clubs","clubs"],["brands","brands"],["marketplace","marketplace"],["world","world"],["rankings","rankings"],["news","news"]].map(([key,id],j) => (
+              {[["tournaments","home"],["clubs","clubs"],["marketplace","marketplace"],["world","world"],["rankings","rankings"],["news","news"]].map(([key,id],j) => (
                 <div key={j} onClick={()=>scrollTo(id)} style={{color:DIM,fontSize:13,marginBottom:11,cursor:"pointer",transition:"color .2s",fontWeight:300}}
                   onMouseEnter={e=>e.currentTarget.style.color=SILVER}
                   onMouseLeave={e=>e.currentTarget.style.color=DIM}>{t["fl_"+key]}</div>
