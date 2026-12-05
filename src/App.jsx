@@ -289,6 +289,7 @@ const CLUBS = [
   },
   {
     name:"Maccabim Padel",
+    location:"דרך ישראל פלד 1, מכבים",
     city:"מודיעין מכבים רעות",
     region:"מרכז",
     phone:"058-799-9992",
@@ -304,6 +305,7 @@ const CLUBS = [
   },
   {
     name:"פאדליר – פארק לאומי רמת גן",
+    location:"פארק לאומי, רמת גן",
     city:"רמת גן",
     region:"מרכז",
     phone:"+972-52-475-8650",
@@ -311,6 +313,7 @@ const CLUBS = [
   },
   {
     name:"מרכז הטניס – רמת השרון",
+    location:"צומת הכפר הירוק, רמת השרון",
     city:"רמת השרון",
     region:"שרון",
     phone:"054-555-0455",
@@ -327,6 +330,7 @@ const CLUBS = [
   },
   {
     name:"מרכז הטניס והחינוך ירושלים",
+    location:"אלמליח 1, ירושלים",
     city:"ירושלים",
     region:"ירושלים",
     phone:"02-6791866",
@@ -334,6 +338,7 @@ const CLUBS = [
   },
   {
     name:"Total Padel — שדרות",
+    location:"ארזים 13, שדרות",
     city:"שדרות",
     region:"דרום",
     phone:"050-309-1233",
@@ -341,6 +346,7 @@ const CLUBS = [
   },
   {
     name:"Pádelia",
+    location:"ים 7, פארק אשדוד",
     city:"אשדוד",
     region:"דרום",
     phone:"055-566-0300",
@@ -356,6 +362,7 @@ const CLUBS = [
   },
   {
     name:"פאדל סנטר ראשון לציון",
+    location:"דוד רמז 96, ראשון לציון",
     city:"ראשון לציון",
     region:"מרכז",
     phone:"054-317-1163",
@@ -371,6 +378,7 @@ const CLUBS = [
   },
   {
     name:"טופ פאדל פולג",
+    location:"שולמית 3, מתחם החוף הירוק, נתניה",
     city:"נתניה",
     region:"שרון",
     phone:"054-255-3898",
@@ -379,6 +387,7 @@ const CLUBS = [
   },
   {
     name:"טופ פאדל הרצליה",
+    location:"רמת ים 100, הרצליה",
     city:"הרצליה",
     region:"שרון",
     phone:"054-861-5556",
@@ -410,6 +419,7 @@ const CLUBS = [
   },
   {
     name:"פאדל ישראל — מכבי רחובות",
+    location:"בנימין קושילביץ' 9, רחובות",
     city:"רחובות",
     region:"מרכז",
     phone:"050-992-0052",
@@ -426,6 +436,7 @@ const CLUBS = [
   },
   {
     name:"פאדל ישראל — קאנטרי כפר סבא",
+    location:"בן יהודה 73, כפר סבא",
     city:"כפר סבא",
     region:"שרון",
     phone:"073-218-7130",
@@ -504,6 +515,7 @@ const CLUBS = [
   },
   {
     name:"PADELZ — באר שבע",
+    location:"אילן רמון 36, באר שבע",
     city:"באר שבע",
     region:"דרום",
     phone:"050-934-4245",
@@ -573,6 +585,7 @@ const CLUBS = [
   },
   {
     name:"B7 Beer Sheva Padel Club",
+    location:"חיל ההנדסה, באר שבע",
     city:"באר שבע",
     region:"דרום",
     phone:"053-718-4218",
@@ -589,6 +602,7 @@ const CLUBS = [
   },
   {
     name:"האוס פאדל בית ברל",
+    location:"בית ברל",
     city:"בית ברל",
     region:"שרון",
     phone:"054-488-2787",
@@ -597,6 +611,7 @@ const CLUBS = [
   },
   {
     name:"האוס פאדל תל אביב",
+    location:"בן יהודה 87, תל אביב",
     city:"תל אביב",
     region:"מרכז",
     indoor:true,
@@ -606,6 +621,7 @@ const CLUBS = [
   },
   {
     name:"האוס פאדל ביג גלילות",
+    location:"מתחם ביג גלילות, חניון 3A",
     city:"גלילות",
     region:"מרכז",
     indoor:true,
