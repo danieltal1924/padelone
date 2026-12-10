@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>אורי לביא · אימון פאדל — עמוד דמו</title>
+  <meta name="description" content="עמוד נחיתה לדוגמה למאמן פאדל. דמות תלת־ממד מסתובבת בגלילה ומראה את כל עקרונות עמידת המוכנות." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/three/three.module.js",
+      "three/addons/": "./assets/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        אורי לביא
+      </a>
+      <nav class="site-nav">
+        <a href="#session">איך נראה אימון</a>
+        <a href="#pricing">מסלולים</a>
+        <a href="#contact" class="nav-cta">קביעת אימון</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO — compact -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">מאמן פאדל · הרצליה</p>
+        <h1>המאמן הוא האתר.</h1>
+        <p class="lede">
+          גללו למטה. הדמות מסתובבת, ובכל צד שלה נדלקת נקודה אחת שמסבירה
+          איך באמת נראית עמידת מוכנות במגרש.
+        </p>
+        <div class="hero-actions">
+          <a href="#showcase" class="btn btn-primary">התחילו את הסיבוב</a>
+          <a href="#pricing" class="btn btn-ghost">למסלולים</a>
+        </div>
+        <p class="scroll-hint" aria-hidden="true">גללו ↓</p>
+      </div>
+    </section>
+
+    <!-- SHOWCASE — the 3D star -->
+    <section class="showcase" id="showcase" aria-label="דמות תלת־ממד מסתובבת עם חמישה עקרונות אימון">
+      <div class="showcase-sticky">
+        <div class="stage" id="stage">
+          <div class="viewport" id="viewport">
+            <canvas id="coach-canvas"></canvas>
+
+            <!-- bone-anchored dots injected by JS -->
+            <div class="dots" id="dots" aria-hidden="true"></div>
+
+            <!-- guide line between active dot and card -->
+            <svg class="guide" id="guide" aria-hidden="true">
+              <line x1="0" y1="0" x2="0" y2="0" />
+            </svg>
+          </div>
+
+          <!-- explanation card -->
+          <aside class="card" id="card" aria-live="polite">
+            <div class="card-index"><span id="card-num">01</span><span class="card-total">/ 05</span></div>
+            <h2 id="card-title">תסתכל על המחבט שלו, לא על הכדור</h2>
+            <p id="card-body">
+              הכדור מספר לך איפה הוא היה. המחבט של היריב מספר לך לאן הוא הולך.
+            </p>
+            <p class="card-fix"><span class="card-fix-label">התיקון</span><span id="card-fix">להרים את המבט רגע לפני שהוא חובט</span></p>
+          </aside>
+
+          <!-- progress ticks -->
+          <ol class="ticks" id="ticks" aria-hidden="true">
+            <li></li><li></li><li></li><li></li><li></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- reduced-motion / no-JS fallback list -->
+    <section class="principles-fallback" id="principles-fallback" hidden>
+      <div class="wrap">
+        <h2>חמשת עקרונות עמידת המוכנות</h2>
+        <ol id="fallback-list"></ol>
+      </div>
+    </section>
+
+    <!-- HOW A SESSION LOOKS -->
+    <section class="session" id="session">
+      <div class="wrap">
+        <p class="eyebrow">איך נראה אימון</p>
+        <h2>שלושה חלקים, שעה אחת.</h2>
+        <ol class="session-steps">
+          <li>
+            <span class="step-n">01</span>
+            <h3>אבחון תנועה</h3>
+            <p>עשר דקות של משחק חופשי. אני מצלם, ואנחנו צופים יחד. רואים מאיפה מגיעות הטעויות החוזרות.</p>
+          </li>
+          <li>
+            <span class="step-n">02</span>
+            <h3>תרגול ממוקד</h3>
+            <p>בוחרים דבר אחד לתקן באותו אימון. תרגילים עם הזנה, לחץ עולה, וחזרה על אותה תבנית עד שהיא יושבת.</p>
+          </li>
+          <li>
+            <span class="step-n">03</span>
+            <h3>משחק עם כללים</h3>
+            <p>נקודות אמת, אבל עם מגבלה שמכריחה אתכם להשתמש במה שתרגלתם. יוצאים עם משהו לתרגל לבד.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <p class="eyebrow">מסלולים</p>
+        <h2>מחירים לדוגמה</h2>
+        <div class="plans">
+          <article class="plan">
+            <h3>אימון בודד</h3>
+            <p class="plan-price">₪220<span>/ שעה</span></p>
+            <ul>
+              <li>אחד על אחד</li>
+              <li>וידאו של האימון נשלח אחריו</li>
+              <li>מגרש כלול</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost">קביעה</a>
+          </article>
+          <article class="plan plan-feature">
+            <h3>חבילת חמישה</h3>
+            <p class="plan-price">₪950<span>/ 5 אימונים</span></p>
+            <ul>
+              <li>תוכנית שמתקדמת בין אימון לאימון</li>
+              <li>תרגילים לבית בין המפגשים</li>
+              <li>גמישות בתיאום</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">הכי נפוץ</a>
+          </article>
+          <article class="plan">
+            <h3>זוג</h3>
+            <p class="plan-price">₪300<span>/ שעה</span></p>
+            <ul>
+              <li>שני שחקנים, אותה רמה</li>
+              <li>עבודה על תיאום בין בני זוג</li>
+              <li>מגרש כלול</li>
+            </ul>
+            <a href="#contact" class="btn btn-ghost">קביעה</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+      <div class="wrap cta-inner">
+        <h2>מוכנים לתקן דבר אחד?</h2>
+        <p>שלחו הודעה עם הרמה והזמינות שלכם, ואחזור עם שעה פנויה קרובה.</p>
+        <a href="https://wa.me/972500000000" class="btn btn-primary btn-lg">כתבו לי בוואטסאפ</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>עמוד דמו · השם והמחירים לדוגמה בלבד.</p>
+      <p>הדמות תוחלף בהמשך בסריקת תלת־ממד של המאמן.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/coach3d.js"></script>
+</body>
+</html>

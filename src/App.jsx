@@ -1074,7 +1074,7 @@ function LiveNewsSection({t}) {
       let cleanApi = [];
       try {
         const apiRes = await fetch("/api/news"); const apiData = await apiRes.json();
-        cleanApi = (apiData.articles||[]).filter(isRealPadelNews);
+        cleanApi = (apiData.articles||[]).filter(x=>!blocked(x));
       } catch(e){}
       const results = await Promise.allSettled(feeds.map(fetchFeed));
       
