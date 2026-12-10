@@ -1890,6 +1890,53 @@ export default function PadelIsrael() {
           </a>
           <p style={{textAlign:"center",color:DIM,fontSize:13,marginTop:12,fontWeight:400}}>{lang==="he"?"\u05d1\u05e9\u05d3\u05d4 \"\u05d4\u05d5\u05e4\u05e0\u05ea\u05d9 \u05dc\u05d4\u05e8\u05e9\u05de\u05d4 \u05e2\u05f4\u05d9\" \u05e8\u05e9\u05de\u05d5 OnePadel":"In \"referred by\" field, enter OnePadel"}</p>
         </div>
+        {/* ── Premier Padel Finals — LIVE ── */}
+        <div style={{display:"flex",justifyContent:"center",marginTop:20}}>
+          <div style={{flex:"1 1 320px",maxWidth:620,background:"linear-gradient(160deg,rgba(255,59,59,0.10),rgba(200,169,110,0.05))",border:"1px solid rgba(255,59,59,0.35)",borderRadius:14,padding:"32px 28px",textAlign:"center"}}>
+            <div style={{display:"inline-block",background:"#ff3b3b",color:"#fff",fontSize:11,fontWeight:900,padding:"4px 14px",borderRadius:20,letterSpacing:1,marginBottom:14}}>{lang==="he"?"🔴 חי עכשיו":"🔴 LIVE NOW"}</div>
+            <h3 style={{fontWeight:900,fontSize:27,color:"#ffffff",marginBottom:6}}>Premier Padel Finals</h3>
+            <p style={{color:GOLD,fontSize:16,fontWeight:600,marginBottom:22}}>{lang==="he"?"גמר העונה 2026 · ברצלונה 🏁":"2026 Season Finale · Barcelona 🏁"}</p>
+            <div style={{display:"flex",flexDirection:"column",gap:11,marginBottom:22,textAlign:lang==="he"?"right":"left",maxWidth:420,marginInline:"auto"}}>
+              <span style={{color:"#c8d8f0",fontSize:15}}><Icon name="date"/>{lang==="he"?"10–13 בדצמבר 2026 · הגמרים ביום ראשון":"December 10–13, 2026 · Finals on Sunday"}</span>
+              <span style={{color:"#c8d8f0",fontSize:15}}><Icon name="pin"/>{lang==="he"?"ברצלונה · Palau Sant Jordi":"Barcelona · Palau Sant Jordi"}</span>
+              <span style={{color:"#c8d8f0",fontSize:15}}><Icon name="racket"/>{lang==="he"?"8 הזוגות המובילים · גברים ונשים":"Top 8 pairs · Men & Women"}</span>
+              <span style={{color:"#c8d8f0",fontSize:15}}><Icon name="trophy"/>{lang==="he"?"1,500 נק׳ דירוג · €600,000 פרסים":"1,500 ranking points · €600,000 prize"}</span>
+            </div>
+            <a href="https://premierpadel.com" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
+              <button style={{background:"linear-gradient(135deg,#ff3b3b,#ff7a3b)",color:"#fff",border:"none",padding:"14px 44px",borderRadius:3,fontWeight:800,fontSize:15,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1,width:"100%"}}>{lang==="he"?"🎾 לצפייה חיה — Premier Padel":"🎾 Watch live — Premier Padel"}</button>
+            </a>
+          </div>
+        </div>
+        {/* ── אליפות ישראל 2026 ── */}
+        <div style={{display:"flex",justifyContent:"center",marginTop:20}}>
+          <div style={{flex:"1 1 320px",maxWidth:620,background:"linear-gradient(160deg,rgba(0,56,184,0.10),rgba(200,169,110,0.05))",border:"1px solid rgba(200,169,110,0.3)",borderRadius:14,padding:"32px 28px",textAlign:"center"}}>
+            <div style={{fontSize:44,marginBottom:8}}>🇮🇱</div>
+            <div style={{display:"inline-block",background:"linear-gradient(135deg,#c8a96e,#e8c88a)",color:"#04080f",fontSize:11,fontWeight:800,padding:"4px 14px",borderRadius:20,letterSpacing:1,marginBottom:14}}>{lang==="he"?"תוצאות סופיות":"Final results"}</div>
+            <h3 style={{fontWeight:900,fontSize:27,color:"#ffffff",marginBottom:6}}>{lang==="he"?"אליפות ישראל בפאדל 2026":"Israel Padel Championship 2026"}</h3>
+            <p style={{color:GOLD,fontSize:15,fontWeight:600,marginBottom:22}}>{lang==="he"?"ILPA · איגוד הפאדל הישראלי · נובמבר 2026 🏆":"ILPA · Israel Padel Association · Nov 2026 🏆"}</p>
+            <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(200,169,110,0.3)",borderRadius:8,padding:"16px 18px",marginBottom:24,textAlign:lang==="he"?"right":"left"}}>
+              {[
+                {c:lang==="he"?"גברים · קטגוריה A":"Men · Category A", g:"דניאל בן הרוש והוד כהן", si:"אהרון כהן ונעם כהן"},
+                {c:lang==="he"?"נשים · Pro":"Women · Pro", g:"ליאור פאצה וסוניה קזידן", si:"גל שמש והילה כליף"},
+                {c:lang==="he"?"נשים":"Women", g:"ענת יצחק ורעות רצון", si:"אלינה ברנס ומאי פאטל"},
+                {c:lang==="he"?"גברים · קטגוריה B":"Men · Category B", g:"דוד עמיאל ודן דריי", si:"אליעזר דניאל ושון בטקיס"},
+                {c:lang==="he"?"גברים · קטגוריה C":"Men · Category C", g:"אופיר ויינטרוב וחגי חפץ", si:"אופק הרוש וגיא גרינשטיין"},
+                {c:lang==="he"?"גברים · קטגוריה D":"Men · Category D", g:"אורי דוד טל ויובל דיאז", si:"אלון קושנירסקי ודניאל ויינשטיין"},
+              ].map((r,i)=>(
+                <div key={i} style={{padding:"9px 0",borderBottom:i<5?"1px solid rgba(255,255,255,0.05)":"none"}}>
+                  <div style={{color:"#e8c88a",fontWeight:800,fontSize:13,marginBottom:5}}>{r.c}</div>
+                  <div style={{color:"#c8d8f0",fontSize:13,lineHeight:1.7}}>
+                    <div>🥇 <b style={{color:GOLD}}>{r.g}</b></div>
+                    <div>🥈 {r.si}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <a href="https://www.instagram.com/onepadeil" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",display:"block"}}>
+              <button style={{background:"transparent",color:SILVER,border:"1px solid rgba(200,169,110,0.4)",padding:"12px 0",borderRadius:3,fontWeight:600,fontSize:13,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1,width:"100%"}}>{lang==="he"?"📸 הסיקור המלא — באינסטגרם שלנו":"📸 Full coverage — our Instagram"}</button>
+            </a>
+          </div>
+        </div>
         <div style={{display:"flex",justifyContent:"center",marginTop:20}}>
           <div style={{flex:"1 1 320px",maxWidth:620,background:"linear-gradient(160deg,rgba(0,56,184,0.10),rgba(200,169,110,0.05))",border:"1px solid rgba(200,169,110,0.3)",borderRadius:14,padding:"32px 28px",textAlign:"center"}}>
             <div style={{fontSize:44,marginBottom:8}}>🇮🇱</div>
