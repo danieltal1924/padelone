@@ -1735,6 +1735,7 @@ export default function PadelIsrael() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [modal, setModal] = useState(null);
   const [openMonth,setOpenMonth]=useState(-1);
+  const [worldTab,setWorldTab]=useState("premier");
   const [search, setSearch] = useState("");
   const [regionF, setRegionF] = useState("הכל");
   const [selectedClub, setSelectedClub] = useState(null);
@@ -2053,8 +2054,13 @@ export default function PadelIsrael() {
         <span className="stag">WORLD</span>
         <h2 style={{fontSize:"clamp(26px,4vw,44px)",fontWeight:900,color:"#ffffff"}}>{t.s_world}</h2>
         <div className="sline"/>
-        <p style={{color:DIM,fontSize:15,marginBottom:36,fontWeight:300}}>{t.worldSub}</p>
-        <div style={{display:"flex",flexDirection:"column",gap:14}}>
+        <p style={{color:DIM,fontSize:15,marginBottom:28,fontWeight:300}}>{t.worldSub}</p>
+        <div style={{display:"flex",gap:10,marginBottom:30,flexWrap:"wrap"}}>
+          {[{id:"premier",label:"Premier Padel"},{id:"fip",label:"FIP"}].map(tb=>(
+            <button key={tb.id} onClick={()=>setWorldTab(tb.id)} style={{padding:"10px 28px",borderRadius:3,fontFamily:"Heebo,sans-serif",fontWeight:700,fontSize:14,cursor:"pointer",border:worldTab===tb.id?"1px solid rgba(200,169,110,0.5)":"1px solid "+BORDER,background:worldTab===tb.id?"rgba(200,169,110,0.12)":"rgba(180,210,255,0.04)",color:worldTab===tb.id?GOLD:DIM}}>{tb.label}</button>
+          ))}
+        </div>
+        {worldTab==="premier" && <div style={{display:"flex",flexDirection:"column",gap:14}}>
           {WORLD_TOURNAMENTS.map((tr,i) => (
             <Card3D key={i}>
               <Glass style={{borderRadius:3,padding:"20px 24px",cursor:"pointer",position:"relative",overflow:"hidden"}}>
@@ -2097,7 +2103,62 @@ export default function PadelIsrael() {
               </Glass>
             </Card3D>
           ))}
-        </div>
+        </div>}
+        {worldTab==="fip" && (
+          <div style={{display:"flex",flexDirection:"column",gap:30}}>
+            <div>
+              <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:8,flexWrap:"wrap"}}>
+                <h3 style={{fontSize:22,fontWeight:900,color:"#ffffff"}}>Hexagon World Series 2027</h3>
+                <SBadge style={{color:GOLD,background:"rgba(200,169,110,0.1)",borderColor:"rgba(200,169,110,0.25)"}}>חדש · קבוצות</SBadge>
+              </div>
+              <p style={{color:DIM,fontSize:13,marginBottom:16,fontWeight:300}}>סבב הקבוצות הרשמי תחת ה-FIP · 8 קבוצות · 4 אירועים · שיטת ניקוד חדשה</p>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                {[
+                  {name:"GENERALI Hexagon Cup",loc:"מדריד, ספרד · Caja Mágica",dates:"21–24 בינואר 2027",tag:"פתיחה"},
+                  {name:"Hexagon World Series",loc:"צפון אמריקה",dates:"מרץ 2027",tag:""},
+                  {name:"Hexagon World Series",loc:"סקנדינביה",dates:"יוני 2027",tag:""},
+                  {name:"Hexagon World Series — גמר",loc:"אבו דאבי, איחוד האמירויות",dates:"21–24 באוקטובר 2027",tag:"גמר"},
+                ].map((e,i)=>(
+                  <Card3D key={i}>
+                    <Glass style={{borderRadius:3,padding:"18px 22px",position:"relative",overflow:"hidden"}}>
+                      <div style={{position:"absolute",top:0,left:0,right:0,height:2,background:"linear-gradient(90deg,#5fd3e0,#2ff0d6,transparent)"}} />
+                      <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
+                        <div style={{flex:1,minWidth:180}}>
+                          <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+                            <h4 style={{fontWeight:700,fontSize:15,color:"#ffffff"}}>{e.name}</h4>
+                            {e.tag&&<SBadge style={{fontSize:9,color:GOLD,background:"rgba(200,169,110,0.1)",borderColor:"rgba(200,169,110,0.25)"}}>{e.tag}</SBadge>}
+                          </div>
+                          <div style={{display:"flex",gap:14,flexWrap:"wrap",marginTop:5}}>
+                            <span style={{color:DIM,fontSize:12}}>📍 {e.loc}</span>
+                            <span style={{color:DIM,fontSize:12}}>📅 {e.dates}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </Glass>
+                  </Card3D>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 style={{fontSize:22,fontWeight:900,color:"#ffffff",marginBottom:8}}>CUPRA FIP Tour</h3>
+              <p style={{color:DIM,fontSize:13,marginBottom:16,fontWeight:300}}>הסבב של ה-FIP, צעד אחד מתחת לפרמייר פאדל · ארבע רמות לפי פרסים ונקודות דירוג</p>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:12}}>
+                {[
+                  {ti:"FIP Platinum",de:"הרמה הגבוהה",c:"#c8a96e"},
+                  {ti:"FIP Gold",de:"רמה שנייה",c:"#e8c88a"},
+                  {ti:"FIP Silver",de:"רמה שלישית",c:"#c8d8f0"},
+                  {ti:"FIP Bronze",de:"רמת כניסה",c:"#cd9a6a"},
+                ].map((x,i)=>(
+                  <div key={i} style={{background:"rgba(255,255,255,0.03)",border:"1px solid "+BORDER,borderRadius:8,padding:"18px 16px",textAlign:"center"}}>
+                    <div style={{color:x.c,fontWeight:800,fontSize:16}}>{x.ti}</div>
+                    <div style={{color:DIM,fontSize:12,marginTop:5}}>{x.de}</div>
+                  </div>
+                ))}
+              </div>
+              <p style={{color:DIM,fontSize:12,marginTop:16,fontWeight:300}}>לוח 2027 יפורסם בקרוב · ב-2026 התקיימו מעל 200 טורנירים ב-78 מדינות</p>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* RANKINGS ISRAEL */}
