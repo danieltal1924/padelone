@@ -2116,9 +2116,6 @@ export default function PadelIsrael() {
                 <a href="https://www.youtube.com/@HexagonCup" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
                   <button style={{background:"rgba(255,0,0,0.1)",border:"1px solid rgba(255,0,0,0.3)",color:"#ff4444",padding:"8px 16px",borderRadius:3,fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:.5,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:6}}><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect width="14" height="10" rx="2" fill="#ff0000"/><polygon points="5.5,2.5 5.5,7.5 10,5" fill="white"/></svg> YouTube · שידור חי</button>
                 </a>
-                <a href="https://www.dazn.com" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
-                  <button style={{background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.2)",color:"#e8e8e8",padding:"8px 16px",borderRadius:3,fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:.5,whiteSpace:"nowrap"}}>DAZN</button>
-                </a>
               </div>
               <div style={{display:"flex",flexDirection:"column",gap:12}}>
                 {[
@@ -2164,11 +2161,8 @@ export default function PadelIsrael() {
                 ))}
               </div>
               <div style={{display:"flex",gap:8,marginTop:18,marginBottom:10,flexWrap:"wrap"}}>
-                <a href="https://www.youtube.com/@padelfip" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
-                  <button style={{background:"rgba(255,0,0,0.1)",border:"1px solid rgba(255,0,0,0.3)",color:"#ff4444",padding:"8px 16px",borderRadius:3,fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:.5,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:6}}><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect width="14" height="10" rx="2" fill="#ff0000"/><polygon points="5.5,2.5 5.5,7.5 10,5" fill="white"/></svg> YouTube · שידורים</button>
-                </a>
-                <a href="https://www.padelfip.com" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
-                  <button style={{background:"rgba(200,169,110,0.1)",border:"1px solid rgba(200,169,110,0.3)",color:GOLD,padding:"8px 16px",borderRadius:3,fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:.5,whiteSpace:"nowrap"}}>לוח טורנירים מלא · padelfip.com</button>
+                <a href="https://www.padelfip.com/calendar-cupra-fip-tour/" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
+                  <button style={{background:"rgba(200,169,110,0.1)",border:"1px solid rgba(200,169,110,0.3)",color:GOLD,padding:"8px 16px",borderRadius:3,fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:.5,whiteSpace:"nowrap"}}>לוח טורנירים ושידורים · padelfip.com</button>
                 </a>
               </div>
               <p style={{color:DIM,fontSize:12,marginTop:6,fontWeight:300}}>הלוח המלא ל-2027 טרם פורסם · ה-FIP מפרסם מעל 200 טורנירים בשנה ב-78 מדינות לאורך העונה</p>
