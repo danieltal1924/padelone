@@ -1782,7 +1782,7 @@ export default function PadelIsrael() {
       {/* NAV */}
       <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:100,height:64,display:"flex",alignItems:"center",justifyContent:"space-between",padding:"0 32px",background:"rgba(4,8,15,.9)",backdropFilter:"blur(24px)",borderBottom:`1px solid ${BORDER}`}}>
         <div style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer"}} onClick={()=>scrollTo("home")}>
-          <BallSVG size={34}/>
+          <img src="/logo.png" alt="Padel One" style={{width:40,height:40,borderRadius:"50%",display:"block",flexShrink:0}} />
           <div>
             <div style={{fontWeight:900,fontSize:17,color:SILVER,letterSpacing:2.5,lineHeight:1}}>PADEL·ONE</div>
             <div style={{fontSize:8,color:DIM,letterSpacing:3,marginTop:2}}>padelone.co.il</div>
@@ -2203,7 +2203,7 @@ export default function PadelIsrael() {
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:44,marginBottom:50}}>
             <div>
               <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16}}>
-                <BallSVG size={30}/>
+                <img src="/logo.png" alt="Padel One" style={{width:34,height:34,borderRadius:"50%",display:"block",flexShrink:0}} />
                 <div>
                   <div style={{fontWeight:900,fontSize:16,color:SILVER,letterSpacing:2.5}}>PADEL·ONE</div>
                   <div style={{fontSize:8,color:DIM,letterSpacing:2.5}}>padelone.co.il</div>
