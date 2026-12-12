@@ -2113,7 +2113,7 @@ export default function PadelIsrael() {
               </div>
               <p style={{color:DIM,fontSize:13,marginBottom:14,fontWeight:300}}>סבב הקבוצות הרשמי תחת ה-FIP · 8 קבוצות · 4 אירועים · שיטת ניקוד חדשה</p>
               <div style={{display:"flex",gap:8,marginBottom:18,flexWrap:"wrap"}}>
-                <a href="https://www.youtube.com/@HexagonCup" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
+                <a href="https://www.youtube.com/results?search_query=Hexagon+World+Series+padel" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
                   <button style={{background:"rgba(255,0,0,0.1)",border:"1px solid rgba(255,0,0,0.3)",color:"#ff4444",padding:"8px 16px",borderRadius:3,fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:.5,whiteSpace:"nowrap",display:"flex",alignItems:"center",gap:6}}><svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect width="14" height="10" rx="2" fill="#ff0000"/><polygon points="5.5,2.5 5.5,7.5 10,5" fill="white"/></svg> YouTube · שידור חי</button>
                 </a>
               </div>
