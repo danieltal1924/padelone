@@ -5,11 +5,11 @@ import CourtHero from "./CourtHero.jsx";
 const LANG = {
   he: {
     dir:"rtl", join:"הצטרף",
-    nav:{ home:"בית", tournaments:"תחרויות", clubs:"מועדונים", marketplace:"יד 2", brands:"מותגים 🎾", world:"עולם 🌍", rankings:"דירוג 🏅", travel:"נסיעות", coachone:"מאמני פאדל 🎾", news:"חדשות" },
+    nav:{ home:"בית", tournaments:"תחרויות", clubs:"מועדונים", marketplace:"יד 2", brands:"מותגים 🎾", world:"עולם 🌍", rankings:"דירוג 🏅", travel:"נסיעות", coachone:"מאמני פאדל 🎾", news:"חדשות", "hall-of-fame":"היכל התהילה 🏆" },
     badge:"הפלטפורמה המובילה לפאדל בישראל",
     h1a:"הכל על", h1b:"פאדל", h1c:"בישראל 🇮🇱",
     sub:"תחרויות, מועדונים, ציוד, נסיעות לחול וחדשות מהעולם — הכל במקום אחד.",
-    btn1:"גלה תחרויות", btn2:"מצא מועדון", btn3:"יד-2", btn4:"🌍 תחרויות בחול", btn5:"✈️ נסיעות לחול", btn6:"📰 חדשות", btn7:"מותגים",
+    btn1:"גלה תחרויות", btn2:"מצא מועדון", btn3:"יד-2", btn4:"🌍 תחרויות בחול", btn5:"✈️ נסיעות לחול", btn6:"📰 חדשות", btn_hof:"היכל התהילה", btn7:"מותגים",
     stats:["שחקנים רשומים ב-ILPA","מגרשים בישראל","תחרויות רשמיות בשנה","מועדונים פעילים"],
     s_tournaments:"תחרויות קרובות 🏆", s_clubs:"מועדוני פאדל 📍", s_marketplace:"ציוד יד 2", s_brands:"מותגי פאדל 🎾", brandsSub:"המותגים המובילים בעולם הפאדל — מחבטים, דגמים ומחירים. רוצים לפרסם את המותג שלכם? דברו איתנו.", brandFeatured:"מקודם", brandVisit:"לאתר המותג", brandAdTitle:"המותג שלכם כאן", brandAdSub:"רוצים להציג את המחבטים והציוד שלכם בפני קהילת הפאדל הישראלית?", brandAdBtn:"פרסמו את המותג",
     s_world:"תחרויות עולמיות 🌍", s_rankings:"דירוג עולמי 🏅", s_travel:"טיולי פאדל לחול ✈️", s_news:"חדשות פאדל 📰",
@@ -38,11 +38,11 @@ const LANG = {
   },
   en: {
     dir:"ltr", join:"Join",
-    nav:{ home:"Home", tournaments:"Tournaments", clubs:"Clubs", marketplace:"2nd Hand", brands:"Brands 🎾", world:"World 🌍", rankings:"Rankings 🏅", travel:"Travel", coachone:"Coaches 🎾", news:"News" },
+    nav:{ home:"Home", tournaments:"Tournaments", clubs:"Clubs", marketplace:"2nd Hand", brands:"Brands 🎾", world:"World 🌍", rankings:"Rankings 🏅", travel:"Travel", coachone:"Coaches 🎾", news:"News", "hall-of-fame":"Hall of Fame 🏆" },
     badge:"Israel's Leading Padel Platform",
     h1a:"Everything about", h1b:"Padel", h1c:"in Israel 🇮🇱",
     sub:"Tournaments, clubs, gear, trips abroad and world news — all in one place.",
-    btn1:"Explore Tournaments", btn2:"Find a Club", btn3:"2nd Hand", btn4:"🌍 World Tournaments", btn5:"✈️ Travel Abroad", btn6:"📰 News", btn7:"Brands",
+    btn1:"Explore Tournaments", btn2:"Find a Club", btn3:"2nd Hand", btn4:"🌍 World Tournaments", btn5:"✈️ Travel Abroad", btn6:"📰 News", btn_hof:"Hall of Fame", btn7:"Brands",
     stats:["Registered Players (ILPA)","Courts in Israel","Tournaments/Year","Active Clubs"],
     s_tournaments:"Upcoming Tournaments 🏆", s_clubs:"Padel Clubs 📍", s_marketplace:"2nd Hand Gear", s_brands:"Padel Brands 🎾", brandsSub:"The world's leading padel brands — rackets, models and prices. Want to feature your brand? Talk to us.", brandFeatured:"Sponsored", brandVisit:"Visit brand", brandAdTitle:"Your brand here", brandAdSub:"Want to showcase your rackets and gear to the Israeli padel community?", brandAdBtn:"Advertise your brand",
     s_world:"World Tournaments 🌍", s_rankings:"World Rankings 🏅", s_travel:"Padel Travel ✈️", s_news:"Padel News 📰",
@@ -1489,7 +1489,7 @@ function Modal({type,onClose,lang}) {
 }
 
 // ─── APP ───────────────────────────────────────────────────────────────────────
-const NAV_IDS = ["home","tournaments","clubs","marketplace","world","rankings","news"];
+const NAV_IDS = ["home","tournaments","hall-of-fame","clubs","marketplace","world","rankings","news"];
 
 // ─── ACCESSIBILITY MENU ─────────────────────────────────────────────────────
 function AccessibilityMenu(){
@@ -1867,7 +1867,7 @@ export default function PadelIsrael() {
         <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px",width:"100%"}}>
           <p style={{color:DIM,fontSize:17,lineHeight:1.8,marginBottom:24,fontWeight:300}}>{t.sub}</p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,maxWidth:480,margin:"0 auto"}}>
-              {[{label:t.btn1,icon:"🏆",id:"tournaments",silver:true},{label:t.btn2,icon:"📍",id:"clubs"},{label:t.btn3,icon:"ball",id:"marketplace"},{label:t.btn4,icon:"🌍",id:"world"},{label:t.btn6,icon:"📰",id:"news"}].map((b,i) => (
+              {[{label:t.btn1,icon:"🏆",id:"tournaments",silver:true},{label:t.btn2,icon:"📍",id:"clubs"},{label:t.btn3,icon:"ball",id:"marketplace"},{label:t.btn4,icon:"🌍",id:"world"},{label:t.btn6,icon:"📰",id:"news"},{label:t.btn_hof,icon:"🏅",id:"hall-of-fame"}].map((b,i) => (
                 <button key={i} onClick={()=>scrollTo(b.id)} style={{background:b.silver?"linear-gradient(135deg,rgba(200,216,240,0.12),rgba(140,160,200,0.08))":"rgba(180,210,255,0.04)",border:b.silver?"1px solid rgba(200,216,240,0.35)":`1px solid ${BORDER}`,color:SILVER,padding:"14px 10px",borderRadius:3,fontWeight:600,fontSize:12,cursor:"pointer",fontFamily:"Heebo,sans-serif",transition:"all .2s",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}
                   onMouseEnter={e=>{e.currentTarget.style.background="rgba(180,210,255,0.1)";e.currentTarget.style.borderColor="rgba(200,216,240,0.4)";e.currentTarget.style.transform="translateY(-2px)"}}
                   onMouseLeave={e=>{e.currentTarget.style.background=b.silver?"linear-gradient(135deg,rgba(200,216,240,0.12),rgba(140,160,200,0.08))":"rgba(180,210,255,0.04)";e.currentTarget.style.borderColor=b.silver?"rgba(200,216,240,0.35)":BORDER;e.currentTarget.style.transform="translateY(0)"}}>
@@ -2033,7 +2033,16 @@ export default function PadelIsrael() {
         </div>
             </section>
 
-      {/* CLUBS */}  {/* CLUBS */}
+      {/* HALL OF FAME */}
+      <section id="hall-of-fame" style={{padding:"100px 32px",maxWidth:1200,margin:"0 auto",position:"relative",zIndex:1}}>
+        <span className="stag">HALL OF FAME</span>
+        <h2 style={{fontSize:"clamp(26px,4vw,44px)",fontWeight:900,color:"#ffffff"}}>{lang==="en"?"Hall of Fame":"היכל התהילה"}</h2>
+        <div className="sline"/>
+        <p style={{color:DIM,fontSize:14,marginBottom:28,fontWeight:300}}>{lang==="en"?"Israel padel champions through the years":"אלופי ישראל בפאדל לאורך השנים"}</p>
+        <HallOfFameSection lang={lang}/>
+      </section>
+
+      {/* CLUBS */}
       <section id="clubs" style={{padding:"100px 0",background:"rgba(4,8,15,0.72)",borderTop:`1px solid ${BORDER}`,position:"relative",zIndex:1}}>
         <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px"}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginBottom:44,flexWrap:"wrap",gap:20}}>
@@ -2214,15 +2223,6 @@ export default function PadelIsrael() {
         <div className="sline"/>
         <p style={{color:DIM,fontSize:14,marginBottom:28,fontWeight:300}}>{"\u05d3\u05d9\u05e8\u05d5\u05d2 \u05d0\u05e8\u05e6\u05d9 \u05db\u05dc\u05dc\u05d9 \u00b7 \u05d8\u05d5\u05e4 10 \u05d2\u05d1\u05e8\u05d9\u05dd \u05d5\u05e0\u05e9\u05d9\u05dd"}</p>
         <IsraeliRankingsSection/>
-      </section>
-
-      {/* HALL OF FAME */}
-      <section id="hall-of-fame" style={{padding:"100px 32px 0",maxWidth:1200,margin:"0 auto",position:"relative",zIndex:1}}>
-        <span className="stag">HALL OF FAME</span>
-        <h2 style={{fontSize:"clamp(26px,4vw,44px)",fontWeight:900,color:"#ffffff"}}>{lang==="en"?"Hall of Fame":"היכל התהילה"}</h2>
-        <div className="sline"/>
-        <p style={{color:DIM,fontSize:14,marginBottom:28,fontWeight:300}}>{lang==="en"?"Israel padel champions through the years":"אלופי ישראל בפאדל לאורך השנים"}</p>
-        <HallOfFameSection lang={lang}/>
       </section>
 
       {/* RANKINGS */}
