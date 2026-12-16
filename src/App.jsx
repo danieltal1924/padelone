@@ -1824,11 +1824,7 @@ export default function PadelIsrael() {
               <span className="pulse" style={{width:6,height:6,background:SILVER,borderRadius:"50%",display:"inline-block"}} />
               <span style={{color:SILVER,fontSize:11,fontWeight:600,letterSpacing:2}}>PADEL·ONE — {t.badge}</span>
             </div>
-              <h1 style={{fontWeight:900,fontSize:"clamp(34px,5.4vw,64px)",lineHeight:1.05,color:"#ffffff",margin:"0 0 16px"}}>{t.h1a} <span className="sglow" style={{color:SILVER}}>{t.h1b}</span> {t.h1c}</h1>
-              <div style={{display:"flex",gap:12,flexWrap:"wrap",justifyContent:"center",pointerEvents:"auto"}}>
-                <button className="btn-silver" onClick={()=>scrollTo("tournaments")}>{t.btn1}</button>
-                <button className="btn-ghost" onClick={()=>scrollTo("clubs")}>{t.btn2}</button>
-              </div>
+              <h1 style={{fontWeight:900,fontSize:"clamp(34px,5.4vw,64px)",lineHeight:1.05,color:"#ffffff",margin:0}}>{t.h1a} <span className="sglow" style={{color:SILVER}}>{t.h1b}</span> {t.h1c}</h1>
             </div>
           </CourtHero>
         </div>
