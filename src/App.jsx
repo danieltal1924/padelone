@@ -1783,6 +1783,10 @@ export default function PadelIsrael() {
     *{box-sizing:border-box;margin:0;padding:0}
     ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#04080f}::-webkit-scrollbar-thumb{background:#4a6a90;border-radius:3px}
     .nl{cursor:pointer;padding:8px 18px;font-weight:500;font-size:14px;transition:all .25s;color:#6a84a0;letter-spacing:.5px}
+    .nl{white-space:nowrap}
+    @media (max-width:1500px){.nl{padding:8px 11px;letter-spacing:0}}
+    @media (max-width:1250px){.nl{padding:8px 7px;font-size:13px}}
+    @media (max-width:1050px){.nl{padding:6px 4px;font-size:12px}}
     .nl:hover{color:#c8d8f0}.nl.on{color:#c8d8f0;border-bottom:2px solid #c8d8f0}
     .btn-silver{background:linear-gradient(135deg,#c8d8f0,#8aa0c0,#dde8f8);color:#04080f;border:none;padding:11px 28px;border-radius:3px;font-weight:700;font-size:13px;cursor:pointer;transition:all .22s;font-family:Heebo,sans-serif;letter-spacing:1.5px}
     .btn-silver:hover{opacity:.85;box-shadow:0 8px 28px rgba(180,210,255,.22);transform:translateY(-1px)}
