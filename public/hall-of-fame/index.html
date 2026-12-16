@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>היכל התהילה · Padel·One</title>
+<meta name="description" content="אלופי ישראל בפאדל לאורך השנים, בתוך מגרש פאדל בתלת־ממד.">
+<meta property="og:title" content="היכל התהילה של הפאדל הישראלי · Padel·One">
+<meta property="og:description" content="אלופי ישראל בפאדל לאורך השנים, בתוך מגרש פאדל בתלת־ממד.">
+<meta property="og:image" content="https://www.padelone.co.il/og-image.jpg">
+<link rel="icon" href="/favicon.svg">
+<meta name="claude:search" content="Padel·One Hall of Fame: a 3D padel court where the 2026 Israeli padel champions, new clubs and season numbers hang as plaques on the glass, with a gold trophy in the middle. Tap a plaque or a button and the camera flies to it; auto tour. Hebrew, dark gold look.">
+<style>
+@font-face{font-family:H;font-weight:500;src:url(fonts/heebo-hebrew-500-normal.woff2)}@font-face{font-family:H;font-weight:500;src:url(fonts/heebo-latin-500-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:H;font-weight:700;src:url(fonts/heebo-hebrew-700-normal.woff2)}@font-face{font-family:H;font-weight:700;src:url(fonts/heebo-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:H;font-weight:900;src:url(fonts/heebo-hebrew-900-normal.woff2)}@font-face{font-family:H;font-weight:900;src:url(fonts/heebo-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:P;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+:root{--bg:#04080f;--card:#0a1322;--line:#1a2b42;--ac:#22e1f2;--gd:#e8b84a;--tx:#eef4fb;--dim:#93a6bd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 H,Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px P,Arial;letter-spacing:2px;direction:ltr}.brand img{width:32px;height:32px;border-radius:50%}
+.back{color:var(--gd);font-weight:900;font-size:14px;text-decoration:none}
+.tag{color:var(--gd);font-weight:900;font-size:14px;letter-spacing:.5px}
+.stage{position:relative;height:min(60svh,560px);overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.hint{position:absolute;top:10px;right:10px;background:rgba(4,8,15,.8);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12px;color:var(--dim)}
+.tour{position:absolute;left:10px;bottom:10px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--gd);background:rgba(4,8,15,.85);color:var(--gd);font:700 14px H,Arial;cursor:pointer}
+.tour[aria-pressed=true]{background:var(--gd);color:var(--bg)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1px solid #2b4566;background:var(--card);color:var(--tx);font:700 15px H,Arial;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gd);border-color:var(--gd);color:var(--bg)}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.card{background:linear-gradient(135deg,#1a1406,#0a1322 60%);border:1px solid #3a2f14;border-radius:18px;padding:18px}
+.card h1{font-weight:900;font-size:26px;margin:0 0 8px;line-height:1.25}
+.card ul{margin:0;padding:0;list-style:none}.card li{font-size:18px;font-weight:700;padding:4px 0}
+.card li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gd);margin-inline-end:10px;vertical-align:middle}
+.card p{color:var(--dim);margin:0}
+.foot{color:var(--dim);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/" style="color:inherit;text-decoration:none"><img src="badge_s.webp" alt="">PADEL·ONE</a><a class="back" href="/">חזרה לאתר ←</a></header>
+<div class="stage" id="stage"><canvas id="cv" aria-label="מגרש פאדל בתלת־ממד עם לוחות האלופים והמספרים"></canvas><span class="hint" id="hint">גוררים להסתובב · לוחצים על לוח</span><button type="button" class="tour" id="tour" aria-pressed="false">▶ סיור</button></div>
+<nav class="chips" id="chips" aria-label="תחנות בהיכל"></nav>
+<main>
+ <section class="card" id="card" aria-live="polite"></section>
+ <p class="foot">הדגמה של Padel·One. את הלוחות אפשר לעדכן כל עונה: אלופים, מועדונים ושיאים חדשים.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const ST=[
+ {k:'all',label:'כל ההיכל',title:'היכל התהילה של הפאדל הישראלי',p:'אלופי ישראל לאורך השנים והמספרים של הפאדל בארץ. לוחצים על לוח או על כפתור, והמצלמה עוברת אליו.'},
+ {k:'y26',label:'2026',title:'אלופי ישראל 2026',li:['גברים: הוד כהן ודניאל בן הרוש','נשים: ליאור פאצה וסוניה קזדן']},
+ {k:'y25',label:'2025',title:'אלופי ישראל 2025',li:['גברים: אהרון כהן ונועם כהן','נשים: רותם לביב ואלונה פושקה']},
+ {k:'y24',label:'2024',title:'אלופי ישראל 2024',li:['גברים: דניאל בן הרוש ואלון פיימן','נשים: רותם לביב ויובל דקל']},
+ {k:'nums',label:'במספרים',title:'הפאדל בישראל במספרים',li:['מעל 55 מועדונים','מעל 200 מגרשים','מעל 750 שחקנים','מעל 8 תחרויות']},
+ {k:'next',label:'2027',title:'אלופי 2027',p:'הלוח עדיין ריק. מי ייכנס להיכל בעונה הבאה?'}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=document.getElementById('chips'),card=document.getElementById('card');
+chips.innerHTML=ST.map((s,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+esc(s.label)+'</button>').join('');
+function showCard(i){const s=ST[i];card.innerHTML='<h1>'+esc(s.title)+'</h1>'+(s.li?'<ul>'+s.li.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p>'+esc(s.p)+'</p>');
+ chips.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));}
+let go=i=>showCard(i);
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopTour();go(+b.dataset.i);b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}});
+const tourB=document.getElementById('tour');let tour=null;
+function stopTour(){if(tour){clearInterval(tour);tour=null;tourB.setAttribute('aria-pressed','false');tourB.textContent='▶ סיור';}}
+let cur=0;
+tourB.addEventListener('click',()=>{if(tour){stopTour();return;}tourB.setAttribute('aria-pressed','true');tourB.textContent='❚❚ עצירה';go((cur+1)%ST.length);tour=setInterval(()=>go((cur+1)%ST.length),4800);});
+showCard(0);
+
+const T=window.THREE,stage=document.getElementById('stage'),cv=document.getElementById('cv');
+if(T){let R=null;try{R=new T.WebGLRenderer({canvas:cv,antialias:true});}catch(e){}
+if(R){
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const S3=new T.Scene();S3.background=new T.Color(0x04080f);S3.fog=new T.Fog(0x04080f,34,70);
+const cam=new T.PerspectiveCamera(45,1,.1,140);
+{const S=S3;
+/* ground + turf with lines */
+const ground=new T.Mesh(new T.PlaneGeometry(80,80),new T.MeshStandardMaterial({color:0x070d18,roughness:.9}));ground.rotation.x=-Math.PI/2;ground.position.y=-.01;ground.receiveShadow=true;S.add(ground);
+function turfTex(){const c=document.createElement('canvas');c.width=512;c.height=1024;const g=c.getContext('2d');
+  g.fillStyle='#0f4c8a';g.fillRect(0,0,512,1024);
+  for(let i=0;i<9000;i++){g.fillStyle=Math.random()<.5?'rgba(255,255,255,.035)':'rgba(0,0,0,.05)';g.fillRect(Math.random()*512,Math.random()*1024,2,5);}
+  g.strokeStyle='#ffffff';g.lineWidth=5;const y=z=>512+z*51.2,x=v=>256+v*51.2;
+  g.strokeRect(x(-5)+3,y(-10)+3,512-6,1024-6);
+  [-6.95,6.95].forEach(z=>{g.beginPath();g.moveTo(x(-5),y(z));g.lineTo(x(5),y(z));g.stroke();});
+  g.beginPath();g.moveTo(x(0),y(-6.95));g.lineTo(x(0),y(6.95));g.stroke();
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t;}
+const turf=new T.Mesh(new T.PlaneGeometry(10,20),new T.MeshStandardMaterial({map:turfTex(),roughness:.95}));turf.rotation.x=-Math.PI/2;turf.receiveShadow=true;S.add(turf);
+const apron=new T.Mesh(new T.PlaneGeometry(12,22),new T.MeshStandardMaterial({color:0x0b2f57,roughness:.95}));apron.rotation.x=-Math.PI/2;apron.position.y=-.005;apron.receiveShadow=true;S.add(apron);
+
+/* glass + mesh */
+const glass=new T.MeshStandardMaterial({color:0x9fd8ff,transparent:true,opacity:.1,roughness:.05,metalness:.1,side:T.DoubleSide,depthWrite:false});
+const post=new T.MeshStandardMaterial({color:0x0b0f16,roughness:.5,metalness:.6});
+function meshTex(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.strokeStyle='rgba(40,52,70,.95)';g.lineWidth=3;for(let i=0;i<=128;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i,128);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(128,i);g.stroke();}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t;}
+const mtex=meshTex();
+function fence(w,h){const t=mtex.clone();t.needsUpdate=true;t.repeat.set(w*4,h*4);return new T.MeshBasicMaterial({map:t,transparent:true,side:T.DoubleSide,depthWrite:false});}
+function panel(w,h,x,y,z,ry,mat){const m=new T.Mesh(new T.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;S.add(m);return m;}
+function postAt(x,z,h){const p=new T.Mesh(new T.BoxGeometry(.08,h,.08),post);p.position.set(x,h/2,z);p.castShadow=true;S.add(p);}
+[-10,10].forEach(z=>{for(let i=0;i<5;i++)panel(2,3,-4+i*2,1.5,z,0,glass);panel(10,1,0,3.5,z,0,fence(10,1));for(let x=-5;x<=5;x+=2)postAt(x,z,4);});
+[-5,5].forEach(x=>{[-1,1].forEach(s=>{panel(2,3,x,1.5,s*9,Math.PI/2,glass);panel(2,2,x,1,s*7,Math.PI/2,glass);panel(2,1,x,3.5,s*9,Math.PI/2,fence(2,1));panel(2,1,x,2.5,s*7,Math.PI/2,fence(2,1));
+  panel(4,3,x,1.5,s*4,Math.PI/2,fence(4,3));postAt(x,s*8,4);postAt(x,s*6,3);postAt(x,s*2,3);});
+  panel(4,3,x,1.5,0,Math.PI/2,fence(4,3));});
+/* top rails */
+[-10,10].forEach(z=>{const r=new T.Mesh(new T.BoxGeometry(10.1,.06,.06),post);r.position.set(0,4,z);S.add(r);});
+/* net */
+function netTex(){const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d');g.strokeStyle='rgba(230,240,250,.55)';g.lineWidth=1;for(let i=0;i<=512;i+=6){g.beginPath();g.moveTo(i,0);g.lineTo(i,64);g.stroke();}for(let j=0;j<=64;j+=6){g.beginPath();g.moveTo(0,j);g.lineTo(512,j);g.stroke();}g.fillStyle='#f2f6fb';g.fillRect(0,0,512,6);const t=new T.CanvasTexture(c);return t;}
+const net=new T.Mesh(new T.PlaneGeometry(10,.9),new T.MeshBasicMaterial({map:netTex(),transparent:true,side:T.DoubleSide,depthWrite:false}));net.position.set(0,.45,0);S.add(net);
+[-5.05,5.05].forEach(x=>{const p=new T.Mesh(new T.CylinderGeometry(.05,.05,.95,12),post);p.position.set(x,.475,0);S.add(p);});
+
+/* floodlights */
+S.add(new T.HemisphereLight(0x8fb6ff,0x050a12,.45));
+[[-6.5,-11],[6.5,-11],[-6.5,11],[6.5,11]].forEach(([x,z],i)=>{
+  const pole=new T.Mesh(new T.CylinderGeometry(.07,.09,7,10),post);pole.position.set(x,3.5,z);S.add(pole);
+  const head=new T.Mesh(new T.BoxGeometry(.9,.35,.18),new T.MeshBasicMaterial({color:0xf4fbff}));head.position.set(x*.92,7,z*.94);head.lookAt(0,0,0);S.add(head);
+  const sp=new T.SpotLight(0xeaf4ff,i<2?1.6:1.3,40,.75,.6,1);sp.position.set(x*.92,7,z*.94);sp.target.position.set(x*.15,0,z*.2);if(i===0){sp.castShadow=true;sp.shadow.mapSize.set(1024,1024);}S.add(sp,sp.target);});
+const rim=new T.PointLight(0x22e1f2,1.2,26,2);rim.position.set(0,6,0);S.add(rim);
+
+}
+const S_=S3;
+const badgeImg=new Image();badgeImg.src='badge_s.webp';
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function star(c,x,y,r){c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a));}c.closePath();c.fill();}
+function cupIcon(c,x,y,s){c.save();c.translate(x,y);c.scale(s,s);c.beginPath();c.moveTo(-40,-50);c.lineTo(40,-50);c.quadraticCurveTo(38,10,8,22);c.lineTo(8,42);c.lineTo(26,52);c.lineTo(-26,52);c.lineTo(-8,42);c.lineTo(-8,22);c.quadraticCurveTo(-38,10,-40,-50);c.fill();
+ c.lineWidth=7;c.beginPath();c.arc(-44,-28,16,Math.PI*.5,Math.PI*1.5);c.stroke();c.beginPath();c.arc(44,-28,16,-Math.PI*.5,Math.PI*.5);c.stroke();c.restore();}
+function frameBg(g,W,H,dashed){const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#13213a');gr.addColorStop(1,'#060c17');rr(g,0,0,W,H,36);g.fillStyle=gr;g.fill();
+ g.lineWidth=16;g.strokeStyle='#e8b84a';if(dashed)g.setLineDash([46,26]);rr(g,14,14,W-28,H-28,28);g.stroke();g.setLineDash([]);g.lineWidth=3;g.strokeStyle='rgba(232,184,74,.45)';rr(g,40,40,W-80,H-80,18);g.stroke();}
+function badge(g,x,y,r){g.save();g.beginPath();g.arc(x,y,r,0,7);g.clip();if(badgeImg.complete&&badgeImg.naturalWidth)g.drawImage(badgeImg,x-r,y-r,2*r,2*r);else{g.fillStyle='#0f1d31';g.fill();}g.restore();g.lineWidth=5;g.strokeStyle='#e8b84a';g.beginPath();g.arc(x,y,r,0,7);g.stroke();}
+const txt=(g,s,x,y,font,col,align='center',dir='rtl')=>{g.font=font;g.fillStyle=col;g.textAlign=align;g.direction=dir;g.fillText(s,x,y);};
+/* plaque drawers */
+function champ(g,cat,names){const W=1024,H=1280;frameBg(g,W,H);badge(g,512,170,86);
+ txt(g,'אליפות ישראל',512,350,'900 74px H','#ffffff');txt(g,'2026',512,505,'800 150px P','#e8b84a','center','ltr');
+ g.font='900 48px H';const pw=g.measureText(cat).width+80;rr(g,512-pw/2,548,pw,74,37);g.fillStyle='#e8b84a';g.fill();txt(g,cat,512,602,'900 48px H','#0a1322');
+ g.fillStyle='#e8b84a';[-90,0,90].forEach((d,i)=>star(g,512+d,700,i===1?26:18));
+ txt(g,names[0],512,840,'900 96px H','#ffffff');txt(g,'&',512,925,'800 54px P','#e8b84a','center','ltr');txt(g,names[1],512,1030,'900 96px H','#ffffff');
+ txt(g,'היכל התהילה · PADEL·ONE',512,1190,'700 34px H','#93a6bd');}
+function fitTxt(g,t,x,y,size,col,max){let z=size;g.font='900 '+z+'px H';while(g.measureText(t).width>max&&z>30){z-=2;g.font='900 '+z+'px H';}txt(g,t,x,y,'900 '+z+'px H',col);}
+function past(g,year,men,women){const W=1024,H=1280;frameBg(g,W,H);badge(g,512,120,62);
+ txt(g,'אליפות ישראל',512,262,'900 64px H','#ffffff');txt(g,year,512,392,'800 128px P','#e8b84a','center','ltr');
+ const sec=(cat,names,y)=>{g.font='900 40px H';const pw=g.measureText(cat).width+70;rr(g,512-pw/2,y,pw,62,31);g.fillStyle='#e8b84a';g.fill();txt(g,cat,512,y+45,'900 40px H','#0a1322');
+  fitTxt(g,names[0],512,y+150,78,'#ffffff',880);txt(g,'&',512,y+205,'800 40px P','#e8b84a','center','ltr');fitTxt(g,names[1],512,y+282,78,'#ffffff',880);};
+ sec('גברים',men,440);g.fillStyle='rgba(232,184,74,.35)';g.fillRect(212,782,600,3);sec('נשים',women,810);
+ txt(g,'היכל התהילה · PADEL·ONE',512,1215,'700 32px H','#93a6bd');}
+function next(g){const W=1024,H=1280;frameBg(g,W,H,true);
+ txt(g,'אליפות ישראל',512,300,'900 74px H','#ffffff');txt(g,'2027',512,455,'800 150px P','rgba(232,184,74,.85)','center','ltr');
+ txt(g,'?',512,860,'800 330px P','rgba(232,184,74,.9)','center','ltr');
+ txt(g,'המקום הזה מחכה',512,1040,'900 60px H','#ffffff');txt(g,'למי שינצח בעונה הבאה',512,1115,'700 46px H','#93a6bd');}
+function nums(g){const W=1536,H=1000;frameBg(g,W,H);txt(g,'הפאדל בישראל במספרים',768,150,'900 80px H','#ffffff');
+ const D=[['55+','מועדונים'],['200+','מגרשים'],['750+','שחקנים'],['8+','תחרויות']];
+ D.forEach(([n,l],i)=>{const cx=i%2?440:1096,cy=i<2?370:700;rr(g,cx-300,cy-120,600,270,24);g.fillStyle='rgba(15,29,49,.9)';g.fill();g.lineWidth=3;g.strokeStyle='#26405f';g.stroke();
+  txt(g,n,cx,cy+50,'800 140px P','#e8b84a','center','ltr');txt(g,l,cx,cy+122,'900 52px H','#ffffff');});}
+function clubs(g){const W=1536,H=1000;frameBg(g,W,H);txt(g,'נפתחו ב־2026',768,150,'900 84px H','#ffffff');
+ const D=[['רעננה','רופטופ','12'],['קרית אתא','אינדור','6']];
+ D.forEach(([n,t,c],i)=>{const cx=i?440:1096,cy=520;rr(g,cx-300,cy-260,600,520,28);g.fillStyle='rgba(15,29,49,.9)';g.fill();g.lineWidth=3;g.strokeStyle='#26405f';g.stroke();
+  txt(g,n,cx,cy-150,'900 76px H','#ffffff');g.font='900 40px H';const pw=g.measureText(t).width+60;rr(g,cx-pw/2,cy-110,pw,62,31);g.fillStyle='#22e1f2';g.fill();txt(g,t,cx,cy-66,'900 40px H','#04080f');
+  txt(g,c,cx,cy+120,'800 190px P','#e8b84a','center','ltr');txt(g,'מגרשים',cx,cy+200,'900 50px H','#ffffff');});
+ txt(g,'ועוד מועדונים חדשים בכל הארץ',768,920,'700 40px H','#93a6bd');}
+function banner(g){const W=2048,H=180;g.fillStyle='#0a0e15';g.fillRect(0,0,W,H);g.fillStyle='#e8b84a';g.fillRect(0,0,W,8);g.fillRect(0,H-8,W,8);
+ txt(g,'היכל התהילה',1500,120,'900 96px H','#e8b84a');txt(g,'PADEL·ONE ISRAEL',600,118,'800 80px P','#ffffff','center','ltr');g.fillStyle='#e8b84a';star(g,1040,88,30);}
+/* build plaques */
+const plaques=[],tex=[];
+function plaque(w,h,cw,ch,draw,pos,ry,st){const c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=16;
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,toneMapped:false,transparent:true}));m.position.copy(pos);m.rotation.y=ry;S_.add(m);
+ const n=new T.Vector3(Math.sin(ry),0,Math.cos(ry));m.position.addScaledVector(n,.02);
+ const glow=new T.Mesh(new T.PlaneGeometry(w+.5,h+.5),new T.MeshBasicMaterial({color:0xe8b84a,transparent:true,opacity:.08,toneMapped:false,depthWrite:false}));glow.position.copy(pos);glow.rotation.y=ry;S_.add(glow);
+ const redraw=()=>{g.clearRect(0,0,cw,ch);draw(g);t.needsUpdate=true;};redraw();tex.push(redraw);
+ const p={m,glow,w,h,c:m.position.clone(),n,st};m.userData.st=st;plaques.push(p);return p;}
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+plaque(2.5,3.125,1024,1280,g=>past(g,'2026',['הוד כהן','דניאל בן הרוש'],['ליאור פאצה','סוניה קזדן']),V(0,1.68,-9.9),0,1);
+plaque(2.2,2.75,1024,1280,g=>past(g,'2025',['אהרון כהן','נועם כהן'],['רותם לביב','אלונה פושקה']),V(4.92,1.62,-4.7),-Math.PI/2,2);
+plaque(2.2,2.75,1024,1280,g=>past(g,'2024',['דניאל בן הרוש','אלון פיימן'],['רותם לביב','יובל דקל']),V(4.92,1.62,-1.9),-Math.PI/2,3);
+plaque(3.4,2.21,1536,1000,nums,V(-4.92,1.55,-3.6),Math.PI/2,4);
+const nx=plaque(2.2,2.75,1024,1280,next,V(0,1.62,9.9),Math.PI,5);
+{const c=document.createElement('canvas');c.width=2048;c.height=180;const g=c.getContext('2d');const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=16;
+ const m=new T.Mesh(new T.PlaneGeometry(9.6,.85),new T.MeshBasicMaterial({map:t,toneMapped:false}));m.position.set(0,4.5,-9.98);S_.add(m);[-4.6,4.6].forEach(x=>{const q=new T.Mesh(new T.BoxGeometry(.06,.6,.06),new T.MeshStandardMaterial({color:0x0b0f16,metalness:.6,roughness:.5}));q.position.set(x,4.2,-10);S_.add(q);});const rd=()=>{banner(g);t.needsUpdate=true;};rd();tex.push(rd);}
+/* trophy */
+const gold=new T.MeshStandardMaterial({color:0xe2ad45,metalness:.75,roughness:.26,emissive:0x3a2606});
+const tro=new T.Group();
+const ped=new T.Mesh(new T.CylinderGeometry(.55,.62,1.0,48),new T.MeshStandardMaterial({color:0x0b0f16,metalness:.5,roughness:.35}));ped.position.y=.5;ped.castShadow=true;tro.add(ped);
+const ring=new T.Mesh(new T.TorusGeometry(.6,.018,8,64),new T.MeshBasicMaterial({color:0x22e1f2,toneMapped:false}));ring.rotation.x=Math.PI/2;ring.position.y=.96;tro.add(ring);
+const cup=new T.Group();cup.position.y=1.0;tro.add(cup);
+const prof=[[.26,0],[.26,.06],[.12,.1],[.06,.18],[.05,.42],[.09,.5],[.24,.6],[.31,.78],[.33,.98],[.3,.99],[.28,.8],[.2,.64],[0,.6]].map(([r,y])=>new T.Vector2(r,y));
+const body=new T.Mesh(new T.LatheGeometry(prof,64),gold);body.castShadow=true;cup.add(body);
+[-1,1].forEach(s=>{const h=new T.Mesh(new T.TorusGeometry(.13,.025,12,32,Math.PI*1.2),gold);h.position.set(s*.33,.78,0);h.rotation.z=s>0?-Math.PI*.6:Math.PI*.4;cup.add(h);});
+tro.position.set(0,0,-3.2);S_.add(tro);
+const gl=new T.PointLight(0xffd48a,2.2,9,2);gl.position.set(1.4,3.2,-1.8);S_.add(gl);
+const gl2=new T.PointLight(0xffe2a8,1.4,8,2);gl2.position.set(-1.6,2.2,-4.6);S_.add(gl2);
+/* gold dust */
+const N=260,dp=new Float32Array(N*3);for(let i=0;i<N;i++){dp[i*3]=(Math.random()-.5)*9;dp[i*3+1]=Math.random()*4.5;dp[i*3+2]=-9.5+Math.random()*7;}
+const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(dp,3));
+const dust=new T.Points(dg,new T.PointsMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');const r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,32,32);return new T.CanvasTexture(c);})(),color:0xf2c86a,size:.06,transparent:true,opacity:.7,depthWrite:false,toneMapped:false}));S_.add(dust);
+Promise.all([document.fonts.load('900 42px H'),document.fonts.load('700 36px H'),document.fonts.load('800 42px P'),badgeImg.decode?badgeImg.decode().catch(()=>{}):0]).then(()=>tex.forEach(f=>f())).catch(()=>{});
+badgeImg.onload=()=>tex.forEach(f=>f());
+/* camera stations */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vf=()=>Math.tan(T.MathUtils.degToRad(cam.fov)/2);
+function base(i){if(i===0){const mob=cam.aspect<.9;return {c:V(0,1.3,-2.6),a:0,p:.36,d:mob?21:15.5};}
+ const pq=plaques.find(p=>p.st===i);const d=Math.max(pq.h*1.28/(2*vf()),pq.w*1.28/(2*vf()*cam.aspect));
+ return {c:pq.c.clone(),a:Math.atan2(pq.n.x,pq.n.z),p:.06,d};}
+let oy=0,op=0,down=null,fly=null,auto=true;
+function poseOf(i){const b=base(i);const a=b.a+oy+(i===0&&auto&&!reduce?spin:0),p=Math.max(-.2,Math.min(1.1,b.p+op));
+ return {p:b.c.clone().add(V(Math.sin(a)*Math.cos(p),Math.sin(p),Math.cos(a)*Math.cos(p)).multiplyScalar(b.d)),t:b.c.clone()};}
+let spin=0;const curT=V(0,1.3,-2.6);
+go=i=>{showCard(i);fly={t0:performance.now(),from:{p:cam.position.clone(),t:curT.clone()}};cur=i;oy=0;op=0;
+ document.getElementById('hint').textContent=i===0?'גוררים להסתובב · לוחצים על לוח':'גוררים להזיז קצת · "כל ההיכל" לחזרה';};
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY,oy,op,0];try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down[4]=Math.max(down[4],Math.abs(dx)+Math.abs(dy));if(down[4]<6)return;
+ stopTour();if(auto&&cur===0){auto=false;oy+=spin;down[2]+=spin;spin=0;}
+ const lim=cur===0?9:.55;oy=Math.max(-lim,Math.min(lim,down[2]-dx*.006));op=Math.max(cur===0?-.3:-.25,Math.min(cur===0?.7:.35,down[3]+dy*.004));});
+const ray=new T.Raycaster(),mv=new T.Vector2();
+const up=e=>{if(down&&down[4]<6){const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+  const h=ray.intersectObjects(plaques.map(p=>p.m))[0];if(h&&h.object.userData.st!==cur){stopTour();go(h.object.userData.st);}}down=null;};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{down=null;});
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<.9?60:45;cam.updateProjectionMatrix();};
+new ResizeObserver(size).observe(stage);size();
+let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(stage);
+let last=performance.now();
+function render(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(auto&&!reduce&&cur===0&&!fly)spin+=dt*.08;
+ if(!reduce){cup.rotation.y+=dt*.5;const a=dg.attributes.position.array;for(let i=0;i<N;i++){a[i*3+1]+=dt*.12;if(a[i*3+1]>4.6)a[i*3+1]=0;}dg.attributes.position.needsUpdate=true;}
+ plaques.forEach(p=>{p.glow.material.opacity=p.st===cur?.22+.06*Math.sin(now/400):(p===nx?.06+.05*Math.sin(now/600):.06);});
+ const goal=poseOf(cur);
+ if(fly){const k=Math.min(1,(now-fly.t0)/1500),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(fly.from.p,goal.p,e);cam.position.y+=Math.sin(Math.PI*e)*1.6;curT.lerpVectors(fly.from.t,goal.t,e);if(k>=1)fly=null;}
+ else{cam.position.copy(goal.p);curT.copy(goal.t);}
+ cam.lookAt(curT);R.render(S3,cam);}
+function frame(now){requestAnimationFrame(frame);if(!vis)return;render(now);}
+requestAnimationFrame(frame);
+window.__shot=(i,ms)=>{go(i);fly=null;render(performance.now());};
+}}
+}
+</script>
+</body>
+</html>

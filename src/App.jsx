@@ -1307,6 +1307,39 @@ function MarketplaceSection({t}) {
   );
 }
 
+const HOF = [
+  { y: "2026", men: ["הוד כהן", "דניאל בן הרוש"], women: ["ליאור פאצה", "סוניה קזדן"] },
+  { y: "2025", men: ["אהרון כהן", "נועם כהן"], women: ["רותם לביב", "אלונה פושקה"] },
+  { y: "2024", men: ["דניאל בן הרוש", "אלון פיימן"], women: ["רותם לביב", "יובל דקל"] },
+];
+function HallOfFameSection({lang}) {
+  const en = lang === "en";
+  const GOLDC = "#e8b84a";
+  return (
+    <div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16}}>
+        {HOF.map((h,i) => (
+          <div key={h.y} style={{background:i===0?"linear-gradient(135deg,rgba(232,184,74,.14),rgba(10,19,34,.9) 60%)":"rgba(10,19,34,.75)",border:`1px solid ${i===0?GOLDC:"rgba(232,184,74,.28)"}`,borderRadius:14,padding:"22px 20px",textAlign:"center"}}>
+            <div style={{fontSize:12,color:"#93a6bd",fontWeight:700,letterSpacing:1}}>{en?"Israel Champions":"אליפות ישראל"}</div>
+            <div style={{fontSize:44,fontWeight:900,color:GOLDC,lineHeight:1.1,margin:"4px 0 14px",fontFamily:"Poppins,Heebo,sans-serif"}}>{h.y}</div>
+            {[[en?"Men":"גברים",h.men],[en?"Women":"נשים",h.women]].map(([cat,names],k) => (
+              <div key={k} style={{marginTop:k?14:0,paddingTop:k?14:0,borderTop:k?"1px solid rgba(232,184,74,.2)":"none"}}>
+                <span style={{display:"inline-block",background:GOLDC,color:"#0a1322",fontSize:12,fontWeight:900,borderRadius:99,padding:"2px 12px",marginBottom:6}}>{cat}</span>
+                <div style={{color:"#fff",fontWeight:800,fontSize:17,lineHeight:1.5}}>{names[0]} <span style={{color:GOLDC}}>&amp;</span> {names[1]}</div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div style={{textAlign:"center",marginTop:28}}>
+        <a href="/hall-of-fame/" style={{display:"inline-flex",alignItems:"center",gap:10,background:GOLDC,color:"#0a1322",fontWeight:900,fontSize:16,padding:"14px 28px",borderRadius:99,textDecoration:"none"}}>
+          {en?"Enter the 3D Hall of Fame":"כניסה להיכל התהילה בתלת־ממד"} <span aria-hidden="true">←</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function PadexShowcase({lang}) {
   const isEn = lang==="en";
   const [idx,setIdx] = useState(0);
@@ -2181,6 +2214,15 @@ export default function PadelIsrael() {
         <div className="sline"/>
         <p style={{color:DIM,fontSize:14,marginBottom:28,fontWeight:300}}>{"\u05d3\u05d9\u05e8\u05d5\u05d2 \u05d0\u05e8\u05e6\u05d9 \u05db\u05dc\u05dc\u05d9 \u00b7 \u05d8\u05d5\u05e4 10 \u05d2\u05d1\u05e8\u05d9\u05dd \u05d5\u05e0\u05e9\u05d9\u05dd"}</p>
         <IsraeliRankingsSection/>
+      </section>
+
+      {/* HALL OF FAME */}
+      <section id="hall-of-fame" style={{padding:"100px 32px 0",maxWidth:1200,margin:"0 auto",position:"relative",zIndex:1}}>
+        <span className="stag">HALL OF FAME</span>
+        <h2 style={{fontSize:"clamp(26px,4vw,44px)",fontWeight:900,color:"#ffffff"}}>{lang==="en"?"Hall of Fame":"היכל התהילה"}</h2>
+        <div className="sline"/>
+        <p style={{color:DIM,fontSize:14,marginBottom:28,fontWeight:300}}>{lang==="en"?"Israel padel champions through the years":"אלופי ישראל בפאדל לאורך השנים"}</p>
+        <HallOfFameSection lang={lang}/>
       </section>
 
       {/* RANKINGS */}
