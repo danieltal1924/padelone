@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import CourtHero from "./CourtHero.jsx";
 
 // ─── TRANSLATIONS ─────────────────────────────────────────────────────────────
 const LANG = {
@@ -1813,22 +1814,25 @@ export default function PadelIsrael() {
       )}
 
       {/* HERO */}
-      <section id="home" style={{minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",paddingTop:80,position:"relative",zIndex:1,overflow:"hidden",textAlign:"center"}}>
-        <div style={{position:"absolute",top:"15%",right:"5%",width:500,height:500,background:"radial-gradient(circle,rgba(20,50,110,0.16) 0%,transparent 70%)",borderRadius:"50%",pointerEvents:"none"}} />
-        <div style={{maxWidth:1200,margin:"0 auto",padding:"60px 32px",width:"100%"}}>
-          <div style={{maxWidth:660,margin:"0 auto",textAlign:"center"}}>
-            <div style={{display:"inline-flex",alignItems:"center",gap:10,background:"rgba(180,210,255,0.06)",border:`1px solid ${BORDER}`,borderRadius:2,padding:"7px 18px",marginBottom:28}}>
+      <section id="home" style={{position:"relative",height:"100svh",minHeight:620,zIndex:1,overflow:"hidden",textAlign:"center"}}>
+        <div style={{position:"absolute",top:64,left:0,right:0,bottom:0}}>
+          <CourtHero onNav={scrollTo} labels={t.nav} lang={lang}
+            headlines={[...ISRAEL_NEWS,...WORLD_NEWS].map(n=>n.title)}
+            top3={RANKINGS_IL.men.slice(0,3).map(p=>p.name)}>
+            <div style={{position:"absolute",top:0,left:0,right:0,zIndex:2,padding:"26px 16px 40px",pointerEvents:"none",background:"linear-gradient(#04080f,rgba(4,8,15,.72) 60%,transparent)"}}>
+            <div style={{display:"inline-flex",alignItems:"center",gap:10,background:"rgba(180,210,255,0.06)",border:`1px solid ${BORDER}`,borderRadius:2,padding:"7px 18px",marginBottom:14}}>
               <span className="pulse" style={{width:6,height:6,background:SILVER,borderRadius:"50%",display:"inline-block"}} />
               <span style={{color:SILVER,fontSize:11,fontWeight:600,letterSpacing:2}}>PADEL·ONE — {t.badge}</span>
             </div>
-            <h1 style={{fontWeight:900,fontSize:"clamp(44px,8vw,80px)",lineHeight:1.04,marginBottom:6,color:"#ffffff"}}>{t.h1a}</h1>
-            <h1 className="sglow" style={{fontWeight:900,fontSize:"clamp(44px,8vw,80px)",color:SILVER,letterSpacing:-1,marginBottom:6}}>{t.h1b}</h1>
-            <h1 style={{fontWeight:900,fontSize:"clamp(44px,8vw,80px)",lineHeight:1.04,marginBottom:32,color:"#ffffff"}}>{t.h1c}</h1>
-            <p style={{color:DIM,fontSize:17,lineHeight:1.8,marginBottom:40,fontWeight:300}}>{t.sub}</p>
-            <div style={{display:"flex",gap:12,flexWrap:"wrap",marginBottom:24,justifyContent:"center"}}>
-              <button className="btn-silver" onClick={()=>scrollTo("tournaments")}>{t.btn1}</button>
-              <button className="btn-ghost" onClick={()=>scrollTo("clubs")}>{t.btn2}</button>
+              <h1 style={{fontWeight:900,fontSize:"clamp(34px,5.4vw,64px)",lineHeight:1.05,color:"#ffffff",margin:0}}>{t.h1a} <span className="sglow" style={{color:SILVER}}>{t.h1b}</span> {t.h1c}</h1>
             </div>
+          </CourtHero>
+        </div>
+      </section>
+
+      <section style={{position:"relative",zIndex:1,textAlign:"center",padding:"40px 0 0"}}>
+        <div style={{maxWidth:1200,margin:"0 auto",padding:"0 32px",width:"100%"}}>
+          <p style={{color:DIM,fontSize:17,lineHeight:1.8,marginBottom:24,fontWeight:300}}>{t.sub}</p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,maxWidth:480,margin:"0 auto"}}>
               {[{label:t.btn1,icon:"🏆",id:"tournaments",silver:true},{label:t.btn2,icon:"📍",id:"clubs"},{label:t.btn3,icon:"ball",id:"marketplace"},{label:t.btn4,icon:"🌍",id:"world"},{label:t.btn6,icon:"📰",id:"news"}].map((b,i) => (
                 <button key={i} onClick={()=>scrollTo(b.id)} style={{background:b.silver?"linear-gradient(135deg,rgba(200,216,240,0.12),rgba(140,160,200,0.08))":"rgba(180,210,255,0.04)",border:b.silver?"1px solid rgba(200,216,240,0.35)":`1px solid ${BORDER}`,color:SILVER,padding:"14px 10px",borderRadius:3,fontWeight:600,fontSize:12,cursor:"pointer",fontFamily:"Heebo,sans-serif",transition:"all .2s",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}
@@ -1839,7 +1843,6 @@ export default function PadelIsrael() {
                 </button>
               ))}
             </div>
-          </div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:0,marginTop:80,border:`1px solid ${BORDER}`,borderRadius:3,overflow:"hidden"}}>
             {STATS_VALS.map((v,i) => (
               <Card3D key={i}>
