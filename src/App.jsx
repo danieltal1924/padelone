@@ -1933,18 +1933,26 @@ export default function PadelIsrael() {
         </div>
         {/* ── Premier Padel Finals — LIVE ── */}
         <div style={{display:"flex",justifyContent:"center",marginTop:20}}>
-          <div style={{flex:"1 1 320px",maxWidth:620,background:"linear-gradient(160deg,rgba(255,59,59,0.10),rgba(200,169,110,0.05))",border:"1px solid rgba(255,59,59,0.35)",borderRadius:14,padding:"32px 28px",textAlign:"center"}}>
-            <div style={{display:"inline-block",background:"#ff3b3b",color:"#fff",fontSize:11,fontWeight:900,padding:"4px 14px",borderRadius:20,letterSpacing:1,marginBottom:14}}>{lang==="he"?"🔴 חי עכשיו":"🔴 LIVE NOW"}</div>
+          <div style={{flex:"1 1 320px",maxWidth:620,background:"linear-gradient(160deg,rgba(200,169,110,0.10),rgba(0,56,184,0.05))",border:"1px solid rgba(200,169,110,0.3)",borderRadius:14,padding:"32px 28px",textAlign:"center"}}>
+            <div style={{display:"inline-block",background:"linear-gradient(135deg,#c8a96e,#e8c88a)",color:"#04080f",fontSize:11,fontWeight:800,padding:"4px 14px",borderRadius:20,letterSpacing:1,marginBottom:14}}>{lang==="he"?"תוצאות סופיות":"Final results"}</div>
             <h3 style={{fontWeight:900,fontSize:27,color:"#ffffff",marginBottom:6}}>Premier Padel Finals</h3>
-            <p style={{color:GOLD,fontSize:16,fontWeight:600,marginBottom:22}}>{lang==="he"?"גמר העונה 2026 · ברצלונה 🏁":"2026 Season Finale · Barcelona 🏁"}</p>
-            <div style={{display:"flex",flexDirection:"column",gap:11,marginBottom:22,textAlign:lang==="he"?"right":"left",maxWidth:420,marginInline:"auto"}}>
-              <span style={{color:"#c8d8f0",fontSize:15}}><Icon name="date"/>{lang==="he"?"10–13 בדצמבר 2026 · הגמרים ביום ראשון":"December 10–13, 2026 · Finals on Sunday"}</span>
-              <span style={{color:"#c8d8f0",fontSize:15}}><Icon name="pin"/>{lang==="he"?"ברצלונה · Palau Sant Jordi":"Barcelona · Palau Sant Jordi"}</span>
-              <span style={{color:"#c8d8f0",fontSize:15}}><Icon name="racket"/>{lang==="he"?"8 הזוגות המובילים · גברים ונשים":"Top 8 pairs · Men & Women"}</span>
-              <span style={{color:"#c8d8f0",fontSize:15}}><Icon name="trophy"/>{lang==="he"?"1,500 נק׳ דירוג · €600,000 פרסים":"1,500 ranking points · €600,000 prize"}</span>
+            <p style={{color:GOLD,fontSize:16,fontWeight:600,marginBottom:22}}>{lang==="he"?"גמר העונה 2026 · ברצלונה":"2026 Season Finale · Barcelona"}</p>
+            <div style={{display:"flex",flexDirection:"column",gap:12,marginBottom:22,maxWidth:460,marginInline:"auto"}}>
+              <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(200,169,110,0.2)",borderRadius:10,padding:"13px 16px",textAlign:lang==="he"?"right":"left"}}>
+                <div style={{color:GOLD,fontSize:13,fontWeight:700,marginBottom:4}}>{lang==="he"?"🏆 אלופי הגברים":"🏆 Men's Champions"}</div>
+                <div style={{color:"#fff",fontSize:17,fontWeight:800}}>{lang==="he"?"לברון / אוגסבורגר":"Lebrón / Augsburger"}</div>
+                <div style={{color:"#9fb2c8",fontSize:13,marginTop:3}}>{lang==="he"?"גברו על טאפיה / קואלו":"def. Tapia / Coello"}</div>
+                <div style={{color:"#dbe6f5",fontSize:14,fontWeight:700,marginTop:4,direction:"ltr",unicodeBidi:"isolate",textAlign:lang==="he"?"right":"left"}}>7-5 · 6-7 · 7-6</div>
+              </div>
+              <div style={{background:"rgba(255,255,255,0.03)",border:"1px solid rgba(200,169,110,0.2)",borderRadius:10,padding:"13px 16px",textAlign:lang==="he"?"right":"left"}}>
+                <div style={{color:GOLD,fontSize:13,fontWeight:700,marginBottom:4}}>{lang==="he"?"🏆 אלופות הנשים":"🏆 Women's Champions"}</div>
+                <div style={{color:"#fff",fontSize:17,fontWeight:800}}>{lang==="he"?"חוסמריה / גונזלס":"Josemaría / González"}</div>
+                <div style={{color:"#9fb2c8",fontSize:13,marginTop:3}}>{lang==="he"?"גברו על קאלבו / פרננדס":"def. Calvo / Fernández"}</div>
+                <div style={{color:"#dbe6f5",fontSize:14,fontWeight:700,marginTop:4,direction:"ltr",unicodeBidi:"isolate",textAlign:lang==="he"?"right":"left"}}>6-4 · 6-2</div>
+              </div>
             </div>
             <a href="https://premierpadel.com" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
-              <button style={{background:"linear-gradient(135deg,#ff3b3b,#ff7a3b)",color:"#fff",border:"none",padding:"14px 44px",borderRadius:3,fontWeight:800,fontSize:15,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1,width:"100%"}}>{lang==="he"?"🎾 לצפייה חיה — Premier Padel":"🎾 Watch live — Premier Padel"}</button>
+              <button style={{background:"linear-gradient(135deg,#c8a96e,#e8c88a)",color:"#04080f",border:"none",padding:"14px 44px",borderRadius:3,fontWeight:800,fontSize:15,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1,width:"100%"}}>{lang==="he"?"צפו בתקציר — Premier Padel":"Watch highlights — Premier Padel"}</button>
             </a>
           </div>
         </div>
