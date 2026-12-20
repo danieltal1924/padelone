@@ -42,7 +42,7 @@ header .sub{color:var(--mu);font-size:13px}
 .chips button{flex:none;border:0;background:none;border-radius:99px;padding:6px 13px;min-height:34px;font-weight:700;font-size:13.5px;color:var(--mu)}
 .chips button[aria-pressed=true]{background:var(--cy);color:#04202f}
 .chips.type button[aria-pressed=true]{background:#e8eef6;color:#06101c}
-.zoom{position:absolute;z-index:20;left:12px;bottom:14px;display:flex;flex-direction:column;gap:6px}
+.zoom{position:absolute;z-index:26;left:12px;bottom:14px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(8,17,30,.85);font-size:18px;font-weight:700}
 .hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12.5px;color:var(--mu);background:rgba(8,17,30,.75);border:1px solid var(--line);border-radius:99px;padding:5px 13px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 aside{border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
@@ -115,6 +115,15 @@ body.embed.touch.active .act{display:none}
 .done{position:absolute;top:auto;bottom:14px;left:60px;z-index:25;display:none;border:1px solid var(--line);background:rgba(8,17,30,.9);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}
 body.embed.touch.active .done{display:block}
 @media (max-width:860px){body.embed aside{position:absolute}}
+
+#near{font-size:17px}
+#near.on{background:var(--cy);border-color:var(--cy)}
+.pin.me .dot{width:18px;height:18px;background:#fff;box-shadow:0 0 0 5px rgba(54,200,255,.35),0 0 0 12px rgba(54,200,255,.12),0 0 20px #36c8ff;animation:pulse 1.8s ease-out infinite}
+.pin.me .lb{opacity:1;border-color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(54,200,255,.25),0 0 0 18px rgba(54,200,255,.06),0 0 24px #36c8ff}}
+.row .km{color:var(--cy);font-weight:700;font-size:12.5px}
+.toast{position:absolute;left:50%;top:110px;transform:translateX(-50%);z-index:35;background:rgba(8,17,30,.95);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:13.5px;max-width:calc(100% - 30px);text-align:center;display:none}
+.toast.on{display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="app">
@@ -128,7 +137,8 @@ body.embed.touch.active .done{display:block}
    <button type="button" data-t="all" aria-pressed="true">הכל</button><button type="button" data-t="in" aria-pressed="false">אינדור</button><button type="button" data-t="out" aria-pressed="false">אאוטדור</button>
   </div>
  </div>
- <div class="zoom"><button type="button" id="zin" aria-label="התקרבות">+</button><button type="button" id="zout" aria-label="התרחקות">−</button><button type="button" id="zhome" aria-label="כל הארץ">⌂</button></div>
+ <div class="zoom"><button type="button" id="zin" aria-label="התקרבות">+</button><button type="button" id="zout" aria-label="התרחקות">−</button><button type="button" id="zhome" aria-label="כל הארץ">⌂</button><button type="button" id="near" aria-label="מועדונים לידי" title="מועדונים לידי">📍</button></div>
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
  <div class="hint" id="hint">גוררים להזזה · גלגלת או צביטה לזום · לוחצים על עיר</div>
  <div class="card" id="card" role="dialog" aria-live="polite">
   <button class="x" type="button" id="cx" aria-label="סגירה">×</button>
@@ -246,7 +256,7 @@ function rebuild(){
   ct.el=el;pinsEl.appendChild(el);});
  selCity=null;selClub=null;closeCard();applyFilter();
 }
-let typeF='all',regF='כל הארץ',selCity=null,selClub=null,query='',clubPins=[];
+let typeF='all',regF='כל הארץ',selCity=null,selClub=null,query='',clubPins=[],me=null,meEl=null;
 const pass=c=>(typeF==='all'||(typeF==='in')===c.in)&&(regF==='כל הארץ'||c.r===regF)&&(!query||(c.n+' '+c.c).toLowerCase().includes(query.toLowerCase()));
 function applyFilter(){
  cities.forEach(ct=>{ct.vis=ct.clubs.filter(pass);if(!ct.el)return;const n=ct.vis.length;
@@ -267,6 +277,7 @@ const tagHTML=c=>(c.in?'<span class="tag in">אינדור</span>':'<span class="
 function row(c){const b=document.createElement('button');b.type='button';b.className='row'+(selClub===c?' on':'');
  b.innerHTML='<b></b><span class="m"></span><span class="tg"></span>';
  b.querySelector('b').textContent=c.n;b.querySelector('.m').textContent=c.c+(c.ct?' · '+c.ct+' מגרשים':'');
+ if(me&&c.km!=null){const k=document.createElement('span');k.className='km';k.textContent=' · '+(c.km<10?c.km.toFixed(1):Math.round(c.km))+' ק״מ';b.querySelector('.m').appendChild(k);}
  b.querySelector('.tg').innerHTML=tagHTML(c);b.onclick=()=>openClub(c);return b;}
 function renderList(){
  const L=selCity?selCity.vis:CLUBS.filter(pass);
@@ -277,6 +288,7 @@ function renderList(){
  listEl.innerHTML='';
  const sorted=L.slice().sort((a,b)=>(b.prem-a.prem)||a.c.localeCompare(b.c,'he'));
  if(selCity){sorted.forEach(c=>listEl.appendChild(row(c)));return;}
+ if(me){document.getElementById('lt').textContent='הכי קרובים אליך';L.slice().sort((a,b)=>a.km-b.km).forEach(c=>listEl.appendChild(row(c)));return;}
  const by={};sorted.forEach(c=>(by[c.r]=by[c.r]||[]).push(c));
  REG.slice(1).concat(Object.keys(by).filter(r=>!REG.includes(r))).forEach(r=>{if(!by[r])return;const h=document.createElement('div');h.className='grp';h.textContent=r+' · '+by[r].length;listEl.appendChild(h);
   by[r].forEach(c=>listEl.appendChild(row(c)));});
@@ -354,6 +366,30 @@ function flyToSet(list){if(!list.length)return;let a=1e9,b=-1e9,c=1e9,d=-1e9;lis
  const span=Math.max((b-a)*KY,(d-c)*KX*1.6,14);const sw=stage.clientWidth||innerWidth||1,shh=stage.clientHeight||innerHeight||1;const aspect=Math.min(1.2,sw/shh);
  const f=aspect<.8?1.05:1.35;fly(new T.Vector3(wx((c+d)/2),0,wz((a+b)/2)+span*.08),span*f/Math.max(.62,aspect)+18,aspect<.8?.62:.82);}
 function home(){clearCity();renderList();flyToSet(CLUBS.filter(pass));}
+/* near me */
+const toastEl=document.getElementById('toast');
+function toast(m,ms){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove('on'),ms||3200);}
+function hav(a,b){const R=6371,r=x=>x*Math.PI/180;const dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function setMe(lat,lon){
+ me=[lat,lon];CLUBS.forEach(c=>c.km=hav(me,c.ll));
+ if(!meEl){meEl=document.createElement('div');meEl.className='pin me';meEl.innerHTML='<span class="lb">אתה כאן</span><span class="dot"></span>';pinsEl.appendChild(meEl);}
+ const y=hm2w(hAt(lat,lon));meEl._p=new T.Vector3(wx(lon),y+.4,wz(lat));
+ document.getElementById('near').classList.add('on');
+ clearCity();renderList();
+ const near=CLUBS.filter(pass).slice().sort((a,b)=>a.km-b.km).slice(0,4);
+ flyToSet(near.concat([{ll:me}]));
+ if(near[0])toast('הכי קרוב: '+near[0].n+' · '+(near[0].km<10?near[0].km.toFixed(1):Math.round(near[0].km))+' ק״מ',4200);
+ if(innerWidth<=860)side.classList.add('open');
+}
+document.getElementById('near').onclick=()=>{
+ if(me){me=null;CLUBS.forEach(c=>c.km=null);if(meEl){meEl.remove();meEl=null;}document.getElementById('near').classList.remove('on');home();return;}
+ if(!navigator.geolocation){toast('הדפדפן לא תומך במיקום');return;}
+ toast('מאתרים את המיקום שלך…',8000);
+ navigator.geolocation.getCurrentPosition(p=>{const {latitude:la,longitude:lo}=p.coords;
+   if(la<29.3||la>33.6||lo<34.1||lo>36.0){toast('נראה שאתה מחוץ לישראל, מציגים את כל המועדונים');return;}
+   setMe(la,lo);},
+  e=>toast(e.code===1?'כדי למצוא מועדונים קרובים צריך לאשר גישה למיקום':'לא הצלחנו לאתר את המיקום'),{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+};
 document.getElementById('zhome').onclick=home;
 function dolly(k){const off=new T.Vector3().subVectors(cam.position,ctl.target);fly(ctl.target,Math.min(ctl.maxDistance,Math.max(ctl.minDistance,off.length()*k)),null,450);}
 document.getElementById('zin').onclick=()=>dolly(.6);document.getElementById('zout').onclick=()=>dolly(1.6);
@@ -412,6 +448,7 @@ function frame(now){
  const cpl=[];
  clubPins.slice().sort((a,b)=>(b.c===selClub)-(a.c===selClub)).forEach(p=>{const [x,y,z]=project(p.p);p.el.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%)';p.el.style.visibility=z>1?'hidden':'visible';
   const w=p.c.n.length*6.8+28,r=[x-w/2,y-42,x+w/2,y-18];const ok=!hit(r,cpl);if(ok)cpl.push(r);p.el.querySelector('.lb').style.opacity=ok?1:0;});
+ if(meEl&&meEl._p){const [x,y,z]=project(meEl._p);meEl.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%)';meEl.style.visibility=z>1?'hidden':'visible';meEl.style.zIndex=20000;}
  R.render(S,cam);requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
