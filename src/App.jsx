@@ -1675,6 +1675,24 @@ function ClubsByRegion({clubs, t, DIM, SILVER, BORDER, setSelectedClub, lang}) {
   );
 }
 
+/* 3D clubs map — a static page in public/clubs-map, fed with CLUBS from this file */
+function ClubsMapEmbed({ clubs }){
+  const ref = useRef(null);
+  useEffect(() => {
+    const send = () => { try { ref.current && ref.current.contentWindow.postMessage({ type: "padelone-clubs", clubs }, "*"); } catch (e) {} };
+    const onMsg = (e) => { if (e.data && e.data.type === "padelone-clubs-ready") send(); };
+    window.addEventListener("message", onMsg);
+    send();
+    return () => window.removeEventListener("message", onMsg);
+  }, [clubs]);
+  return (
+    <div style={{borderRadius:16,overflow:"hidden",border:"1px solid rgba(54,200,255,0.22)",boxShadow:"0 20px 60px rgba(0,0,0,0.45)",background:"#050b14"}}>
+      <iframe ref={ref} src="/clubs-map/?embed=1" title="מפת מועדוני הפאדל בישראל" loading="lazy"
+        style={{display:"block",width:"100%",height:"min(82vh, 760px)",minHeight:520,border:0}} />
+    </div>
+  );
+}
+
 function ClubMap3D({ clubs, onSelect, lang }){
   const isEn = lang==="en";
   const COORD = {
@@ -2063,24 +2081,12 @@ export default function PadelIsrael() {
               <h2 style={{fontSize:"clamp(26px,4vw,44px)",fontWeight:900,color:"#ffffff"}}>{t.s_clubs}</h2>
               <div className="sline"/>
             </div>
-            <input className="inp" placeholder={t.searchClub} value={search} onChange={e=>setSearch(e.target.value)} />
           </div>
-          <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:24,justifyContent:"center"}}>
-            {["הכל","שרון","מרכז","ירושלים","דרום","צפון"].map(r=>(
-              <button key={r} onClick={()=>setRegionF(r)} style={{
-                background:regionF===r?"linear-gradient(135deg,#c8a96e,#e8c88a)":"transparent",
-                color:regionF===r?"#04080f":"#8fa3c0",
-                border:regionF===r?"none":"1px solid rgba(200,169,110,0.3)",
-                padding:"8px 22px",borderRadius:20,fontWeight:regionF===r?800:400,fontSize:13,
-                cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:0.5
-              }}>{r}</button>
-            ))}
-          </div>
-          <ClubMap3D clubs={CLUBS} onSelect={setSelectedClub} lang={lang} />
           <ClubsByRegion
-            clubs={CLUBS.filter(c=>(regionF==="הכל"||c.region===regionF)&&(!search||c.name.includes(search)||c.city.includes(search)))}
+            clubs={CLUBS.filter(c=>!c.basic)}
             t={t} DIM={DIM} SILVER={SILVER} BORDER={BORDER} setSelectedClub={setSelectedClub} lang={lang}
           />
+          <ClubsMapEmbed clubs={CLUBS} />
         </div>
 
         {/* כפתור פרסום מועדון */}
