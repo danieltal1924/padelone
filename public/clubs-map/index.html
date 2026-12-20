@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מפת מועדוני הפאדל · Padel·One</title>
+<style>
+@font-face{font-family:H;src:url(fonts/heebo-hebrew-500-normal.woff2);font-weight:500}
+@font-face{font-family:H;src:url(fonts/heebo-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:H;src:url(fonts/heebo-hebrew-700-normal.woff2);font-weight:700}
+@font-face{font-family:H;src:url(fonts/heebo-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:H;src:url(fonts/heebo-hebrew-900-normal.woff2);font-weight:900}
+@font-face{font-family:H;src:url(fonts/heebo-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:P;src:url(fonts/poppins-latin-800-normal.woff2);font-weight:800}
+:root{--bg:#050b14;--panel:#0b1524;--line:#1b2a3f;--cy:#36c8ff;--gd:#e8b84a;--tx:#e8eef6;--mu:#8798ad}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 H,Arial,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.app{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr)}
+header{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:#060d18}
+.brand{display:flex;align-items:center;gap:9px;font-family:P;font-weight:800;letter-spacing:2px;font-size:15px}
+.brand img{width:30px;height:30px;border-radius:50%}
+header h1{margin:0;font-size:18px;font-weight:900}
+header .sub{color:var(--mu);font-size:13px}
+.hsp{flex:1}
+.stage{position:relative;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:10;isolation:isolate}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0;will-change:transform}
+.pin .dot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#bff0ff,var(--cy) 55%,#0b6f99);box-shadow:0 0 0 3px rgba(54,200,255,.18),0 0 16px rgba(54,200,255,.8);display:grid;place-items:center;font-size:10px;font-weight:900;color:#032033}
+.pin.multi .dot{width:24px;height:24px;font-size:12px}
+.pin.indoor .dot{box-shadow:0 0 0 2px var(--gd),0 0 16px rgba(232,184,74,.75)}
+.pin .lb{background:rgba(6,14,26,.86);border:1px solid rgba(54,200,255,.35);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .2s;backdrop-filter:blur(4px)}
+.pin.showlb .lb,.pin:hover .lb,.pin.sel .lb{opacity:1}
+.pin.sel .dot{background:radial-gradient(circle at 40% 35%,#fff6d8,var(--gd) 55%,#8a5d12);box-shadow:0 0 0 4px rgba(232,184,74,.25),0 0 22px rgba(232,184,74,.9)}
+.pin.club .dot{width:13px;height:13px}
+.pin.club .lb{opacity:1;font-size:12px;border-color:rgba(232,184,74,.4)}
+.pin.dim{opacity:.25}
+.tools{position:absolute;z-index:20;top:12px;right:12px;left:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.chips{pointer-events:auto;display:flex;gap:4px;background:rgba(8,17,30,.82);border:1px solid var(--line);border-radius:99px;padding:4px;backdrop-filter:blur(8px);overflow-x:auto;max-width:100%;scrollbar-width:none}
+.chips button{flex:none;border:0;background:none;border-radius:99px;padding:6px 13px;min-height:34px;font-weight:700;font-size:13.5px;color:var(--mu)}
+.chips button[aria-pressed=true]{background:var(--cy);color:#04202f}
+.chips.type button[aria-pressed=true]{background:#e8eef6;color:#06101c}
+.zoom{position:absolute;z-index:20;left:12px;bottom:14px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(8,17,30,.85);font-size:18px;font-weight:700}
+.hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12.5px;color:var(--mu);background:rgba(8,17,30,.75);border:1px solid var(--line);border-radius:99px;padding:5px 13px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+aside{border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.sh{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.sh .ttl{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sh h2{margin:0;font-size:17px;font-weight:900}
+.sh .cnt{color:var(--mu);font-size:13px;white-space:nowrap}
+.back{border:0;background:none;color:var(--cy);font-weight:700;padding:0;font-size:13px;margin-bottom:4px}
+.search{margin-top:10px;position:relative}
+.search input{width:100%;background:#071120;border:1px solid var(--line);border-radius:12px;padding:9px 36px 9px 12px;outline:none}
+.search input:focus{border-color:var(--cy)}
+.search span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mu)}
+.list{overflow-y:auto;flex:1;padding:6px 8px 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;width:100%;text-align:right;border:1px solid transparent;background:none;border-radius:12px;padding:10px 10px;align-items:center}
+.row:hover{background:#0f1d31}
+.row.on{background:#10233b;border-color:rgba(54,200,255,.4)}
+.row b{font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .m{grid-column:1;color:var(--mu);font-size:12.5px}
+.row .tg{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;border:1px solid}
+.tag.in{color:var(--gd);border-color:rgba(232,184,74,.5)}
+.tag.out{color:#7fd8ff;border-color:rgba(54,200,255,.35)}
+.grp{color:var(--mu);font-size:12px;font-weight:700;padding:12px 10px 4px;letter-spacing:.3px}
+.card{position:absolute;z-index:30;left:14px;bottom:14px;width:min(360px,calc(100% - 28px));background:rgba(9,18,32,.96);border:1px solid rgba(54,200,255,.3);border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;backdrop-filter:blur(10px)}
+.card.on{display:block;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+.card h3{margin:0 0 4px;font-size:19px;font-weight:900;padding-left:30px}
+.card .meta{color:var(--mu);font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px}
+.card .x{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:10px;border:0;background:#13233a;font-size:18px}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.acts a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;border-radius:12px;text-decoration:none;font-weight:700;font-size:13.5px;border:1px solid var(--line);background:#0f1d31;color:var(--tx)}
+.acts a.pri{background:var(--cy);color:#04202f;border-color:var(--cy)}
+.acts a[aria-disabled=true]{opacity:.35;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mu);background:var(--bg);transition:opacity .6s;z-index:5}
+.load.done{opacity:0;pointer-events:none}
+.sheetbtn{display:none}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ header{grid-column:1;padding:10px 14px}
+ header .sub{display:none}
+ aside{position:fixed;left:0;right:0;bottom:0;height:72vh;border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(calc(100% - 64px));transition:transform .3s ease;z-index:40;box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+ aside.open{transform:none}
+ .sheetbtn{display:flex;width:100%;border:0;background:none;padding:8px 16px 0;justify-content:center}
+ .sheetbtn i{width:42px;height:5px;border-radius:9px;background:#2a3b55}
+ .card{bottom:76px}
+ .zoom{bottom:80px}
+ .hint{bottom:80px}
+}
+
+.card{max-height:calc(100% - 90px);overflow-y:auto}
+.card .more{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px;color:#c9d5e3}
+.card .more p{margin:0 0 8px}
+.card .feat{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.card .feat span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:#b8c6d8}
+.card .lbl{color:var(--mu);font-size:12px;font-weight:700;display:block;margin-bottom:2px}
+.acts{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+.acts a.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+.own{display:block;margin-top:12px;font-size:12.5px;color:var(--mu);text-decoration:none;border:1px dashed #2a3b55;border-radius:12px;padding:9px 12px;text-align:center}
+.own b{color:var(--gd)}
+.prem{color:var(--gd);border-color:rgba(232,184,74,.5)}
+body.embed header{display:none}
+body.embed .app{grid-template-rows:minmax(0,1fr)}
+body.embed .stage{grid-row:1}
+body.embed aside{grid-row:1}
+.act{position:absolute;inset:0;display:none;place-items:center;background:rgba(5,11,20,.35);z-index:25;border:0;width:100%;color:var(--tx)}
+.act span{background:rgba(8,17,30,.92);border:1px solid rgba(54,200,255,.45);border-radius:99px;padding:11px 20px;font-weight:700;font-size:14.5px}
+body.embed.touch .act{display:grid}
+body.embed.touch.active .act{display:none}
+.done{position:absolute;top:auto;bottom:14px;left:60px;z-index:25;display:none;border:1px solid var(--line);background:rgba(8,17,30,.9);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px}
+body.embed.touch.active .done{display:block}
+@media (max-width:860px){body.embed aside{position:absolute}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<header><div class="brand"><img src="badge_s.webp" alt="">PADEL·ONE</div><div><h1>מפת המועדונים</h1></div><div class="hsp"></div><div class="sub" id="hsub"></div></header>
+<div class="stage" id="stage">
+ <canvas id="c" aria-label="מפת תלת־ממד של מועדוני הפאדל בישראל"></canvas>
+ <div id="pins"></div>
+ <div class="tools">
+  <div class="chips reg" id="reg" role="toolbar" aria-label="אזור"></div>
+  <div class="chips type" id="typ" role="toolbar" aria-label="סוג מגרש">
+   <button type="button" data-t="all" aria-pressed="true">הכל</button><button type="button" data-t="in" aria-pressed="false">אינדור</button><button type="button" data-t="out" aria-pressed="false">אאוטדור</button>
+  </div>
+ </div>
+ <div class="zoom"><button type="button" id="zin" aria-label="התקרבות">+</button><button type="button" id="zout" aria-label="התרחקות">−</button><button type="button" id="zhome" aria-label="כל הארץ">⌂</button></div>
+ <div class="hint" id="hint">גוררים להזזה · גלגלת או צביטה לזום · לוחצים על עיר</div>
+ <div class="card" id="card" role="dialog" aria-live="polite">
+  <button class="x" type="button" id="cx" aria-label="סגירה">×</button>
+  <h3 id="cn"></h3><div class="meta" id="cm"></div><div class="tags" id="ct"></div>
+  <div class="acts" id="acts"></div><div class="more" id="more" hidden></div><a class="own" id="own" target="_blank" rel="noopener"></a>
+ </div>
+ <button class="act" type="button" id="act"><span>לחצו להפעלת המפה</span></button><button class="done" type="button" id="done">סיום ✓</button>
+ <div class="load" id="load">טוענים את המפה…</div>
+</div>
+<aside id="side">
+ <button class="sheetbtn" type="button" id="sheet" aria-label="פתיחת הרשימה"><i></i></button>
+ <div class="sh"><button class="back" type="button" id="back" hidden>→ כל המועדונים</button>
+  <div class="ttl"><h2 id="lt">כל המועדונים</h2><span class="cnt" id="lc"></span></div>
+  <div class="search"><span>⌕</span><input id="q" type="search" placeholder="חיפוש מועדון או עיר" aria-label="חיפוש מועדון או עיר"></div></div>
+ <div class="list" id="list"></div>
+</aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(()=>{
+const SNAP=[{"name":"פאדל אינדור בני ציון","city":"בני ציון","region":"שרון","courts":3,"indoor":true,"image":"🏠","phoneDirect":"052-900-8785","phoneDirectLabel":"ראשי · וואטסאפ בלבד","email":"smashpointpadel@gmail.com","hours":"א׳–ה׳: 06:00–00:00 | ו׳–ש׳: 06:00–00:00","location":"שיזף 161, בני ציון","description":"המועדון Indoor היחיד בישראל! 2 מגרשי זוגות + מגרש יחידים ייחודי. בניהול עמית נאור — שחקן ומאמן נבחרת הטניס לשעבר.","features":["❄️ ממוזג","Indoor — ללא תלות במזג האוויר","מגרש יחידים ייחודי בישראל","מקלחות מפנקות","השכרת ציוד אוטומטית","חדר כושר","מים קרים","נגישות","תאורת LED","חניה","חנות","מקלחות","בקרת כניסה"],"verified":true,"bookingType":"lazuz","bookingUrl":"https://lazuz.co.il","note":"Indoor בלעדי 🏠"},{"name":"Maccabim Padel","location":"דרך ישראל פלד 1, מכבים","city":"מודיעין מכבים רעות","region":"מרכז","phone":"058-799-9992","basic":true},{"name":"TERO X WILSON Padel Club","city":"תל אביב","region":"מרכז","location":"שטרית 2, תל אביב","courts":6,"indoor":false,"image":"⚡","phone":"+972-54-219-3030","hours":"א׳–ה׳, ש׳: 06:00–01:00 | ו׳: 06:00–20:00","description":"6 מגרשים ברמה אחרת מבית MejorSet – המגרשים הרשמיים של Premier Padel.","features":["קפיטריה","נגישות","LED","חניה","חנות","מקלחות","בקרת כניסה"],"verified":true,"bookingType":"lazuz","bookingUrl":"https://lazuz.co.il","instagram":"https://www.instagram.com/tero_x_wilson_padel_club_tlv"},{"name":"כפר המכביה – פאדל ישראל","location":"פרץ ברנשטיין 7, רמת גן","city":"רמת גן","region":"מרכז","phone":"073-218-7130","basic":true},{"name":"פאדליר – פארק לאומי רמת גן","location":"פארק לאומי, רמת גן","city":"רמת גן","region":"מרכז","phone":"+972-52-475-8650","basic":true},{"name":"מרכז הטניס – רמת השרון","location":"צומת הכפר הירוק, רמת השרון","city":"רמת השרון","region":"שרון","phone":"054-555-0455","basic":true},{"name":"The Padel Jerusalem","city":"ירושלים","region":"ירושלים","phone":"054-956-1313","location":"מרכז לרנר, הר הצופים, ירושלים","basic":true},{"name":"מרכז הטניס והחינוך ירושלים","location":"אלמליח 1, ירושלים","city":"ירושלים","region":"ירושלים","phone":"02-6791866","basic":true},{"name":"Total Padel — שדרות","location":"ארזים 13, שדרות","city":"שדרות","region":"דרום","phone":"050-309-1233","basic":true},{"name":"Pádelia","location":"ים 7, פארק אשדוד","city":"אשדוד","region":"דרום","phone":"055-566-0300","basic":true},{"name":"The Padel Club","city":"אזור","region":"מרכז","phone":"052-701-6953","location":"ז'בוטינסקי 28, אזור","basic":true},{"name":"פאדל סנטר ראשון לציון","location":"דוד רמז 96, ראשון לציון","city":"ראשון לציון","region":"מרכז","phone":"054-317-1163","basic":true},{"name":"טופ פאדל עיר ימים","city":"נתניה","region":"שרון","phone":"054-255-3898","location":"שדרות בן גוריון 170, נתניה","basic":true},{"name":"טופ פאדל פולג","location":"שולמית 3, נתניה (מתחם החוף הירוק)","city":"נתניה","region":"שרון","phone":"054-255-3898","basic":true},{"name":"טופ פאדל הרצליה","location":"רמת ים 100, הרצליה פיתוח (מתחם מלון דן אכדיה)","city":"הרצליה","region":"שרון","phone":"054-861-5556","basic":true},{"name":"Padel Club Ashdod","location":"פארק אשדוד ים, שער 7","city":"אשדוד","region":"דרום","note":"בקרוב","basic":true},{"name":"פאדל ישראל — פתח תקווה","city":"פתח תקווה","region":"מרכז","phone":"073-218-7130","location":"המפלסים 21, פתח תקווה","basic":true},{"name":"פאדל ישראל — פארק המשפחות","city":"ראשון לציון","region":"מרכז","phone":"073-218-7130","location":"פארק המשפחות, ראשון לציון","basic":true},{"name":"פאדל ישראל — מכבי רחובות","location":"מכבי רחובות","city":"רחובות","region":"מרכז","phone":"050-992-0052","basic":true},{"name":"פאדל ישראל — פארק יצחק ולד","city":"כפר סבא","region":"שרון","phone":"073-218-7130","location":"פארק יצחק ולד, כפר סבא","basic":true},{"name":"פאדל ישראל — קאנטרי כפר סבא","location":"קאנטרי קלאב, כפר סבא","city":"כפר סבא","region":"שרון","phone":"073-218-7130","basic":true},{"name":"פאדל ישראל — קיסריה פארק העסקים","city":"קיסריה","region":"שרון","phone":"073-218-7130","location":"הטוחן 13, קיסריה","basic":true},{"name":"פאדל ישראל — קיסריה בישוב","city":"קיסריה","region":"שרון","phone":"073-218-7130","location":"רוטשילד 71, קיסריה","basic":true},{"name":"פאדל ישראל — אוניברסיטת תל אביב","city":"תל אביב","region":"מרכז","phone":"073-218-7130","location":"חיים לבנון 64, תל אביב","basic":true},{"name":"פאדלנט — פתח תקווה","city":"פתח תקווה","region":"מרכז","phone":"054-344-1405","location":"גרינשפן 8, פתח תקווה (ספורטן)","basic":true},{"name":"פאדלנט — נשר","city":"נשר","region":"צפון","phone":"054-279-7492","location":"דרך בר יהודה 113, נשר","basic":true},{"name":"A Padel — סביון","city":"סביון","region":"מרכז","phone":"054-688-8000","location":"המועדון 11, סביון","basic":true},{"name":"Future Padel — נס ציונה","city":"נס ציונה","region":"מרכז","phone":"052-369-5286","location":"קאנטרי נס ציונה","basic":true},{"name":"Smash Padel Club — ראשון לציון","city":"ראשון לציון","region":"מרכז","location":"בן גוריון 45, ראשון לציון","basic":true},{"name":"Padel Club גינוסר","city":"גינוסר","region":"צפון","location":"קיבוץ גינוסר","basic":true},{"name":"PADELZ — באר שבע","location":"מתחם סטארבול, אילן רמון 36, באר שבע","city":"באר שבע","region":"דרום","phone":"050-934-4245","basic":true},{"name":"פאדלס – קיבוץ סער","location":"קיבוץ סער","city":"קיבוץ סער","region":"צפון","phone":"052-811-3722","basic":true},{"name":"טופ פאדל נהריה","location":"המעפילים 5, נהריה","city":"נהריה","region":"צפון","phone":"","basic":true},{"name":"Rooftop Padel Club רעננה","city":"רעננה","region":"שרון","phone":"","location":"גג קניון רננים, רעננה — 11 מגרשים + מגרש יחידים","basic":true},{"name":"HEAD Padel Golf Caesarea","city":"קיסריה","region":"שרון","phone":"","location":"מועדון הגולף קיסריה","basic":true},{"indoor":true,"name":"Padel.it קריית אתא","city":"קריית אתא","region":"צפון","phone":"","location":"התעשייה 29, קריית אתא — 6 מגרשים מקורים + מגרש חוץ","basic":true},{"name":"פאדל קלאב מודיעין","city":"מודיעין","region":"מרכז","phone":"","location":"עמק זבולון 5, מודיעין","basic":true},{"name":"גרין פאדל מבשרת ציון","location":"המגרסות 11, מבשרת ציון","city":"מבשרת ציון","region":"ירושלים","phone":"","basic":true},{"name":"פאדל נס","city":"נס ציונה","region":"דרום","location":"הנבחרת 10, נס ציונה","basic":true},{"name":"B7 Beer Sheva Padel Club","location":"חיל ההנדסה 1, באר שבע","city":"באר שבע","region":"דרום","phone":"053-718-4218","basic":true},{"name":"Padelnet רמת אפעל","city":"רמת אפעל","region":"מרכז","phone":"054-344-1405","location":"רמת אפעל","basic":true},{"name":"האוס פאדל בית ברל","location":"האוס פאדל בית ברל","city":"בית ברל","region":"שרון","phone":"054-488-2787","basic":true},{"name":"האוס פאדל תל אביב","location":"בן יהודה 87, מלון דברה, תל אביב","city":"תל אביב","region":"מרכז","indoor":true,"phone":"054-488-2787","basic":true},{"name":"האוס פאדל ביג גלילות","location":"מתחם BIG גלילות","city":"גלילות","region":"מרכז","indoor":true,"phone":"054-488-2787","basic":true},{"name":"apadel חולון","city":"חולון","region":"מרכז","indoor":true,"phone":"054-688-8000","location":"פרופ' משה שור 57, חולון","basic":true},{"name":"מרכז טניס טרו חדרה","city":"חדרה","region":"שרון","courts":4,"indoor":false,"image":"🎾","basic":true,"location":"תמנע 4, חדרה","features":["מגרשי פאדל","מרכז טניס טרו","חניה","השכרת ציוד"]},{"name":"מרכז הטניס חיפה","city":"חיפה","region":"צפון","courts":3,"indoor":false,"image":"🎾","basic":true,"location":"צביה ויצחק 2, חיפה","features":["מגרשי פאדל","מרכז הטניס","חניה"]},{"name":"מרכז הטניס מגדל העמק","city":"מגדל העמק","region":"צפון","courts":2,"indoor":false,"image":"🎾","basic":true,"location":"רמת יזרעאל 5, מגדל העמק","features":["מגרשי פאדל","מרכז הטניס","חניה"]},{"name":"מרכז הטניס באר שבע","city":"באר שבע","region":"דרום","courts":3,"indoor":false,"image":"🎾","basic":true,"location":"יהודה הלוי, באר שבע","features":["מגרשי פאדל","מרכז הטניס","חניה"]},{"name":"מרכז הטניס כוכב יאיר","city":"כוכב יאיר","region":"שרון","courts":3,"indoor":false,"image":"🎾","basic":true,"location":"דרך המרכז 3, כוכב יאיר","features":["מגרשי פאדל","מרכז הטניס","חניה"]},{"name":"פאדל לב השרון","city":"צור משה","region":"שרון","courts":4,"indoor":false,"image":"🎾","basic":true,"location":"החלוצים 11, צור משה","features":["מגרשי פאדל","חניה","השכרת ציוד"]},{"name":"R Club פאדל רמת רחל","city":"ירושלים","region":"ירושלים","courts":3,"indoor":false,"image":"🎾","basic":true,"location":"קיבוץ רמת רחל, ירושלים","features":["מגרשי פאדל","קאנטרי קלאב","חניה"]},{"name":"טרו וילסון מעלה אדומים","city":"מעלה אדומים","region":"ירושלים","courts":2,"indoor":false,"image":"🎾","basic":true,"location":"הצור 36א, מעלה אדומים","features":["מגרשי פאדל","מרכז טניס טרו","חניה"]},{"name":"PADELZ להבים","city":"להבים","region":"דרום","courts":4,"indoor":false,"image":"🎾","basic":true,"location":"פארק שרונית, להבים","features":["מגרשי פאדל","פארק שרונית","חניה"]}];
+const COORD={"תל אביב": [32.083, 34.781], "רמת גן": [32.07, 34.824], "חולון": [32.015, 34.773], "רמת השרון": [32.146, 34.84], "בני ציון": [32.226, 34.876], "אזור": [32.024, 34.804], "מודיעין מכבים רעות": [31.898, 35.01], "ירושלים": [31.768, 35.214], "אשדוד": [31.792, 34.641], "שדרות": [31.525, 34.596], "הרצליה": [32.166, 34.844], "נתניה": [32.328, 34.858], "חדרה": [32.434, 34.919], "קיסריה": [32.5, 34.905], "קריית אתא": [32.806, 35.106], "מודיעין": [31.898, 35.01], "זכרון יעקב": [32.573, 34.953], "חיפה": [32.794, 34.99], "קריית ביאליק": [32.836, 35.083], "עכו": [32.928, 35.075], "נהריה": [33.006, 35.094], "כרמיאל": [32.916, 35.296], "עפולה": [32.61, 35.289], "נצרת": [32.702, 35.298], "טבריה": [32.792, 35.345], "באר שבע": [31.252, 34.791], "אשקלון": [31.669, 34.574], "ראשון לציון": [31.964, 34.805], "פתח תקווה": [32.084, 34.887], "כפר סבא": [32.175, 34.907], "רעננה": [32.184, 34.871], "רחובות": [31.894, 34.809], "נשר": [32.767, 35.043], "נס ציונה": [31.93, 34.799], "סביון": [32.048, 34.882], "גינוסר": [32.844, 35.522], "מגדל העמק": [32.67, 35.24], "כוכב יאיר": [32.224, 34.99], "צור משה": [32.31, 34.928], "מעלה אדומים": [31.773, 35.298], "להבים": [31.373, 34.818], "קיבוץ סער": [33.024, 35.103], "מבשרת ציון": [31.8, 35.15], "רמת אפעל": [32.043, 34.826], "בית ברל": [32.2, 34.93], "גלילות": [32.146, 34.8]};
+const WA_OWNER='972545157773';
+const G={LON0:34.15,LON1:35.95,LAT0:29.45,LAT1:33.45,W:170.8486,H:442.28};
+const KX=G.W/(G.LON1-G.LON0),KY=G.H/(G.LAT1-G.LAT0),EX=3.2;
+const T=THREE;
+const REG=['כל הארץ','צפון','שרון','מרכז','ירושלים','דרום'];
+const REGC={'צפון':[32.8,35.2],'שרון':[32.25,34.88],'מרכז':[32.0,34.82],'ירושלים':[31.77,35.2],'דרום':[31.3,34.75]};
+const qs=new URLSearchParams(location.search);
+const EMBED=qs.has('embed');
+if(EMBED)document.body.classList.add('embed');
+if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||'ontouchstart' in window)document.body.classList.add('touch');
+
+/* ---------- data ---------- */
+function norm(c,i){
+  const ll=(c.lat&&c.lng)?[c.lat,c.lng]:(COORD[c.city]||REGC[c.region]||[32.08,34.8]);
+  const phone=c.phoneDirect||c.phone||'';
+  const waOnly=/וו?אטסאפ|whatsapp/i.test(c.phoneDirectLabel||'');
+  return {id:i,n:c.name,c:c.city,r:c.region,ct:c.courts||null,in:!!c.indoor,loc:c.location||'',ph:phone,waOnly,
+    em:c.email||'',ig:c.instagram||'',h:c.hours||'',d:c.description||'',f:c.features||[],v:!!c.verified,
+    prem:!c.basic,bk:(!c.basic&&c.bookingUrl)?c.bookingUrl:'',bt:c.bookingType||'',note:c.note||'',ll};
+}
+let CLUBS=[],CITY={},cities=[];
+function setData(raw){
+  CLUBS=raw.map(norm);
+  CITY={};CLUBS.forEach(c=>{(CITY[c.c]=CITY[c.c]||{name:c.c,ll:c.ll,clubs:[]}).clubs.push(c);});
+  cities=Object.values(CITY);
+}
+setData(SNAP);
+const wx=lon=>(lon-G.LON0)*KX-G.W/2, wz=lat=>-((lat-G.LAT0)*KY-G.H/2);
+
+/* ---------- three ---------- */
+const cv=document.getElementById('c'),stage=document.getElementById('stage');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;
+const BG=new T.Color(0x050b14).convertSRGBToLinear();
+const S=new T.Scene();S.background=BG;S.fog=new T.Fog(BG,420,1000);
+const cam=new T.PerspectiveCamera(42,1,1,2000);
+cam.position.set((35.0-34.15)*(170.8486/1.8)-85.4243,520,-((32.15-29.45)*(442.28/4)-221.14)+40);
+const ctl=new T.OrbitControls(cam,cv);
+ctl.target.set(cam.position.x,0,cam.position.z-40);
+ctl.enableDamping=true;ctl.dampingFactor=.09;ctl.screenSpacePanning=false;
+ctl.minDistance=10;ctl.maxDistance=560;ctl.maxPolarAngle=1.12;ctl.minPolarAngle=0.05;
+ctl.mouseButtons={LEFT:T.MOUSE.PAN,MIDDLE:T.MOUSE.DOLLY,RIGHT:T.MOUSE.ROTATE};
+ctl.touches={ONE:T.TOUCH.PAN,TWO:T.TOUCH.DOLLY_ROTATE};
+ctl.rotateSpeed=.5;
+if(EMBED)ctl.enableZoom=!document.body.classList.contains('touch')?true:true;
+
+let HF=null,HW=0,HH=0,ready=false;
+function hAt(lat,lon){if(!HF)return 0;const u=(lon-G.LON0)/(G.LON1-G.LON0)*(HW-1),v=(G.LAT1-lat)/(G.LAT1-G.LAT0)*(HH-1);
+ const x=Math.max(0,Math.min(HW-2,Math.floor(u))),y=Math.max(0,Math.min(HH-2,Math.floor(v))),fx=u-x,fy=v-y;
+ const a=HF[y*HW+x],b=HF[y*HW+x+1],c=HF[(y+1)*HW+x],d=HF[(y+1)*HW+x+1];
+ return a*(1-fx)*(1-fy)+b*fx*(1-fy)+c*(1-fx)*fy+d*fx*fy;}
+const hm2w=m=>Math.max(m,-60)/1000*EX;
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});
+Promise.all([loadImg('height.png'),new Promise((r,j)=>new T.TextureLoader().load('map_color.webp',r,undefined,j))]).then(([hi,tex])=>{
+ const c=document.createElement('canvas');c.width=hi.width;c.height=hi.height;const g=c.getContext('2d');g.drawImage(hi,0,0);
+ const d=g.getImageData(0,0,hi.width,hi.height).data;HW=hi.width;HH=hi.height;HF=new Float32Array(HW*HH);
+ for(let i=0;i<HW*HH;i++)HF[i]=d[i*4]/255*3300-500;
+ tex.encoding=T.sRGBEncoding;tex.anisotropy=R.capabilities.getMaxAnisotropy();
+ const geo=new T.PlaneGeometry(G.W,G.H,HW-1,HH-1);geo.rotateX(-Math.PI/2);
+ const p=geo.attributes.position;
+ for(let i=0;i<p.count;i++){p.setY(i,hm2w(HF[i]));}
+ geo.computeVertexNormals();
+ const mat=new T.MeshStandardMaterial({map:tex,roughness:.95,metalness:0});
+ mat.onBeforeCompile=sh=>{sh.uniforms.uBG={value:new T.Color(0x050b14)};
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uBG;')
+   .replace('#include <fog_fragment>','#include <fog_fragment>\n float e=min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y));\n gl_FragColor.rgb=mix(uBG,gl_FragColor.rgb,smoothstep(0.0,0.06,e));');};
+ S.add(new T.Mesh(geo,mat));
+ S.add(new T.HemisphereLight(0xcfe8ff,0x0a1220,.72));
+ const sun=new T.DirectionalLight(0xfff1dc,.5);sun.position.set(-120,140,-80);S.add(sun);
+ const sea=new T.Mesh(new T.PlaneGeometry(3000,3000),new T.MeshBasicMaterial({color:BG}));sea.rotation.x=-Math.PI/2;sea.position.y=-0.25;S.add(sea);
+ ready=true;rebuild();intro();
+ document.getElementById('load').classList.add('done');
+}).catch(()=>{document.getElementById('load').textContent='לא הצלחנו לטעון את המפה';});
+
+/* ---------- pins ---------- */
+const beamMat=new T.MeshBasicMaterial({color:0x36c8ff,transparent:true,opacity:.55,blending:T.AdditiveBlending,depthWrite:false});
+const beamMatD=new T.MeshBasicMaterial({color:0x36c8ff,transparent:true,opacity:.12,blending:T.AdditiveBlending,depthWrite:false});
+const ringGeo=new T.RingGeometry(.55,.9,32);ringGeo.rotateX(-Math.PI/2);
+const LEN=3.2,beamGeo=new T.CylinderGeometry(.09,.09,LEN,8,1,true);beamGeo.translate(0,LEN/2,0);
+const pinsEl=document.getElementById('pins');
+let built=[];
+function rebuild(){
+ if(!ready)return;
+ built.forEach(o=>S.remove(o));built=[];pinsEl.innerHTML='';clubPins=[];
+ cities.forEach(ct=>{const [la,lo]=ct.ll;const y=hm2w(hAt(la,lo));ct.y=y;
+  const b=new T.Mesh(beamGeo,beamMat);b.position.set(wx(lo),y,wz(la));
+  const r=new T.Mesh(ringGeo,beamMat);r.position.set(wx(lo),y+.05,wz(la));S.add(b,r);built.push(b,r);
+  ct.beam=b;ct.ring=r;ct.top=new T.Vector3(wx(lo),y+LEN,wz(la));
+  const el=document.createElement('button');el.type='button';el.className='pin';
+  el.innerHTML='<span class="lb"></span><span class="dot"></span>';el.setAttribute('aria-label',ct.name);
+  el.onclick=e=>{e.stopPropagation();if(ct.grp&&ct.grp.length>1&&!selCity)flyToSet(ct.grp.flatMap(g=>g.vis));else selectCity(ct);};
+  ct.el=el;pinsEl.appendChild(el);});
+ selCity=null;selClub=null;closeCard();applyFilter();
+}
+let typeF='all',regF='כל הארץ',selCity=null,selClub=null,query='',clubPins=[];
+const pass=c=>(typeF==='all'||(typeF==='in')===c.in)&&(regF==='כל הארץ'||c.r===regF)&&(!query||(c.n+' '+c.c).toLowerCase().includes(query.toLowerCase()));
+function applyFilter(){
+ cities.forEach(ct=>{ct.vis=ct.clubs.filter(pass);if(!ct.el)return;const n=ct.vis.length;
+  ct.el.style.display=n?'':'none';ct.beam.visible=ct.ring.visible=!!n;});
+ renderList();
+}
+const regEl=document.getElementById('reg');
+REG.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=r;b.setAttribute('aria-pressed',i===0);
+ b.onclick=()=>{regF=r;[...regEl.children].forEach(x=>x.setAttribute('aria-pressed',x===b));clearCity();applyFilter();flyToSet(CLUBS.filter(pass));};regEl.appendChild(b);});
+document.getElementById('typ').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;typeF=b.dataset.t;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));applyFilter();});
+const qEl=document.getElementById('q');
+qEl.addEventListener('input',()=>{query=qEl.value.trim();if(selCity)clearCity();applyFilter();});
+qEl.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=CLUBS.filter(pass);if(v.length===1)openClub(v[0]);else if(v.length)flyToSet(v);qEl.blur();}});
+
+/* ---------- list ---------- */
+const listEl=document.getElementById('list');
+const tagHTML=c=>(c.in?'<span class="tag in">אינדור</span>':'<span class="tag out">אאוטדור</span>')+(c.prem?'<span class="tag prem">★ מקודם</span>':'');
+function row(c){const b=document.createElement('button');b.type='button';b.className='row'+(selClub===c?' on':'');
+ b.innerHTML='<b></b><span class="m"></span><span class="tg"></span>';
+ b.querySelector('b').textContent=c.n;b.querySelector('.m').textContent=c.c+(c.ct?' · '+c.ct+' מגרשים':'');
+ b.querySelector('.tg').innerHTML=tagHTML(c);b.onclick=()=>openClub(c);return b;}
+function renderList(){
+ const L=selCity?selCity.vis:CLUBS.filter(pass);
+ document.getElementById('lt').textContent=selCity?selCity.name:(regF==='כל הארץ'?'כל המועדונים':regF);
+ document.getElementById('lc').textContent=L.length+' מועדונים';
+ document.getElementById('back').hidden=!selCity;
+ document.getElementById('hsub').textContent=CLUBS.length+' מועדונים · '+cities.length+' ערים';
+ listEl.innerHTML='';
+ const sorted=L.slice().sort((a,b)=>(b.prem-a.prem)||a.c.localeCompare(b.c,'he'));
+ if(selCity){sorted.forEach(c=>listEl.appendChild(row(c)));return;}
+ const by={};sorted.forEach(c=>(by[c.r]=by[c.r]||[]).push(c));
+ REG.slice(1).concat(Object.keys(by).filter(r=>!REG.includes(r))).forEach(r=>{if(!by[r])return;const h=document.createElement('div');h.className='grp';h.textContent=r+' · '+by[r].length;listEl.appendChild(h);
+  by[r].forEach(c=>listEl.appendChild(row(c)));});
+ if(!L.length)listEl.innerHTML='<div class="grp">לא נמצאו מועדונים</div>';
+}
+document.getElementById('back').onclick=()=>home();
+const side=document.getElementById('side');
+document.getElementById('sheet').onclick=()=>side.classList.toggle('open');
+
+/* ---------- city / club ---------- */
+function clearCity(){selCity=null;selClub=null;clubPins.forEach(p=>p.el.remove());clubPins=[];cities.forEach(c=>c.el&&c.el.classList.remove('sel','dim'));closeCard();}
+function spread(ct){
+ clubPins.forEach(p=>p.el.remove());clubPins=[];
+ const n=ct.vis.length;if(n<2)return 0;const rad=1.6+.45*n;
+ ct.vis.forEach((c,i)=>{const a=i/n*Math.PI*2+Math.PI/2;
+  const la=ct.ll[0]-Math.sin(a)*rad/KY,lo=ct.ll[1]+Math.cos(a)*rad/KX;
+  const p=new T.Vector3(wx(lo),hm2w(hAt(la,lo))+.25,wz(la));
+  const b=document.createElement('button');b.type='button';b.className='pin club'+(c.in?' indoor':'');b.innerHTML='<span class="lb"></span><span class="dot"></span>';
+  b.querySelector('.lb').textContent=c.n;b.setAttribute('aria-label',c.n);b.onclick=e=>{e.stopPropagation();openClub(c);};pinsEl.appendChild(b);clubPins.push({el:b,p,c});});
+ return rad;
+}
+function focusCity(ct){
+ if(selCity===ct)return 0;
+ clearCity();selCity=ct;ct.el.classList.add('sel');cities.forEach(c=>{if(c!==ct&&c.el)c.el.classList.add('dim');});
+ const rad=spread(ct);renderList();return rad;
+}
+function selectCity(ct){
+ if(ct.vis.length===1){openClub(ct.vis[0]);return;}
+ const rad=focusCity(ct)||spread(ct);fly(ct.top,24+rad*9);
+ if(innerWidth<=860)side.classList.add('open');
+}
+const card=document.getElementById('card');
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function openClub(c){
+ const ct=CITY[c.c];focusCity(ct);selClub=c;
+ document.getElementById('cn').textContent=c.n;
+ const m=[c.c];if(c.ct)m.push(c.ct+' מגרשים');if(c.loc&&c.loc!==c.c)m.push(c.loc);
+ document.getElementById('cm').innerHTML=m.map(t=>'<span>'+esc(t)+'</span>').join('');
+ document.getElementById('ct').innerHTML=tagHTML(c)+(c.v?'<span class="tag out">✓ מאומת</span>':'');
+ const q=encodeURIComponent(c.loc&&c.loc.length>3?c.loc:c.n+' '+c.c);
+ const tel=c.ph.replace(/[^+\d]/g,'');const intl=tel.startsWith('+')?tel.slice(1):tel.startsWith('0')?'972'+tel.slice(1):tel;
+ let a='<a class="pri" target="_blank" rel="noopener" href="https://waze.com/ul?q='+q+'&navigate=yes">🧭 ניווט</a>';
+ if(c.ph)a+=c.waOnly?'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+intl+'">💬 וואטסאפ</a>':'<a href="tel:'+esc(tel)+'">📞 התקשרות</a>';
+ if(c.bk)a+='<a target="_blank" rel="noopener" href="'+esc(c.bk)+'">📅 הזמנת מגרש</a>';
+ document.getElementById('acts').innerHTML=a;
+ const more=document.getElementById('more');let mh='';
+ if(c.d)mh+='<p>'+esc(c.d)+'</p>';
+ if(c.h)mh+='<p><span class="lbl">שעות פתיחה</span>'+esc(c.h)+'</p>';
+ if(c.ph)mh+='<p><span class="lbl">טלפון</span>'+esc(c.ph)+(c.waOnly?' (וואטסאפ בלבד)':'')+'</p>';
+ if(c.em)mh+='<p><span class="lbl">אימייל</span><a style="color:var(--cy)" href="mailto:'+esc(c.em)+'">'+esc(c.em)+'</a></p>';
+ if(c.f.length)mh+='<span class="lbl">מתקנים</span><div class="feat">'+c.f.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
+ more.innerHTML=mh;more.hidden=!mh;
+ const own=document.getElementById('own');
+ if(c.prem){own.style.display='none';}else{own.style.display='';
+  own.href='https://wa.me/'+WA_OWNER+'?text='+encodeURIComponent('היי, אני מהמועדון '+c.n+' ואשמח לשדרג לפרופיל פרמיום ב־Padel·One (כפתור הזמנת מגרש ופרטים מלאים)');
+  own.innerHTML='בעלי המועדון? <b>הוסיפו כפתור הזמנת מגרש ופרופיל מלא ←</b>';}
+ card.classList.add('on');card.scrollTop=0;renderList();
+ clubPins.forEach(p=>p.el.classList.toggle('sel',p.c===c));
+ const cp=clubPins.find(p=>p.c===c);fly(cp?cp.p:ct.top,cp?30:34);
+ if(innerWidth<=860)side.classList.remove('open');
+}
+function closeCard(){card.classList.remove('on');selClub=null;clubPins.forEach(p=>p.el.classList.remove('sel'));}
+document.getElementById('cx').onclick=()=>{closeCard();renderList();};
+
+/* ---------- camera ---------- */
+let flight=null;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function fly(target,dist,polar,ms){const t0=performance.now(),dur=ms||1400;
+ const off=new T.Vector3().subVectors(cam.position,ctl.target);if(off.length()<1)off.set(0,100,30);const sph=new T.Spherical().setFromVector3(off);
+ const ph=polar!=null?polar:Math.min(Math.max(sph.phi,.55),.95);
+ const toT=new T.Vector3(target.x,target.y||0,target.z);
+ const toP=new T.Vector3().setFromSpherical(new T.Spherical(dist,ph,sph.theta)).add(toT);
+ flight={t0,dur,fromT:ctl.target.clone(),fromP:cam.position.clone(),toT,toP};}
+function flyToSet(list){if(!list.length)return;let a=1e9,b=-1e9,c=1e9,d=-1e9;list.forEach(k=>{a=Math.min(a,k.ll[0]);b=Math.max(b,k.ll[0]);c=Math.min(c,k.ll[1]);d=Math.max(d,k.ll[1]);});
+ const span=Math.max((b-a)*KY,(d-c)*KX*1.6,14);const sw=stage.clientWidth||innerWidth||1,shh=stage.clientHeight||innerHeight||1;const aspect=Math.min(1.2,sw/shh);
+ const f=aspect<.8?1.05:1.35;fly(new T.Vector3(wx((c+d)/2),0,wz((a+b)/2)+span*.08),span*f/Math.max(.62,aspect)+18,aspect<.8?.62:.82);}
+function home(){clearCity();renderList();flyToSet(CLUBS.filter(pass));}
+document.getElementById('zhome').onclick=home;
+function dolly(k){const off=new T.Vector3().subVectors(cam.position,ctl.target);fly(ctl.target,Math.min(ctl.maxDistance,Math.max(ctl.minDistance,off.length()*k)),null,450);}
+document.getElementById('zin').onclick=()=>dolly(.6);document.getElementById('zout').onclick=()=>dolly(1.6);
+function intro(){size();flight=null;const t=new T.Vector3(wx(35.0),0,wz(32.15));ctl.target.copy(t);cam.position.set(t.x,520,t.z+40);ctl.update();setTimeout(()=>flyToSet(CLUBS),250);}
+const hint=document.getElementById('hint');
+cv.addEventListener('pointerdown',()=>{flight=null;hint.style.opacity=0;});
+cv.addEventListener('wheel',()=>{flight=null;},{passive:true});
+let downAt=null;cv.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY]);
+cv.addEventListener('pointerup',e=>{if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<5&&card.classList.contains('on'))closeCard();downAt=null;});
+ctl.addEventListener('change',()=>{const t=ctl.target;if(!isFinite(t.x)||!isFinite(t.z)||!isFinite(cam.position.x)){t.set(wx(35.0),0,wz(32.15));cam.position.set(t.x,200,t.z+150);}const lx=G.W/2-6,lz=G.H/2-6;const cx=Math.max(-lx,Math.min(lx,t.x)),cz=Math.max(-lz,Math.min(lz,t.z));if(cx!==t.x||cz!==t.z){cam.position.x+=cx-t.x;cam.position.z+=cz-t.z;t.x=cx;t.z=cz;}});
+
+/* ---------- embed: tap to activate on touch screens, so the page still scrolls ---------- */
+const body=document.body;
+if(EMBED&&body.classList.contains('touch')){ctl.enabled=false;hint.textContent='לוחצים על עיר · ⌂ לכל הארץ';}
+document.getElementById('act').onclick=()=>{body.classList.add('active');ctl.enabled=true;};
+document.getElementById('done').onclick=()=>{body.classList.remove('active');ctl.enabled=false;};
+if(EMBED&&!body.classList.contains('touch')){ /* desktop in a page: wheel zooms only with ctrl/cmd, so the page keeps scrolling */
+ ctl.enableZoom=false;
+ cv.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();dolly(e.deltaY>0?1.25:.8);}else{hint.textContent='Ctrl/⌘ + גלגלת לזום · או הכפתורים + −';hint.style.opacity=1;clearTimeout(hint._t);hint._t=setTimeout(()=>hint.style.opacity=0,1600);}},{passive:false});
+}
+
+/* ---------- data from the site (single source of truth) ---------- */
+addEventListener('message',e=>{const m=e.data;if(m&&m.type==='padelone-clubs'&&Array.isArray(m.clubs)&&m.clubs.length){setData(m.clubs);if(ready){rebuild();flyToSet(CLUBS.filter(pass));}}});
+if(EMBED&&window.parent!==window)window.parent.postMessage({type:'padelone-clubs-ready'},'*');
+
+/* ---------- loop ---------- */
+function size(){const w=stage.clientWidth||innerWidth||1,h=stage.clientHeight||innerHeight||1;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',size);size();if(window.ResizeObserver)new ResizeObserver(size).observe(stage);
+const v=new T.Vector3();
+function project(p){v.copy(p).project(cam);return [(v.x*.5+.5)*stage.clientWidth,(-v.y*.5+.5)*stage.clientHeight,v.z];}
+const hit=(r,arr)=>arr.some(q=>!(r[2]<q[0]||r[0]>q[2]||r[3]<q[1]||r[1]>q[3]));
+function frame(now){
+ if(flight){const k=Math.max(0,Math.min(1,(now-flight.t0)/flight.dur)),e=ease(k);ctl.target.lerpVectors(flight.fromT,flight.toT,e);cam.position.lerpVectors(flight.fromP,flight.toP,e);if(k>=1)flight=null;}
+ ctl.update();
+ const dist=cam.position.distanceTo(ctl.target);
+ const bk=Math.max(.1,Math.min(1.3,dist/150));
+ const placed=[],leaders=[];
+ cities.forEach(ct=>{if(!ct.beam)return;ct.beam.scale.set(bk,bk,bk);ct.ring.scale.set(bk,1,bk);ct.top.y=ct.y+LEN*bk;
+  const dim=selCity&&ct!==selCity;ct.beam.material=ct.ring.material=dim?beamMatD:beamMat;});
+ const order=cities.filter(c=>c.el&&c.vis&&c.vis.length).sort((a,b)=>(b===selCity)-(a===selCity)||b.vis.length-a.vis.length);
+ order.forEach(ct=>{const [x,y,z]=project(ct.top);const off=z>1||x<-40||y<-40||x>stage.clientWidth+40||y>stage.clientHeight+40;
+  ct.el.style.visibility=off?'hidden':'visible';ct.grp=null;if(off)return;
+  ct.el.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%)';ct.el.style.zIndex=Math.round((1-z)*10000);
+  ct.sx=x;ct.sy=y;
+  if(!selCity){const L=leaders.find(q=>Math.hypot(q.sx-x,q.sy-y)<30);if(L){L.grp.push(ct);ct.el.style.visibility='hidden';return;}}
+  ct.grp=[ct];leaders.push(ct);
+  if(ct===selCity&&clubPins.length)ct.el.style.visibility='hidden';
+ });
+ leaders.forEach(ct=>{const tot=ct.grp.reduce((s,g)=>s+g.vis.length,0),many=ct.grp.length>1;
+  const dot=ct.el.querySelector('.dot'),lb=ct.el.querySelector('.lb');const dt=tot>1?String(tot):'';if(dot.textContent!==dt)dot.textContent=dt;
+  ct.el.classList.toggle('multi',tot>1);ct.el.classList.toggle('indoor',ct.grp.some(g=>g.vis.some(c=>c.in)));
+  const lt=many?ct.name+' והסביבה · '+tot:ct.name+(tot>1?' · '+tot:'');if(lb.textContent!==lt)lb.textContent=lt;
+  let lab=!selCity&&(many||tot>1||dist<160);
+  if(lab){const w=lt.length*7.5+40,r=[ct.sx-w/2,ct.sy-46,ct.sx+w/2,ct.sy-24];if(hit(r,placed))lab=false;else placed.push(r);}
+  ct.el.classList.toggle('showlb',lab);});
+ const cpl=[];
+ clubPins.slice().sort((a,b)=>(b.c===selClub)-(a.c===selClub)).forEach(p=>{const [x,y,z]=project(p.p);p.el.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%)';p.el.style.visibility=z>1?'hidden':'visible';
+  const w=p.c.n.length*6.8+28,r=[x-w/2,y-42,x+w/2,y-18];const ok=!hit(r,cpl);if(ok)cpl.push(r);p.el.querySelector('.lb').style.opacity=ok?1:0;});
+ R.render(S,cam);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(card.classList.contains('on'))closeCard();else if(selCity)home();}});
+})();
+
+</script></body></html>
