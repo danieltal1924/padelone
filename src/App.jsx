@@ -1675,6 +1675,40 @@ function ClubsByRegion({clubs, t, DIM, SILVER, BORDER, setSelectedClub, lang}) {
   );
 }
 
+/* Full club list as text (collapsed) — keeps every club name, city and address readable by Google */
+function ClubsDirectory({ clubs }){
+  const ORDER = ["מרכז","שרון","ירושלים","צפון","דרום"];
+  const regions = ORDER.concat([...new Set(clubs.map(c=>c.region))].filter(r=>!ORDER.includes(r)));
+  return (
+    <details className="clubs-dir" style={{marginTop:18,border:"1px solid rgba(143,163,192,0.18)",borderRadius:14,background:"rgba(8,15,28,0.55)"}}>
+      <summary style={{cursor:"pointer",padding:"14px 18px",color:"#8fa3c0",fontWeight:700,fontSize:14,listStyle:"none",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+        <span>כל המועדונים לפי עיר <span style={{color:"#5d6f88",fontWeight:400}}>({clubs.length})</span></span><span aria-hidden="true">▾</span>
+      </summary>
+      <div style={{padding:"4px 18px 18px",display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(260px,1fr))",gap:"6px 28px"}}>
+        {regions.map(r => {
+          const list = clubs.filter(c=>c.region===r).sort((a,b)=>a.city.localeCompare(b.city,"he"));
+          if (!list.length) return null;
+          return (
+            <section key={r} style={{minWidth:0}}>
+              <h3 style={{fontSize:13,color:"#c8a96e",fontWeight:800,letterSpacing:1,margin:"14px 0 6px"}}>{r} · {list.length}</h3>
+              <ul style={{listStyle:"none",margin:0,padding:0}}>
+                {list.map((c,i)=>(
+                  <li key={i} style={{padding:"6px 0",borderBottom:"1px solid rgba(143,163,192,0.08)",fontSize:13.5,lineHeight:1.45}}>
+                    <strong style={{color:"#e6edf6",fontWeight:700}}>{c.name}</strong>
+                    <span style={{color:"#7f91aa"}}> · {c.city}{c.courts?` · ${c.courts} מגרשים`:""}{c.indoor?" · אינדור":""}</span>
+                    {c.location && <div style={{color:"#5d6f88",fontSize:12.5}}>{c.location}</div>}
+                    {(c.phoneDirect||c.phone) && <a href={"tel:"+(c.phoneDirect||c.phone).replace(/[^+\d]/g,"")} style={{color:"#6fc7ef",fontSize:12.5,textDecoration:"none"}}>{c.phoneDirect||c.phone}</a>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </details>
+  );
+}
+
 /* 3D clubs map — a static page in public/clubs-map, fed with CLUBS from this file */
 function ClubsMapEmbed({ clubs }){
   const ref = useRef(null);
@@ -1687,7 +1721,7 @@ function ClubsMapEmbed({ clubs }){
   }, [clubs]);
   return (
     <div style={{borderRadius:16,overflow:"hidden",border:"1px solid rgba(54,200,255,0.22)",boxShadow:"0 20px 60px rgba(0,0,0,0.45)",background:"#050b14"}}>
-      <iframe ref={ref} src="/clubs-map/?embed=1" title="מפת מועדוני הפאדל בישראל" loading="lazy"
+      <iframe ref={ref} src="/clubs-map/?embed=1" title="מפת מועדוני הפאדל בישראל" loading="lazy" allow="geolocation"
         style={{display:"block",width:"100%",height:"min(82vh, 760px)",minHeight:520,border:0}} />
     </div>
   );
@@ -2087,6 +2121,7 @@ export default function PadelIsrael() {
             t={t} DIM={DIM} SILVER={SILVER} BORDER={BORDER} setSelectedClub={setSelectedClub} lang={lang}
           />
           <ClubsMapEmbed clubs={CLUBS} />
+          <ClubsDirectory clubs={CLUBS} />
         </div>
 
         {/* כפתור פרסום מועדון */}
