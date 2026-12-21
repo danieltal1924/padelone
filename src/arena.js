@@ -31,7 +31,7 @@ const st=document.createElement('style');st.textContent=`
 .ar-sub{color:#9aa6b6;font-size:14px;margin:0 0 12px}
 .ar-hero{opacity:0;transform:translateY(20px);transition:opacity 1s .2s,transform 1s .2s}
 .ar-hero h1{margin:0;font-family:${FP},${FH},sans-serif;font-weight:800;letter-spacing:10px;font-size:clamp(34px,9vw,84px);background:linear-gradient(180deg,#ffffff,#e8eef6 45%,#36c8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 30px rgba(54,200,255,.45))}
-.ar-hero p{color:#c8d0db;font-size:clamp(16px,2.4vw,21px);margin:10px 0 0}
+.ar-h1s{display:block;font-family:${FH};font-size:clamp(15px,2.3vw,20px);font-weight:800;letter-spacing:0;color:#36c8ff;margin-top:10px;text-transform:none}.ar-hero p{color:#c8d0db;font-size:clamp(16px,2.4vw,21px);margin:10px 0 0}
 .ar-scroll{margin-top:30px;color:#9aa6b6;font-size:13px;letter-spacing:2px}
 .ar-scroll i{display:block;width:1px;height:40px;margin:10px auto 0;background:linear-gradient(#36c8ff,transparent);animation:arsc 1.8s infinite}
 @keyframes arsc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -66,7 +66,7 @@ const F=o.finals,M4=o.months;
 const nav=(o.navItems||[]).map(n=>`<button type="button" data-go="${n.id}" class="${n.gold?'gd':''}">${esc(n.label)}</button>`).join('');
 const stats=(o.stats||[]).map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
 secs.innerHTML=`
-<section class="ar-st c"><div class="ar-hero"><h1>PADEL·ONE</h1><p>${esc(o.tagline||'כל עולם הפאדל. מקום אחד.')}</p><div class="ar-scroll">גללו להיכנס<i></i></div></div></section>
+<section class="ar-st c"><div class="ar-hero"><h1>PADEL·ONE<span class="ar-h1s">פאדל בישראל · מועדונים, תחרויות ודירוגים</span></h1><p>${esc(o.tagline||'כל עולם הפאדל. מקום אחד.')}</p><div class="ar-scroll">גללו להיכנס<i></i></div></div></section>
 <section class="ar-st"><div class="ar-card"><span class="ar-tag">QUICK ACCESS</span><h2>לאן הולכים?</h2><div class="ar-nav">${nav}</div>${stats?`<div class="ar-stats">${stats}</div>`:''}</div></section>
 <section class="ar-st"><div class="ar-card"><span class="ar-tag">ILPA 2026</span><h2>סבב התחרויות הלאומי</h2><p class="ar-sub">ספטמבר–דצמבר · ניקוד לדירוג הלאומי</p>
  ${M4.map(m=>`<div class="ar-row"><b>${esc(m.m)}${m.c?' · אליפות ישראל':''}</b><small>${esc(m.p)} · ${esc(m.d)} · ${stTxt(stOf(m.s,m.e))}</small></div>`).join('')}

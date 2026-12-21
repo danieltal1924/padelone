@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://padelone.co.il/sitemap.xml
+Sitemap: https://www.padelone.co.il/sitemap.xml

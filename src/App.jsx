@@ -2057,7 +2057,7 @@ export default function PadelIsrael() {
                 </div>
               ))}
             </div>
-            <a href="https://www.instagram.com/onepadeil" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",display:"block"}}>
+            <a href="https://www.instagram.com/onepadelil" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",display:"block"}}>
               <button style={{background:"transparent",color:SILVER,border:"1px solid rgba(200,169,110,0.4)",padding:"12px 0",borderRadius:3,fontWeight:600,fontSize:13,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1,width:"100%"}}>{lang==="he"?"📸 הסיקור המלא — באינסטגרם שלנו":"📸 Full coverage — our Instagram"}</button>
             </a>
           </div>
@@ -2110,7 +2110,7 @@ export default function PadelIsrael() {
             <a href="https://www.maccabiah.com/sport/sports/padel" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}>
               <button style={{background:"linear-gradient(135deg,#c8a96e,#e8c88a)",color:"#04080f",border:"none",padding:"14px 44px",borderRadius:3,fontWeight:800,fontSize:15,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1,width:"100%"}}>🇮🇱 {lang==="he"?"כל התוצאות המלאות — באתר המכביה":"Full results — Maccabiah site"}</button>
             </a>
-            <a href="https://www.instagram.com/onepadeil" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",display:"block",marginTop:10}}>
+            <a href="https://www.instagram.com/onepadelil" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",display:"block",marginTop:10}}>
               <button style={{background:"transparent",color:SILVER,border:"1px solid rgba(200,169,110,0.4)",padding:"12px 0",borderRadius:3,fontWeight:600,fontSize:13,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1,width:"100%"}}>📸 {lang==="he"?"הסיקור המלא בעברית — באינסטגרם שלנו":"Full Hebrew coverage — on our Instagram"}</button>
             </a>
           </div>
@@ -2346,11 +2346,19 @@ export default function PadelIsrael() {
             </div>
             <div>
               <h4 style={{fontWeight:700,marginBottom:16,color:SILVER,fontSize:11,letterSpacing:2.5}}>{t.fcomm}</h4>
-              {[{label:t.fl_tiktok,href:"https://www.tiktok.com/@onepadelil",blank:true},{label:t.fl_instagram,href:"https://www.instagram.com/onepadeil",blank:true},{label:"✉️ מייל",href:"mailto:onepadel24@gmail.com",blank:false},{label:t.fl_forum,href:"#",blank:true}].map((l,j) => (
+              {[{label:t.fl_tiktok,href:"https://www.tiktok.com/@onepadelil",blank:true},{label:t.fl_instagram,href:"https://www.instagram.com/onepadelil",blank:true},{label:"✉️ מייל",href:"mailto:onepadel24@gmail.com",blank:false},{label:t.fl_forum,href:"#",blank:true}].map((l,j) => (
                 <a key={j} href={l.href} target={l.blank?"_blank":"_self"} rel="noopener noreferrer" style={{color:DIM,fontSize:13,marginBottom:11,cursor:"pointer",transition:"color .2s",fontWeight:300,display:"block",textDecoration:"none"}}
                   onMouseEnter={e=>e.currentTarget.style.color=SILVER}
                   onMouseLeave={e=>e.currentTarget.style.color=DIM}>{l.label}</a>
               ))}
+            </div>
+            <div>
+              <h4 style={{fontWeight:700,marginBottom:16,color:SILVER,fontSize:11,letterSpacing:2.5}}>פאדל לפי עיר</h4>
+              {[["תל אביב","tel-aviv"],["ירושלים","jerusalem"],["ראשון לציון","rishon-lezion"],["באר שבע","beer-sheva"],["רמת גן","ramat-gan"],["פתח תקווה","petah-tikva"],["נתניה","netanya"],["חיפה","haifa"]].map(([n,sl])=>(
+                <a key={sl} href={`/padel/${sl}/`} style={{color:DIM,fontSize:13,marginBottom:11,display:"block",textDecoration:"none",fontWeight:300}}
+                  onMouseEnter={e=>e.currentTarget.style.color=SILVER} onMouseLeave={e=>e.currentTarget.style.color=DIM}>פאדל ב{n}</a>
+              ))}
+              <a href="/padel/" style={{color:"#36c8ff",fontSize:13,display:"block",textDecoration:"none",fontWeight:700}}>כל הערים ←</a>
             </div>
             <div>
               <h4 style={{fontWeight:700,marginBottom:16,color:SILVER,fontSize:11,letterSpacing:2.5}}>{t.fcomp}</h4>
