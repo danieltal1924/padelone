@@ -751,6 +751,7 @@ const MARKETPLACE = [
 ];
 const CATEGORIES_HE = ["הכל","מחבט","נעליים","תיק","ביגוד"];
 const CONDITIONS_HE = ["הכל","חדש","כמו חדש","משומש"];
+const FIP_EVENT = {"Riyadh Season P1": "https://www.padelfip.com/events/riyadh-season-p1-2026/", "Gijón P2": "https://www.padelfip.com/events/gijon-p2-2026/", "Cancún P2": "https://www.padelfip.com/events/cancun-p2-2026/", "Miami P1": "https://www.padelfip.com/events/miami-p1-2026/", "NewGiza P2": "https://www.padelfip.com/events/newgiza-p2-2026/", "Brussels P2": "https://www.padelfip.com/events/brussels-p2-2026/", "Asunción P2": "https://www.padelfip.com/events/asuncion-p2-2026/", "Buenos Aires P1": "https://www.padelfip.com/events/buenos-aires-p1-2026/", "Italy Major — Rome 🏆": "https://www.padelfip.com/events/italy-major-2026/", "Valencia P1": "https://www.padelfip.com/events/valencia-p1-2026/", "Valladolid P2": "https://www.padelfip.com/events/valladolid-p2-2026/", "Bordeaux P2": "https://www.padelfip.com/events/bordeaux-p2-2026/", "Málaga P1": "https://www.padelfip.com/events/malaga-p1-2026/", "Pretoria P2": "https://www.padelfip.com/events/pretoria-p1-2026/", "London P1": "https://www.padelfip.com/events/london-p1-2026/", "Madrid P1": "https://www.padelfip.com/events/comunidad-de-madrid-p1-2026/", "Paris Major — Roland Garros": "https://www.padelfip.com/events/paris-major-2026/", "Rotterdam P2": "https://www.padelfip.com/events/rotterdam-p2-2026/", "Germany P2": "https://www.padelfip.com/events/germany-p2-2026/", "Milano P1": "https://www.padelfip.com/events/milano-p1-2026/", "Kuwait City Major": "https://www.padelfip.com/events/kuwait-major-2026/", "Dubai P1": "https://www.padelfip.com/events/emaar-dubai-premier-padel-p1-2026/", "Mexico Major — Acapulco": "https://www.padelfip.com/events/mexico-major-2026/", "Barcelona Finals 🏆": "https://www.padelfip.com/events/premier-padel-finals-2026/"};
 const WORLD_TOURNAMENTS = [
   {name:"Riyadh Season P1",series:"Premier Padel",location:"ריאד, סעודיה 🇸🇦",dates:"9–14 פברואר",start:"2026-02-09",end:"2026-02-14",status:"done",prize:"P1",url:"https://www.redbull.tv/en/events",players:"קואלו / טאפיה ניצחו"},
   {name:"Gijón P2",series:"Premier Padel",location:"חיחון, ספרד 🇪🇸",dates:"2–8 מרץ",start:"2026-03-02",end:"2026-03-08",status:"done",prize:"P2",url:"https://www.redbull.tv/en/events",players:"גלאן / צ׳ינגוטו ניצחו"},
@@ -2181,7 +2182,7 @@ export default function PadelIsrael() {
             <button key={tb.id} onClick={()=>setWorldTab(tb.id)} style={{padding:"10px 28px",borderRadius:3,fontFamily:"Heebo,sans-serif",fontWeight:700,fontSize:14,cursor:"pointer",border:worldTab===tb.id?"1px solid rgba(200,169,110,0.5)":"1px solid "+BORDER,background:worldTab===tb.id?"rgba(200,169,110,0.12)":"rgba(54,200,255,0.04)",color:worldTab===tb.id?GOLD:DIM}}>{tb.label}</button>
           ))}
         </div>
-        {worldTab==="premier" && <WorldGlobe items={WORLD_TOURNAMENTS} status={trStatus} focus={worldSel} />}
+        {worldTab==="premier" && <WorldGlobe items={WORLD_TOURNAMENTS.map(x=>({...x,fip:FIP_EVENT[x.name]}))} status={trStatus} focus={worldSel} />}
         {worldTab==="premier" && <div style={{display:"flex",flexDirection:"column",gap:14}}>
           {WORLD_TOURNAMENTS.map((tr,i) => (
             <Card3D key={i}>
@@ -2209,6 +2210,7 @@ export default function PadelIsrael() {
                     <div style={{color:SILVER,fontSize:12,fontWeight:500}}>{tr.players}</div>
                   </div>
                   <div style={{display:"flex",gap:8,flexShrink:0,overflowX:"scroll",WebkitOverflowScrolling:"touch",flexWrap:"nowrap",paddingBottom:2,maxWidth:"100%"}}>
+                    {FIP_EVENT[tr.name] && <a href={FIP_EVENT[tr.name]} target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",flexShrink:0}}><button style={{background:"#36c8ff",border:"1px solid #36c8ff",color:"#04202f",padding:"7px 14px",borderRadius:14,fontSize:11,fontWeight:800,cursor:"pointer",fontFamily:"Heebo,sans-serif",whiteSpace:"nowrap"}}>דף התחרות ↗</button></a>}
                     <a href={tr.url} target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",flexShrink:0}}>
                       <button style={{background:"rgba(255,50,50,0.12)",border:"1px solid rgba(255,50,50,0.35)",color:"#ff4444",padding:"7px 14px",borderRadius:3,fontSize:11,fontWeight:700,cursor:"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:.5,whiteSpace:"nowrap",flexShrink:0,display:"flex",alignItems:"center",gap:5}}>
                         <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><rect width="14" height="10" rx="2" fill="#ff4444"/><polygon points="5.5,2.5 5.5,7.5 10,5" fill="white"/></svg>

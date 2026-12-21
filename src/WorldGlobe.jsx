@@ -50,6 +50,22 @@ export default function WorldGlobe({ items, status, focus, height = 380 }) {
     return () => { dead = true; cancelAnimationFrame(raf); ro && ro.disconnect(); io && io.disconnect(); api.current && api.current.cleanup && api.current.cleanup(); if (box.current) box.current.innerHTML = ""; };
   }, []);
   useEffect(() => { if (focus != null && api.current) api.current(focus); }, [focus]);
-  return <div ref={box} style={{ width: "100%", height, borderRadius: 18, overflow: "hidden", border: "1px solid rgba(54,200,255,0.2)",
-    background: "radial-gradient(60% 55% at 50% 50%,rgba(54,200,255,0.12),transparent 70%),#050b14", marginBottom: 20, position: "relative" }} />;
+  const sel = focus != null ? items[focus] : null;
+  return <div style={{ position: "relative", marginBottom: 20 }}>
+    <div ref={box} style={{ width: "100%", height, borderRadius: 18, overflow: "hidden", border: "1px solid rgba(54,200,255,0.2)",
+      background: "radial-gradient(60% 55% at 50% 50%,rgba(54,200,255,0.12),transparent 70%),#050b14", position: "relative" }} />
+    <div style={{ position: "absolute", left: 12, right: 12, bottom: 12, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+      {sel ? (
+        <div style={{ pointerEvents: "auto", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", justifyContent: "center", background: "rgba(8,17,30,0.9)", border: "1px solid rgba(54,200,255,0.35)", borderRadius: 14, padding: "10px 16px", backdropFilter: "blur(8px)" }}>
+          <div style={{ textAlign: "right" }}>
+            <div style={{ color: "#e8eef6", fontWeight: 800, fontSize: 15 }}>📍 {sel.name}</div>
+            <div style={{ color: "#8ea3ba", fontSize: 12 }}>{sel.location} · {sel.dates}</div>
+          </div>
+          {sel.fip && <a href={sel.fip} target="_blank" rel="noopener noreferrer" style={{ background: "#36c8ff", color: "#04202f", fontWeight: 800, fontSize: 12, padding: "8px 14px", borderRadius: 10, textDecoration: "none", whiteSpace: "nowrap" }}>דף התחרות ↗</a>}
+        </div>
+      ) : (
+        <div style={{ color: "#8ea3ba", fontSize: 12, background: "rgba(8,17,30,0.75)", border: "1px solid rgba(54,200,255,0.2)", borderRadius: 999, padding: "6px 14px" }}>לחצו על תחרות ברשימה כדי לראות אותה על הגלובוס</div>
+      )}
+    </div>
+  </div>;
 }
