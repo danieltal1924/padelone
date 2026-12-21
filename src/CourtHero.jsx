@@ -1,28 +1,14 @@
 import { useEffect, useRef, useState } from "react";
+import { loadThree } from "./threeLoader.js";
 
 // 3D padel court hero for the homepage.
 // Pins jump to page sections, the LED strip shows real headlines, the board shows the Israeli top 3.
-
-function loadThree() {
-  if (window.THREE) return Promise.resolve(window.THREE);
-  return new Promise((resolve) => {
-    const src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-    let s = document.querySelector(`script[src="${src}"]`);
-    if (!s) { s = document.createElement("script"); s.src = src; s.async = true; document.head.appendChild(s); }
-    const done = () => resolve(window.THREE || null);
-    s.addEventListener("load", done, { once: true });
-    s.addEventListener("error", () => resolve(null), { once: true });
-    const t = setInterval(() => { if (window.THREE) { clearInterval(t); done(); } }, 200);
-    setTimeout(() => clearInterval(t), 15000);
-  });
-}
 
 const PINS = [
   { id: "news",        p: [0, 1.25, 0],     cam: [7, 3.2, 5.5] },
   { id: "clubs",       p: [-2.5, 0.4, -7],  cam: [-6, 4, -1] },
   { id: "tournaments", p: [0, 3.5, -10],    cam: [0, 3.4, -2] },
   { id: "rankings",    p: [7.3, 3.95, -2],  cam: [12.5, 3.2, 1.2] },
-  { id: "marketplace", p: [-7, 1.3, 4],     cam: [-1.5, 2.4, 8.5] },
   { id: "world",       p: [4, 1.6, 8],      cam: [8, 4, 14] },
 ];
 
