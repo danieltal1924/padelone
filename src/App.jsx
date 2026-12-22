@@ -784,6 +784,16 @@ const WORLD_TOURNAMENTS = [
 ];
 
 // חישוב סטטוס תחרות אוטומטית לפי התאריך של היום (live/done/upcoming)
+// FIP-side events for the World > FIP globe (Hexagon team series + FIP championships on the 2027 calendar)
+const FIP_GLOBE = [
+  {name:"GENERALI Hexagon Cup",location:"מדריד, ספרד · Caja Mágica",dates:"21–24 בינואר 2027",start:"2027-01-21",end:"2027-01-24",prize:"Major",ll:[40.42,-3.70],tag:"פתיחה",fip:"https://www.padelfip.com/calendar/?events-year=2027"},
+  {name:"Hexagon World Series",location:"צפון אמריקה (העיר תפורסם)",dates:"מרץ 2027",start:"2027-03-01",end:"2027-03-31",prize:"P1",ll:[40.7,-74.0],tag:""},
+  {name:"Hexagon World Series",location:"סקנדינביה (העיר תפורסם)",dates:"יוני 2027",start:"2027-06-01",end:"2027-06-30",prize:"P1",ll:[59.9,10.75],tag:""},
+  {name:"Hexagon World Series — גמר",location:"אבו דאבי, איחוד האמירויות",dates:"21–24 באוקטובר 2027",start:"2027-10-21",end:"2027-10-24",prize:"Finals",ll:[24.45,54.38],tag:"גמר"},
+  {name:"FIP Intercontinental Cup",location:"פורטוגל 🇵🇹",dates:"24–30 מאי 2027",start:"2027-05-24",end:"2027-05-30",prize:"P1",ll:[39.4,-8.2],tag:"FIP",fip:"https://www.padelfip.com/calendar/?events-year=2027"},
+  {name:"European Games",location:"איסטנבול, טורקיה 🇹🇷",dates:"21–27 יוני 2027",start:"2027-06-21",end:"2027-06-27",prize:"P1",ll:[41.01,28.98],tag:"Games",fip:"https://www.padelfip.com/calendar/?events-year=2027"},
+  {name:"FIP World Cup Pairs 🏆",location:"כווית 🇰🇼",dates:"1–7 נובמבר 2027",start:"2027-11-01",end:"2027-11-07",prize:"Major",ll:[29.37,47.98],tag:"World Cup",fip:"https://www.padelfip.com/calendar/?events-year=2027"},
+];
 function trStatus(tr){
   if(!tr.start||!tr.end) return tr.status;
   const today=new Date(); today.setHours(0,0,0,0);
@@ -1834,6 +1844,7 @@ export default function PadelIsrael() {
   const [openMonth,setOpenMonth]=useState(-1);
   const [worldTab,setWorldTab]=useState("premier");
   const [worldSel,setWorldSel]=useState(null);
+  const [fipSel,setFipSel]=useState(null);
   const [search, setSearch] = useState("");
   const [regionF, setRegionF] = useState("הכל");
   const [selectedClub, setSelectedClub] = useState(null);
@@ -2232,6 +2243,7 @@ export default function PadelIsrael() {
             </Card3D>
           ))}
         </div>}
+        {worldTab==="fip" && <WorldGlobe items={FIP_GLOBE} status={trStatus} focus={fipSel} />}
         {worldTab==="fip" && (
           <div style={{display:"flex",flexDirection:"column",gap:30}}>
             <div>
@@ -2246,14 +2258,10 @@ export default function PadelIsrael() {
                 </a>
               </div>
               <div style={{display:"flex",flexDirection:"column",gap:12}}>
-                {[
-                  {name:"GENERALI Hexagon Cup",loc:"מדריד, ספרד · Caja Mágica",dates:"21–24 בינואר 2027",tag:"פתיחה"},
-                  {name:"Hexagon World Series",loc:"צפון אמריקה",dates:"מרץ 2027",tag:""},
-                  {name:"Hexagon World Series",loc:"סקנדינביה",dates:"יוני 2027",tag:""},
-                  {name:"Hexagon World Series — גמר",loc:"אבו דאבי, איחוד האמירויות",dates:"21–24 באוקטובר 2027",tag:"גמר"},
-                ].map((e,i)=>(
+                {FIP_GLOBE.slice(0,4).map((e,i)=>(
                   <Card3D key={i}>
-                    <Glass style={{borderRadius:3,padding:"18px 22px",position:"relative",overflow:"hidden"}}>
+                    <Glass style={{borderRadius:3,padding:"18px 22px",position:"relative",overflow:"hidden",cursor:"pointer",outline:fipSel===i?"1px solid rgba(54,200,255,0.7)":"none"}}>
+                      <div onClick={()=>{setFipSel(i);window.scrollTo({top:document.getElementById("world").getBoundingClientRect().top+window.scrollY+120,behavior:"smooth"});}} style={{position:"absolute",inset:0,zIndex:2}} aria-hidden="true" />
                       <div style={{position:"absolute",top:0,left:0,right:0,height:2,background:"linear-gradient(90deg,#5fd3e0,#2ff0d6,transparent)"}} />
                       <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
                         <div style={{flex:1,minWidth:180}}>
@@ -2262,7 +2270,7 @@ export default function PadelIsrael() {
                             {e.tag&&<SBadge style={{fontSize:9,color:GOLD,background:"rgba(200,169,110,0.1)",borderColor:"rgba(200,169,110,0.25)"}}>{e.tag}</SBadge>}
                           </div>
                           <div style={{display:"flex",gap:14,flexWrap:"wrap",marginTop:5}}>
-                            <span style={{color:DIM,fontSize:12}}>📍 {e.loc}</span>
+                            <span style={{color:DIM,fontSize:12}}>📍 {e.location}</span>
                             <span style={{color:DIM,fontSize:12}}>📅 {e.dates}</span>
                           </div>
                         </div>
@@ -2270,6 +2278,35 @@ export default function PadelIsrael() {
                     </Glass>
                   </Card3D>
                 ))}
+              </div>
+            </div>
+            <div>
+              <h3 style={{fontSize:22,fontWeight:900,color:"#ffffff",marginBottom:8}}>אליפויות FIP 2027</h3>
+              <p style={{color:DIM,fontSize:13,marginBottom:14,fontWeight:300}}>אירועי ה-FIP הגדולים בלוח 2027 · לחצו כדי לראות על הגלובוס</p>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                {FIP_GLOBE.slice(4).map((e,j)=>{const i=j+4;return(
+                  <Card3D key={i}>
+                    <Glass style={{borderRadius:3,padding:"18px 22px",position:"relative",overflow:"hidden",cursor:"pointer",outline:fipSel===i?"1px solid rgba(54,200,255,0.7)":"none"}}>
+                      <div onClick={()=>{setFipSel(i);window.scrollTo({top:document.getElementById("world").getBoundingClientRect().top+window.scrollY+120,behavior:"smooth"});}} style={{position:"absolute",inset:0,zIndex:2}} aria-hidden="true" />
+                      <div style={{position:"absolute",top:0,left:0,right:0,height:2,background:"linear-gradient(90deg,#c8a96e,#e8c88a,transparent)"}} />
+                      <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
+                        <div style={{flex:1,minWidth:180}}>
+                          <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+                            <h4 style={{fontWeight:700,fontSize:15,color:"#ffffff"}}>{e.name}</h4>
+                            <SBadge style={{fontSize:9,color:GOLD,background:"rgba(200,169,110,0.1)",borderColor:"rgba(200,169,110,0.25)"}}>{e.tag}</SBadge>
+                          </div>
+                          <div style={{display:"flex",gap:14,flexWrap:"wrap",marginTop:5}}>
+                            <span style={{color:DIM,fontSize:12}}>📍 {e.location}</span>
+                            <span style={{color:DIM,fontSize:12}}>📅 {e.dates}</span>
+                          </div>
+                        </div>
+                        <a href={e.fip} target="_blank" rel="noopener noreferrer" style={{textDecoration:"none",position:"relative",zIndex:3}}>
+                          <button style={{background:"#36c8ff",color:"#04202f",border:"none",padding:"8px 16px",borderRadius:3,fontSize:12,fontWeight:800,cursor:"pointer",fontFamily:"Heebo,sans-serif"}}>באתר FIP ↗</button>
+                        </a>
+                      </div>
+                    </Glass>
+                  </Card3D>
+                );})}
               </div>
             </div>
             <div>
