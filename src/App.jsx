@@ -787,9 +787,9 @@ const WORLD_TOURNAMENTS = [
 // FIP-side events for the World > FIP globe (Hexagon team series + FIP championships on the 2027 calendar)
 const FIP_GLOBE = [
   {name:"GENERALI Hexagon Cup",location:"מדריד, ספרד · Caja Mágica",dates:"21–24 בינואר 2027",start:"2027-01-21",end:"2027-01-24",prize:"Major",ll:[40.42,-3.70],tag:"פתיחה",fip:"https://www.padelfip.com/calendar/?events-year=2027"},
-  {name:"Hexagon World Series",location:"צפון אמריקה (העיר תפורסם)",dates:"מרץ 2027",start:"2027-03-01",end:"2027-03-31",prize:"P1",ll:[40.7,-74.0],tag:""},
-  {name:"Hexagon World Series",location:"סקנדינביה (העיר תפורסם)",dates:"יוני 2027",start:"2027-06-01",end:"2027-06-30",prize:"P1",ll:[59.9,10.75],tag:""},
-  {name:"Hexagon World Series — גמר",location:"אבו דאבי, איחוד האמירויות",dates:"21–24 באוקטובר 2027",start:"2027-10-21",end:"2027-10-24",prize:"Finals",ll:[24.45,54.38],tag:"גמר"},
+  {name:"Hexagon World Series",location:"צפון אמריקה (העיר תפורסם)",dates:"מרץ 2027 (התאריכים יפורסמו)",start:"2027-03-01",end:"2027-03-31",prize:"P1",ll:[40.7,-74.0],tag:""},
+  {name:"Hexagon World Series",location:"סקנדינביה (העיר תפורסם)",dates:"יוני 2027 (התאריכים יפורסמו)",start:"2027-06-01",end:"2027-06-30",prize:"P1",ll:[59.9,10.75],tag:""},
+  {name:"Hexagon World Series — גמר",location:"אבו דאבי, איחוד האמירויות",dates:"אוקטובר 2027 (התאריכים יפורסמו)",start:"2027-10-01",end:"2027-10-31",prize:"Finals",ll:[24.45,54.38],tag:"גמר"},
   {name:"FIP Intercontinental Cup",location:"פורטוגל 🇵🇹",dates:"24–30 מאי 2027",start:"2027-05-24",end:"2027-05-30",prize:"P1",ll:[39.4,-8.2],tag:"FIP",fip:"https://www.padelfip.com/calendar/?events-year=2027"},
   {name:"European Games",location:"איסטנבול, טורקיה 🇹🇷",dates:"21–27 יוני 2027",start:"2027-06-21",end:"2027-06-27",prize:"P1",ll:[41.01,28.98],tag:"Games",fip:"https://www.padelfip.com/calendar/?events-year=2027"},
   {name:"FIP World Cup Pairs 🏆",location:"כווית 🇰🇼",dates:"1–7 נובמבר 2027",start:"2027-11-01",end:"2027-11-07",prize:"Major",ll:[29.37,47.98],tag:"World Cup",fip:"https://www.padelfip.com/calendar/?events-year=2027"},
