@@ -17,7 +17,7 @@ export function loadThree() {
 }
 const EXTRA = [["postprocessing/EffectComposer.js", "EffectComposer"], ["postprocessing/RenderPass.js", "RenderPass"], ["shaders/CopyShader.js", "CopyShader"],
   ["postprocessing/ShaderPass.js", "ShaderPass"], ["shaders/LuminosityHighPassShader.js", "LuminosityHighPassShader"], ["postprocessing/UnrealBloomPass.js", "UnrealBloomPass"],
-  ["geometries/RoundedBoxGeometry.js", "RoundedBoxGeometry"]];
+  ["geometries/RoundedBoxGeometry.js", "RoundedBoxGeometry"], ["objects/Reflector.js", "Reflector"], ["loaders/RGBELoader.js", "RGBELoader"], ["shaders/BokehShader.js", "BokehShader"], ["postprocessing/BokehPass.js", "BokehPass"]];
 export function loadThreeExtras() {
   if (!extras) extras = loadThree().then(async (T) => { if (!T) return null; for (const [f, g] of EXTRA) { if (!window.THREE[g]) await add(CDN + f); } return window.THREE; });
   return extras;

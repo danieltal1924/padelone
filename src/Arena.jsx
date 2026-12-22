@@ -20,7 +20,7 @@ export default function Arena({ world, rankIL, clubs, months, finals, navItems, 
         globe: "arena/globe.webp", logo: "clubs-map/badge_s.webp",
         heightPng: "clubs-map/height.png", mapColor: "arena/map_tex.jpg",
         hofUrl: import.meta.env.BASE_URL + "hall-of-fame/", headerOffset: 64,
-        world: world.map((t) => ({ ...t, ll: ARENA_LL[t.name] })),
+        world: world.map((t) => ({ ...t, ll: t.ll || ARENA_LL[t.name] })),
         rankIL, months, finals, navItems, stats, onNav,
         clubs: clubs.map((c) => ({ city: c.city, ll: ARENA_CITY[c.city] })),
       });

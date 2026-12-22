@@ -23,7 +23,7 @@ export default function WorldGlobe({ items, status, focus, height = 380 }) {
       const ring = new T.Mesh(new T.TorusGeometry(1.32, .005, 8, 160), new T.MeshBasicMaterial({ color: 0x36c8ff })); ring.rotation.x = PI / 2.25; S.add(ring);
       const LL = (la, lo, r) => { const ph = (90 - la) * PI / 180, th = (lo + 180) * PI / 180; return new T.Vector3(-r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th)); };
       const marks = items.map((tr) => {
-        const ll = ARENA_LL[tr.name]; if (!ll) return null; const st = status(tr);
+        const ll = tr.ll || ARENA_LL[tr.name]; if (!ll) return null; const st = status(tr);
         const c = st === "live" ? 0xff5c5c : (tr.prize === "Major" || tr.prize === "Finals") ? 0xe8b84a : 0x36c8ff;
         const g = new T.Group(); const b = LL(ll[0], ll[1], 1); g.position.copy(b); g.lookAt(b.clone().multiplyScalar(2));
         const h = tr.prize === "Finals" ? .2 : tr.prize === "Major" ? .15 : .09;
@@ -61,7 +61,7 @@ export default function WorldGlobe({ items, status, focus, height = 380 }) {
             <div style={{ color: "#e8eef6", fontWeight: 800, fontSize: 15 }}>📍 {sel.name}</div>
             <div style={{ color: "#8ea3ba", fontSize: 12 }}>{sel.location} · {sel.dates}</div>
           </div>
-          {sel.fip && <a href={sel.fip} target="_blank" rel="noopener noreferrer" style={{ background: "#36c8ff", color: "#04202f", fontWeight: 800, fontSize: 12, padding: "8px 14px", borderRadius: 10, textDecoration: "none", whiteSpace: "nowrap" }}>דף התחרות ↗</a>}
+          {sel.fip && <a href={sel.fip} target="_blank" rel="noopener noreferrer" style={{ background: "#36c8ff", color: "#04202f", fontWeight: 800, fontSize: 12, padding: "8px 14px", borderRadius: 10, textDecoration: "none", whiteSpace: "nowrap" }}>באתר FIP ↗</a>}
         </div>
       ) : (
         <div style={{ color: "#8ea3ba", fontSize: 12, background: "rgba(8,17,30,0.75)", border: "1px solid rgba(54,200,255,0.2)", borderRadius: 999, padding: "6px 14px" }}>לחצו על תחרות ברשימה כדי לראות אותה על הגלובוס</div>
