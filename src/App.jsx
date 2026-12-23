@@ -18,7 +18,7 @@ const LANG = {
     s_coach:"מאמני פאדל 🎾", coachTitle:"מצא את המאמן שלך", coachSub:"CoachOne — הפלטפורמה לחיבור בין שחקנים למאמני פאדל בישראל. מאמנים מוסמכים, זמינות ואזורים — הכל במקום אחד.", coachContact:"לחצו כדי לעבור לפלטפורמת המאמנים.", coachBtn:"כניסה ל-CoachOne ←",
     searchClub:"חיפוש מועדון או עיר...", allTournaments:"כל התחרויות",
     register:"הרשמה", waitlist:"המתנה", full:"מלא", spots:"מקומות",
-    bookLazuz:"🗓 הזמן מגרש — Lazuz", bookWA:"💬 הזמן ב-WhatsApp", details:"פרטים והזמנה",
+    bookLazuz:"🗓 הזמן מגרש — Lazuz", bookWA:"💬 הזמן ב-WhatsApp", bookApp:"🗓 הזמנת מגרש ב-GoPlay", navWaze:"🧭 ניווט", igBtn:"📸 אינסטגרם", details:"פרטים והזמנה",
     verified:"✓ מאומת", premium:"★ PREMIUM", courts:"מגרשים", indoor:"מקורה", outdoor:"חוץ",
     moreFeatures:"עוד", perPerson:"לאדם",
     t_israel:"🇮🇱 ישראל", t_world:"🌍 עולם", t_men:"👨 גברים", t_women:"👩 נשים",
@@ -51,7 +51,7 @@ const LANG = {
     s_coach:"Padel Coaches 🎾", coachTitle:"Find Your Coach", coachSub:"CoachOne — the platform connecting players with padel coaches in Israel. Certified coaches, availability and regions — all in one place.", coachContact:"Click to visit the coaches platform.", coachBtn:"Enter CoachOne ←",
     searchClub:"Search club or city...", allTournaments:"All Tournaments",
     register:"Register", waitlist:"Waitlist", full:"Full", spots:"spots",
-    bookLazuz:"🗓 Book — Lazuz", bookWA:"💬 Book on WhatsApp", details:"Details & Book",
+    bookLazuz:"🗓 Book — Lazuz", bookWA:"💬 Book on WhatsApp", bookApp:"🗓 Book on GoPlay", navWaze:"🧭 Navigate", igBtn:"📸 Instagram", details:"Details & Book",
     verified:"✓ Verified", premium:"★ PREMIUM", courts:"courts", indoor:"Indoor", outdoor:"Outdoor",
     moreFeatures:"more", perPerson:"per person",
     t_israel:"🇮🇱 Israel", t_world:"🌍 World", t_men:"👨 Men", t_women:"👩 Women",
@@ -477,8 +477,18 @@ const CLUBS = [
     city:"פתח תקווה",
     region:"מרכז",
     phone:"054-344-1405",
+    email:"padelnet1@gmail.com",
     location:"גרינשפן 8, פתח תקווה (ספורטן)",
-    basic:true,
+    courts:4,
+    image:"🎾",
+    top:true,
+    hours:"א׳–ה׳, ש׳: 06:00–23:00 | ו׳: 06:00–20:00",
+    description:"פאדלנט פתח תקווה במתחם הספורטן: טורנירים לכל הרמות, ממתחילים ועד מקצוענים, חוגים לכל הגילאים, וחנות Nox עם מחבטים, כדורים, נעליים וביגוד. הזמנת מגרשים באפליקציית GoPlay.",
+    features:["הזמנה ב-GoPlay","טורנירים לכל הרמות","חוגים לכל הגילאים","חנות Nox","אימונים פרטיים"],
+    bookingType:"app",
+    bookingUrl:"https://link.goplay.co.il/facility/d5fa0b1f-30d4-497b-ae9b-708405392c3b",
+    instagram:"https://www.instagram.com/padelnet_",
+    nav:"גרינשפן 8 פתח תקווה",
   },
   {
     name:"פאדלנט — נשר",
@@ -601,12 +611,22 @@ const CLUBS = [
     basic:true,
   },
   {
-    name:"Padelnet רמת אפעל",
+    name:"פאדלנט — רמת אפעל",
     city:"רמת אפעל",
     region:"מרכז",
-    phone:"054-344-1405",
-    location:"רמת אפעל",
-    basic:true,
+    phone:"054-960-4434",
+    email:"padelnet1+efal@gmail.com",
+    location:"שד׳ האורנים 2, רמת אפעל",
+    courts:6,
+    image:"🎾",
+    top:true,
+    hours:"א׳–ה׳, ש׳: 06:00–00:00 | ו׳: 06:00–20:00",
+    description:"פאדלנט רמת אפעל, מאותה רשת של פאדלנט פתח תקווה: טורנירים לכל הרמות, ממתחילים ועד מקצוענים, חוגים לכל הגילאים, וחנות Nox עם מחבטים, כדורים, נעליים וביגוד. הזמנת מגרשים באפליקציית GoPlay.",
+    features:["הזמנה ב-GoPlay","6 מגרשים","טורנירים לכל הרמות","חוגים לכל הגילאים","חנות Nox","אימונים פרטיים"],
+    bookingType:"app",
+    bookingUrl:"https://link.goplay.co.il/facility/ee127536-eddf-4992-8f11-f1407144fc40",
+    instagram:"https://www.instagram.com/padelnet_",
+    nav:"שדרות האורנים 2 רמת אפעל",
   },
   {
     name:"האוס פאדל בית ברל",
@@ -1022,7 +1042,16 @@ function ClubModal({ club, onClose }) {
             <button style={{width:"100%",padding:"12px 0",fontSize:14,background:"linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)",color:"#fff",border:"none",borderRadius:3,fontWeight:700,cursor:"pointer",fontFamily:"Heebo,sans-serif"}}>📸 עקבו באינסטגרם</button>
           </a>
         )}
-        {club.bookingType==="lazuz" ? (
+        {club.nav && (
+          <a href={"https://waze.com/ul?q="+encodeURIComponent(club.nav)+"&navigate=yes"} target="_blank" rel="noopener noreferrer" style={{display:"block",textDecoration:"none",marginBottom:10}}>
+            <button className="btn-ghost-w" style={{width:"100%",padding:"12px 0",fontSize:14}}>🧭 ניווט ב-Waze</button>
+          </a>
+        )}
+        {club.bookingType==="app" ? (
+          <a href={appLink(club)} target="_blank" rel="noopener noreferrer" style={{display:"block",textDecoration:"none"}}>
+            <button className="btn-silver" style={{width:"100%",padding:"12px 0",fontSize:14,letterSpacing:1.5}}>🗓 הזמנת מגרש — אפליקציית GoPlay</button>
+          </a>
+        ) : club.bookingType==="lazuz" ? (
           <a href={club.bookingUrl} target="_blank" rel="noopener noreferrer" style={{display:"block",textDecoration:"none"}}>
             <button className="btn-silver" style={{width:"100%",padding:"12px 0",fontSize:14,letterSpacing:1.5}}>🗓 הזמן מגרש — Lazuz</button>
           </a>
@@ -1601,6 +1630,7 @@ function AccessibilityMenu(){
 }
 
 // ─── 3D CLUB MAP ────────────────────────────────────────────────────────────
+const appLink = (c) => (c.bookingAndroid && typeof navigator!=="undefined" && /Android/i.test(navigator.userAgent)) ? c.bookingAndroid : c.bookingUrl;
 function ClubCard({c, t, DIM, SILVER, BORDER, setSelectedClub}) {
   return (
     <Card3D>
@@ -1610,11 +1640,11 @@ function ClubCard({c, t, DIM, SILVER, BORDER, setSelectedClub}) {
                     <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:4}}>
                       {c.verified&&<SBadge>{t.verified}</SBadge>}
                       {c.note&&<SBadge style={{color:"#88aade"}}>{c.note}</SBadge>}
-                      <span style={{fontSize:11,fontWeight:700,padding:"2px 9px",borderRadius:4,background:c.indoor?"rgba(127,227,255,0.14)":"rgba(255,193,100,0.14)",color:c.indoor?"#7fe3ff":"#ffc166",border:`1px solid ${c.indoor?"rgba(127,227,255,0.4)":"rgba(255,193,100,0.4)"}`}}>{c.indoor?t.indoor:t.outdoor}</span>
+                      {c.indoor!==undefined&&<span style={{fontSize:11,fontWeight:700,padding:"2px 9px",borderRadius:4,background:c.indoor?"rgba(127,227,255,0.14)":"rgba(255,193,100,0.14)",color:c.indoor?"#7fe3ff":"#ffc166",border:`1px solid ${c.indoor?"rgba(127,227,255,0.4)":"rgba(255,193,100,0.4)"}`}}>{c.indoor?t.indoor:t.outdoor}</span>}
                     </div>
                   </div>
                   <h3 style={{fontWeight:700,fontSize:15,marginBottom:4}}>{c.name}</h3>
-                  <p style={{color:DIM,fontSize:12,marginBottom:5}}>📍 {c.city} · {c.courts} {t.courts}</p>
+                  <p style={{color:DIM,fontSize:12,marginBottom:5}}>📍 {c.city}{c.courts?<> · {c.courts} {t.courts}</>:null}</p>
                   {c.location&&<p style={{color:DIM,fontSize:11,marginBottom:5}}>🗺️ {c.location}</p>}
                   {c.hours&&<p style={{color:"#4a6a88",fontSize:11,marginBottom:8}}>🕐 {c.hours}</p>}
                   {c.description&&<p style={{color:"#5a7a98",fontSize:11,marginBottom:11,lineHeight:1.6,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{c.description}</p>}
@@ -1629,7 +1659,15 @@ function ClubCard({c, t, DIM, SILVER, BORDER, setSelectedClub}) {
                     )}
                   </div>
                   <div style={{marginTop:"auto"}}>
-                    {c.bookingType==="lazuz"?(
+                    {(c.nav||c.instagram)&&<div style={{display:"flex",gap:6,marginBottom:8}}>
+                      {c.nav&&<a href={"https://waze.com/ul?q="+encodeURIComponent(c.nav)+"&navigate=yes"} target="_blank" rel="noopener noreferrer" style={{flex:1,textDecoration:"none"}}><button className="btn-ghost-w" style={{width:"100%",padding:"8px 0",fontSize:12}}>{t.navWaze}</button></a>}
+                      {c.instagram&&<a href={c.instagram} target="_blank" rel="noopener noreferrer" style={{flex:1,textDecoration:"none"}}><button className="btn-ghost-w" style={{width:"100%",padding:"8px 0",fontSize:12}}>{t.igBtn}</button></a>}
+                    </div>}
+                    {c.bookingType==="app"?(
+                      <a href={appLink(c)} target="_blank" rel="noopener noreferrer" style={{display:"block",textDecoration:"none"}}>
+                        <button className="btn-silver" style={{width:"100%",padding:"9px 0",fontSize:12,letterSpacing:1}}>{t.bookApp}</button>
+                      </a>
+                    ):c.bookingType==="lazuz"?(
                       <a href={c.bookingUrl} target="_blank" rel="noopener noreferrer" style={{display:"block",textDecoration:"none"}}>
                         <button className="btn-silver" style={{width:"100%",padding:"9px 0",fontSize:12,letterSpacing:1.5}}>{t.bookLazuz}</button>
                       </a>
@@ -1648,7 +1686,7 @@ function ClubCard({c, t, DIM, SILVER, BORDER, setSelectedClub}) {
 
 function ClubsByRegion({clubs, t, DIM, SILVER, BORDER, setSelectedClub, lang}) {
   const isEn = lang === "en";
-  const featured = clubs.filter(c => !c.basic).slice(0, 3);
+  const featured = clubs.filter(c => !c.basic).sort((a,b)=>(b.top?1:0)-(a.top?1:0)).slice(0, 4);
   const rest = clubs.filter(c => !featured.includes(c));
   const ORDER = ["מרכז","שרון","ירושלים","דרום","צפון"];
   const groups = ORDER.map(r => ({region:r, items: rest.filter(c => c.region === r)})).filter(g => g.items.length > 0);
