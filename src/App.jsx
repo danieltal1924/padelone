@@ -880,13 +880,13 @@ const RANKINGS_IL={
     {rank:1,name:"הוד כהן",points:"9,000"},
     {rank:2,name:"דניאל בן-הרוש",points:"8,500"},
     {rank:3,name:"ולדימיר ווה בזילבסקי",points:"6,225"},
-    {rank:4,name:"עמית שחר",points:"6,225"},
+    {rank:3,name:"עמית שחר",points:"6,225"},
     {rank:5,name:"נועם כהן",points:"5,960"},
     {rank:6,name:"אהרון כהן",points:"5,780"},
-    {rank:7,name:"מארק פרידייב",points:"3,780"},
-    {rank:8,name:"דניאל אליהו",points:"3,725"},
-    {rank:9,name:"סער סימון",points:"3,660"},
-    {rank:10,name:"יהושע חרפוף",points:"3,450"},
+    {rank:7,name:"אליהו דניאל",points:"4,625"},
+    {rank:8,name:"סער סימון",points:"3,900"},
+    {rank:9,name:"מארק פרידייב",points:"3,780"},
+    {rank:10,name:"רז כץ",points:"3,625"},
   ],
   women:[
     {rank:1,name:"סופיה קזידן",points:"9,400"},
@@ -936,6 +936,13 @@ function IsraeliRankingsSection(){
             ))}
           </tbody>
         </table>
+      </div>
+      <div style={{textAlign:"center",marginTop:18}}>
+        <a href="https://loglig.com:2053/RankingV2?unionId=237&seasonId=1753&genderId=0" target="_blank" rel="noopener noreferrer"
+          style={{display:"inline-flex",alignItems:"center",gap:8,padding:"12px 26px",borderRadius:30,border:"1px solid rgba(54,200,255,0.45)",background:"rgba(54,200,255,0.08)",color:"#7fd8ff",fontFamily:"Heebo,sans-serif",fontWeight:800,fontSize:14,textDecoration:"none"}}>
+          לדירוג המלא באתר האיגוד ←
+        </a>
+        <div style={{color:"rgba(160,190,230,0.45)",fontSize:11,marginTop:8}}>מקור: איגוד הפאדל הישראלי · LogLig</div>
       </div>
     </div>
   );
