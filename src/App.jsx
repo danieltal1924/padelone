@@ -859,6 +859,11 @@ const RANKINGS = {
   ],
 };
 const ISRAEL_NEWS = [
+  {title:"ספורט 5: דניאל אליהו ורז כץ זכו באליפות מכבי בפאדל — ניצחו 6-1, 6-4 בגמר את שחר וסימון",time:"23 דצמבר 2026",category:"טורניר",hot:true,url:"https://www.sport5.co.il/articles.aspx?FolderID=12176&docID=574454"},
+  {title:"ספורט 5: \"תוך שנה אהיה מקום ראשון בעולם\" — רתם אשכנזי, אלופת עולם לשעבר בטניס לחירשים, כובשת את פאדל הנשים",time:"24 דצמבר 2026",category:"ישראל",hot:true,url:"https://www.sport5.co.il/articles.aspx?FolderID=12176&docID=574629"},
+  {title:"נס ציונה: אושר מתחם פאדל נוסף עם 9 מגרשים ברחוב הספורט — אחרי 4 המגרשים הקיימים",time:"23 דצמבר 2026",category:"ישראל",hot:true,url:"https://www.be106.net/173/169610"},
+  {title:"ספורט 5: \"פאדליגה\" — ליגת פאדל חדשה לנשים יצאה לדרך בישראל",time:"נובמבר 2026",category:"ישראל",hot:false,url:"https://www.sport5.co.il/articles.aspx?FolderID=12176&docID=568006"},
+  {title:"ynet: פאדלמאניה — כסף על המגרש או מבוא לתבוסה? הענף בישראל מגלגל מאות מיליוני שקלים",time:"ספטמבר 2026",category:"ישראל",hot:false,url:"https://www.ynet.co.il/economy/article/yokra14900412"},
   {title:"אייס: בן זיני (HOUSE PADEL) מקים בהרצליה HILLS את מתחם הפאדל הגדול בישראל — 20 מיליון שקל",time:"דצמבר 2026",category:"ישראל",hot:true,url:"https://www.ice.co.il/sport_news/news/article/1139390"},
   {title:"ספורט 5: ערן זהבי, ג'ואי לאו ופאדל ישראל זכו במכרז — מתחם פאדל אינדור ברעננה עם 6 מגרשים לתחרויות בינלאומיות",time:"דצמבר 2026",category:"ישראל",hot:true,url:"https://www.sport5.co.il/articles.aspx?FolderID=12176&docID=571702"},
   {title:"\u05d5\u05d0\u05dc\u05d4 \u05d1\u05e8\u05d9\u05d0\u05d5\u05ea: \u05dc\u05d0 \u05e8\u05e7 \u05d8\u05e8\u05e0\u05d3 \u2014 \u05dc\u05de\u05d4 \u05d4\u05e4\u05d0\u05d3\u05dc \u05db\u05d5\u05d1\u05e9 \u05d0\u05ea \u05d4\u05e2\u05d5\u05dc\u05dd \u05d5\u05d2\u05dd \u05d0\u05ea \u05d9\u05e9\u05e8\u05d0\u05dc",time:"\u05d9\u05d5\u05dc\u05d9 2026",category:"\u05d9\u05e9\u05e8\u05d0\u05dc",hot:true,url:"https://healthy.walla.co.il/item/3856216"},
@@ -867,12 +872,12 @@ const ISRAEL_NEWS = [
   {title:"מאקו: מגרשי הפאדל כובשים את ערי ישראל — רעננה, רמת גן, אילת ועוד",time:"דצמבר 2025",category:"ישראל",hot:false,url:"https://www.mako.co.il/living-architecture/local/Article-1c0734d09362b91026.htm"},
 ];
 const WORLD_NEWS = [
-  {title:"🏆 ויאדוליד P2: קואלו/טאפיה עם התואר השלישי ברציפות — ניצחו את גלאן/צ׳ינגוטו 6-4, 6-2 בגמר",time:"29 יוני 2026",category:"טורניר",hot:true,url:"https://premierpadel.com/en/news"},
-  {title:"בea גונסאלס וחוסמריה עם התואר השישי העונה — ניצחון 6-4, 6-2 על סנצ׳ס/אוסטרו בוויאדוליד",time:"29 יוני 2026",category:"טורניר",hot:true,url:"https://premierpadel.com/en/news"},
-  {title:"קואלו וטאפיה מרחיבים את היתרון בראש דירוג ה-RACE לקראת בורדו",time:"יולי 2026",category:"עולם",hot:false,url:"https://www.padelfip.com/ranking-male/"},
-  {title:"הטורניר הבא: בורדו — Premier Padel ממשיך את עונת 2026",time:"יולי 2026",category:"עולם",hot:false,url:"https://premierpadel.com/en/calendar"},
-  {title:"עדכון לוח 2026: קטאר בוטל, קובייט הוקפץ ל-Major, פרטוריה ל-P1",time:"מאי 2026",category:"עולם",hot:false,url:"https://www.padelfip.com/events/italy-major-2026/"},
-  {title:"Star Point — שיטת הניקוד החדשה של Premier Padel 2026",time:"דצמבר 2025",category:"עולם",hot:false,url:"https://www.padelnuestro.com/int/blog/premier-padel-2026-calendar"},
+  {title:"🏆 Premier Padel Finals: לברון ואוגסבורגר עצרו את קואלו/טאפיה בשובר שוויון במערכה השלישית — ביאה גונסאלס וחוסמריה אלופות הנשים",time:"13 דצמבר 2026",category:"טורניר",hot:true,url:"https://www.redbull.com/ca-en/premier-padel-barcelona-finals-highlights"},
+  {title:"לוח 2027 של Premier Padel ו-FIP פורסם אחרי עונת שיא",time:"22 דצמבר 2026",category:"עולם",hot:true,url:"https://www.padelfip.com/news/"},
+  {title:"אגדת ה-NBA מאנו ג׳ינובילי נכנס לפאדל המקצועני — יוביל את Buenos Aires P1",time:"22 דצמבר 2026",category:"עולם",hot:false,url:"https://www.padelfip.com/news/"},
+  {title:"טריאי ובריאה מסיימות את 2026 במקום הראשון בדירוג הנשים",time:"דצמבר 2026",category:"עולם",hot:false,url:"https://www.padelfip.com/fip-rankings/"},
+  {title:"קואלו וטאפיה השלימו את כל ארבעת המייג׳ורים של 2026 — ראשונים בהיסטוריה",time:"30 נובמבר 2026",category:"טורניר",hot:false,url:"https://padelspeak.com/en/mexico-major-2026/"},
+  {title:"עלה סלאסר נפרדה מהמגרשים בפיינלס בברצלונה",time:"דצמבר 2026",category:"עולם",hot:false,url:"https://www.padelfip.com/news/"},
 ];
 
 const RANKINGS_IL={
@@ -1089,99 +1094,37 @@ function LiveNewsSection({t}) {
   const [loadingMsg, setLoadingMsg] = useState("");
   const [lastUpdated, setLastUpdated] = useState(null);
 
+  const [israelNews, setIsraelNews] = useState(ISRAEL_NEWS);
+  const mergeNews = (live, curated) => {
+    const seen = new Set();
+    return [...live, ...curated].filter(a => {
+      const k = (a.title||"").replace(/^[^:]+:\s*/,"").slice(0,40);
+      if(seen.has(k)) return false; seen.add(k); return true;
+    });
+  };
+  const loadRegion = async (region) => {
+    try {
+      const r = await fetch("/api/news?region="+region+"&t="+Date.now());
+      const d = await r.json();
+      return (d.articles||[]).filter(a=>a.title&&a.url);
+    } catch(e){ return []; }
+  };
   const fetchWorldNews = async () => {
     setLoading(true);
     const msgs = t.loading;
     let mi = 0; setLoadingMsg(msgs[0]);
     const iv = setInterval(() => { mi=(mi+1)%msgs.length; setLoadingMsg(msgs[mi]); }, 1800);
-    try {
-      // RSS feeds from padel sites via rss2json API (free, no CORS issues)
-      // פידים ישירים ממקורות פאדל רשמיים — בלי rss2json (שדורש מפתח API)
-      const feeds = [
-        "https://www.padelfip.com/feed/",
-        "https://padel-magazine.co.uk/feed/",
-      ];
-      const fetchFeed = async (u) => {
-        const res = await fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(u));
-        const xml = await res.text();
-        const doc = new DOMParser().parseFromString(xml, "text/xml");
-        return { items: Array.from(doc.querySelectorAll("item")).slice(0,4).map(it => ({
-          title: (it.querySelector("title")||{}).textContent || "",
-          link: (it.querySelector("link")||{}).textContent || "",
-          pubDate: (it.querySelector("pubDate")||{}).textContent || "",
-        })) };
-      };
-
-      // אתרי חדשות מקומיים בריטיים — לא רלוונטי
-      const blockedSites = ["chroniclelive","planning-applications","dailymail","the-sun.","liverpoolecho","manchestereveningnews","renfrewshire","dailyrecord","expressandstar","kentonline","yorkshirepost","lancs.live","walesonline","edinburghlive","glasgowlive","cheshire-live","stokesentinel","nottinghampost","leicestermercury","hulldailymail","bristolpost","plymouthherald","cornwalllive","devonlive","essexlive","hertfordshiremercury","cambridge-news","mylondon","getsurrey","hampshirelive","sussexlive"];
-      // מילות זבל בכותרת: תכנון/מועצות · מעגלים זוטרים (בעיקר צרפת) · חנות/מבצעים
-      const junkWords = ["council","planning application","planning permission","plans to create","plans for","green light","approved by","unveils plan","proposal","residents","objection","neighbour","car park","leisure centre",
-        "p1000","p2000","p500","fip bronze","fip silver","fip rise","fip gold","fip platinum","fip promotion","qualifying","qualification","résultats","resultats","inscriptions","tableau","horaires","padel magalas","p1000 ft",
-        "deal","deals","discount","promo code","best padel racket","racket review","% off","descuento","oferta","rebajas","black friday","cyber monday"];
-      // חסימה כללית: אתר מקומי או כותרת זבל
-      const blocked = (a) => {
-        const title=(a.title||"").toLowerCase(), url=(a.url||a.link||"").toLowerCase();
-        if(blockedSites.some(b=>url.includes(b))) return true;
-        if(junkWords.some(w=>title.includes(w))) return true;
-        return false;
-      };
-      // למקורות כלליים (API/חיפוש): חייב גם להזכיר פאדל. למקורות פאדל ייעודיים: מספיק שלא חסום.
-      const isRealPadelNews = (a) => !blocked(a) && ((a.title||"").toLowerCase().includes("padel") || (a.title||"").includes("פאדל"));
-      // מושך במקביל: ה-API שלנו + פידים ישירים ממקורות פאדל איכותיים
-      let cleanApi = [];
-      try {
-        const apiRes = await fetch("/api/news"); const apiData = await apiRes.json();
-        cleanApi = (apiData.articles||[]).filter(x=>!blocked(x));
-      } catch(e){}
-      const results = await Promise.allSettled(feeds.map(fetchFeed));
-      
-      const articles = [];
-      results.forEach(r => {
-        if(r.status==="fulfilled" && r.value.items) {
-          r.value.items.forEach(item => {
-            if(item.title && item.link && !blocked({title:item.title,url:item.link})) {
-              // Calculate time ago
-              const pub = new Date(item.pubDate || Date.now());
-              const diff = Date.now() - pub.getTime();
-              const hours = Math.floor(diff/3600000);
-              const days = Math.floor(hours/24);
-              if(days > 30) return; // כתבות ישנות לא נכנסות
-              const timeStr = days > 0 ? `לפני ${days} ימים` : hours > 0 ? `לפני ${hours} שעות` : "לפני זמן קצר";
-              
-              articles.push({
-                title: item.title,
-                time: timeStr,
-                category: "עולם",
-                hot: hours < 24,
-                url: item.link,
-              });
-            }
-          });
-        }
-      });
-
-      // מאחד: כתבות RSS ממקורות רשמיים + תוצאות ה-API, מסיר כפילויות לפי כותרת
-      const seen = new Set();
-      const combined = [...articles, ...cleanApi, ...WORLD_NEWS].filter(a => {
-        const k = (a.title||"").slice(0,60);
-        if(seen.has(k)) return false; seen.add(k); return true;
-      });
-      if(combined.length > 0) {
-        combined.sort((a,b) => (b.hot?1:0) - (a.hot?1:0));
-        setWorldNews(combined.slice(0,6));
-        setLastUpdated(new Date().toLocaleTimeString("he-IL"));
-      } else {
-        // אין תוצאות טריות — מציגים את הכתבות הנבחרות האיכותיות במקום תוכן זבל
-        setWorldNews(WORLD_NEWS);
-      }
-    } catch(e){ console.error("Fetch error:", e); }
+    const [w, il] = await Promise.all([loadRegion("world"), loadRegion("il")]);
+    setWorldNews(mergeNews(w.slice(0,5), WORLD_NEWS).slice(0,7));
+    setIsraelNews(mergeNews(il.slice(0,4), ISRAEL_NEWS).slice(0,9));
+    setLastUpdated(new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"}));
     clearInterval(iv); setLoadingMsg(""); setLoading(false);
   };
 
   // משיכת חדשות טריות אוטומטית בטעינת הדף (פעם אחת)
   useEffect(() => { fetchWorldNews(); }, []);
 
-  const activeNews = tab==="israel" ? ISRAEL_NEWS : worldNews;
+  const activeNews = tab==="israel" ? israelNews : worldNews;
   return (
     <div>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:28,flexWrap:"wrap",gap:12}}>
@@ -1190,13 +1133,13 @@ function LiveNewsSection({t}) {
             <button key={tb.id} onClick={()=>setTab(tb.id)} style={{padding:"9px 22px",border:"none",cursor:"pointer",fontFamily:"Heebo,sans-serif",fontWeight:700,fontSize:13,background:tab===tb.id?"linear-gradient(135deg,#c8d8f0,#8aa0c0)":"transparent",color:tab===tb.id?"#04080f":DIM,transition:"all .2s",letterSpacing:.5}}>{tb.label}</button>
           ))}
         </div>
-        {tab==="world" && (
+        {(
           <button onClick={fetchWorldNews} disabled={loading} style={{background:loading?"rgba(54,200,255,0.05)":"linear-gradient(135deg,#c8d8f0,#8aa0c0)",color:loading?DIM:"#04080f",border:loading?`1px solid ${BORDER}`:"none",padding:"9px 20px",borderRadius:3,fontWeight:700,fontSize:12,cursor:loading?"not-allowed":"pointer",fontFamily:"Heebo,sans-serif",letterSpacing:1,display:"flex",alignItems:"center",gap:6,transition:"all .2s"}}>
             <span style={{display:"inline-block",width:12,height:12,border:"2px solid rgba(4,8,15,0.3)",borderTopColor:loading?DIM:"#04080f",borderRadius:"50%",animation:loading?"spin 0.8s linear infinite":"none"}} />
             {loading ? loadingMsg : t.refresh}
           </button>
         )}
-        {tab==="world" && lastUpdated && <span style={{color:DIM,fontSize:11}}>{t.updatedAt} {lastUpdated}</span>}
+        {lastUpdated && <span style={{color:DIM,fontSize:11}}>{t.updatedAt} {lastUpdated}</span>}
       </div>
       <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
@@ -1208,7 +1151,7 @@ function LiveNewsSection({t}) {
                 <div style={{display:"flex",gap:10,marginBottom:14,flexWrap:"wrap"}}>
                   {activeNews[0].hot && <SBadge style={{color:"#ef4444",borderColor:"rgba(239,68,68,0.3)",background:"rgba(239,68,68,0.07)"}}>🔥 HOT</SBadge>}
                   <SBadge>{activeNews[0].category}</SBadge>
-                  {tab==="world"&&lastUpdated&&<SBadge style={{color:"#4caf50",borderColor:"rgba(76,175,80,0.3)",background:"rgba(76,175,80,0.07)"}}>● LIVE</SBadge>}
+                  {activeNews[0].live&&<SBadge style={{color:"#4caf50",borderColor:"rgba(76,175,80,0.3)",background:"rgba(76,175,80,0.07)"}}>● LIVE</SBadge>}
                 </div>
                 <h3 style={{fontWeight:800,fontSize:20,marginBottom:12,lineHeight:1.4}}>{activeNews[0].title}</h3>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
